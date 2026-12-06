@@ -1,0 +1,9 @@
+{
+  "name": "Dots — Équipe & Arbitrage",
+  "short_name": "Dots",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "description": "Application Dots animée avec 11 profils (Administration & Employés), moteur Gemini et synchronisation PC / iPhone."
+}

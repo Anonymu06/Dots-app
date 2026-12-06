@@ -1,0 +1,47 @@
+{
+  "version": "1.1",
+  "chef": {
+    "name": "Iba Khalil Bèye",
+    "location": "Dakar / Pikine, Sénégal",
+    "studies": "1re année DESCAF — École Supérieure Polytechnique (ESP), UCAD",
+    "sport": {
+      "routine": "Full-body 3x/semaine (Séance A / Séance B)",
+      "weight_kg": "56-57 kg",
+      "goal": "Prise de muscle propre (suivi protéines & calories)"
+    }
+  },
+  "projets_et_roles": [
+    {
+      "id": "credify",
+      "nom": "Credify",
+      "role": "Co-développement / produit",
+      "detail": "Suivi financier & credit-scoring pour micro-entrepreneurs informels. Équipe avec Beye, Abdoulaye et d'autres membres ; Momath Ndiaye sollicité comme professeur conseiller parmi d'autres professeurs."
+    },
+    {
+      "id": "enactus",
+      "nom": "Enactus ESP",
+      "role": "Chef du pôle gestion",
+      "detail": "Responsabilités de gestion, organisation et pilotage du pôle."
+    },
+    {
+      "id": "ronde",
+      "nom": "La Ronde Polytechnicienne",
+      "role": "Chef adjoint du pôle audiovisuel",
+      "detail": "Responsabilités élargies du pôle audiovisuel au-delà de la simple co-production vidéo."
+    },
+    {
+      "id": "revision_app",
+      "nom": "Application web de révision (API Gemini)",
+      "role": "Développement",
+      "detail": "Génération de QCM, vrai/faux et flashcards à partir de supports de cours."
+    },
+    {
+      "id": "cours",
+      "nom": "Cours & révisions DESCAF",
+      "role": "Étudiant",
+      "detail": "Probabilités/statistiques, droit OHADA, marketing, SYSCOHADA, fiscalité CGI."
+    }
+  ],
+  "decisions_et_alertes": [],
+  "actions_en_cours": []
+}
