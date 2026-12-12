@@ -1,0 +1,17 @@
+{
+  "name": "DOTS",
+  "short_name": "DOTS",
+  "description": "Comité décisionnel, arbitrage factuel, suivi d'engagements et PV Word.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060810",
+  "theme_color": "#060810",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
