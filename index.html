@@ -78,456 +78,374 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .gemini-rail {
+    /* Barre latérale fermée par défaut (fine bande à gauche) ou ouverte (panneau complet) */
+    .dots-sidebar {
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      z-index: 60;
-      width: 4rem;
-      background: rgba(7, 10, 19, 0.96);
-      backdrop-filter: blur(14px);
-      border-right: 1px solid rgba(30, 41, 59, 0.9);
-      transition: width 0.22s cubic-bezier(0.2, 0, 0, 1);
-      overflow: hidden;
-    }
-    @media (min-width: 768px) {
-      .gemini-rail:hover,
-      .gemini-rail.is-expanded {
-        width: 16rem;
-        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.65);
-      }
-    }
-    .rail-btn {
+      z-index: 50;
+      width: 3.5rem;
+      background: #070a13;
+      border-right: 1px solid rgba(30, 41, 59, 0.95);
+      transition: width 0.2s ease, transform 0.2s ease;
       display: flex;
-      align-items: center;
-      width: 100%;
-      height: 2.5rem;
-      border-radius: 0.75rem;
-      position: relative;
-      color: #cbd5e1;
-      transition: background-color 0.15s, color 0.15s;
+      flex-direction: column;
     }
-    .rail-btn:hover {
-      background: rgba(30, 41, 59, 0.85);
-      color: #ffffff;
+    .dots-sidebar.is-open {
+      width: 19rem;
+      max-width: calc(100vw - 3.5rem);
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.7);
     }
-    .rail-icon-slot {
-      width: 2.5rem;
-      height: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      z-index: 2;
+    .dots-sidebar:not(.is-open) .sidebar-expanded-content {
+      display: none;
     }
-    .rail-label-overlay {
-      position: relative;
-      z-index: 3;
-      font-size: 0.75rem;
-      font-weight: 500;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease;
-    }
-    @media (min-width: 768px) {
-      .gemini-rail:hover .rail-label-overlay,
-      .gemini-rail.is-expanded .rail-label-overlay {
-        opacity: 1;
-        pointer-events: auto;
-      }
+    .dots-sidebar.is-open .sidebar-collapsed-content {
+      display: none;
     }
   </style>
 </head>
-<body class="flex">
+<body class="bg-[#060810] text-slate-100">
 
-  <!-- BARRE LATÉRALE GAUCHE -->
-  <aside id="studioSidebar" class="gemini-rail flex flex-col justify-between py-4 px-3 select-none">
-    <div class="flex flex-col gap-1.5">
-      <div class="flex items-center justify-between gap-1 px-0.5 py-1 mb-2 min-w-0">
-        <button id="toggleLeftDrawerLogo" type="button" class="flex items-center gap-2.5 text-left cursor-pointer min-w-0 flex-1" title="Ouvrir le panneau latéral">
-          <span class="w-9 h-9 flex items-center justify-center shrink-0">
-            <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#818cf8"></stop>
-                  <stop offset="55%" stop-color="#4f9cf9"></stop>
-                  <stop offset="100%" stop-color="#38bdf8"></stop>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" stroke="rgba(148,163,184,0.22)" stroke-width="2"></rect>
-              <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4"></circle>
-              <circle cx="60" cy="60" r="16.5" fill="url(#logoGradLeft)"></circle>
-              <circle cx="37" cy="37" r="8.2" fill="#22c55e"></circle>
-              <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
-              <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
-            </svg>
-          </span>
-          <span class="rail-label-overlay text-sm font-extrabold tracking-wide text-white truncate">DOTS</span>
-        </button>
+  <!-- VOILE DE FERMETURE QUAND LE PANNEAU LATÉRAL EST OUVERT -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-black/55"></div>
 
-        <button id="sidebarToggleBtn" type="button" class="rail-label-overlay w-7 h-7 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 items-center justify-center shrink-0 cursor-pointer" title="Ouvrir / fermer la barre latérale">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- PANNEAU LATÉRAL GAUCHE -->
+  <aside id="studioSidebar" class="dots-sidebar select-none">
+
+    <!-- ÉTAT FERMÉ : bande fine avec bouton d'ouverture aligné proprement -->
+    <div class="sidebar-collapsed-content flex flex-col items-center justify-between h-full py-3.5 px-1.5">
+      <div class="flex flex-col items-center gap-3">
+        <button id="openSidebarBtnCollapsed" type="button" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center cursor-pointer" title="Ouvrir le panneau latéral">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2"></rect>
             <path d="M9 3v18"></path>
           </svg>
         </button>
-      </div>
 
-      <button id="railNewBtn" type="button" class="rail-btn cursor-pointer" title="Nouvelle discussion">
-        <span class="rail-icon-slot">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <button id="quickNewBtnCollapsed" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Nouvelle réunion">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
           </svg>
-        </span>
-        <span class="rail-label-overlay pl-2">Nouvelle discussion</span>
-      </button>
+        </button>
 
-      <button id="railSearchBtn" type="button" class="rail-btn cursor-pointer" title="Rechercher une discussion">
-        <span class="rail-icon-slot">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-        </span>
-        <span class="rail-label-overlay pl-2">Rechercher une discussion</span>
-      </button>
-
-      <button id="railTasksBtn" type="button" class="rail-btn cursor-pointer" title="Engagements & Agenda">
-        <span class="rail-icon-slot">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <button id="quickTasksBtnCollapsed" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Engagements et agenda">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
-        </span>
-        <span class="rail-label-overlay pl-2">Engagements &amp; Agenda</span>
-      </button>
+        </button>
+      </div>
 
-      <button id="railHistoryBtn" type="button" class="rail-btn cursor-pointer" title="Historique des séances">
-        <span class="rail-icon-slot relative">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 14"></polyline>
+      <button id="openAccountBtnCollapsed" type="button" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center cursor-pointer" title="Compte & Réglages">
+        <span id="collapsedAvatarSlot" class="flex items-center justify-center text-xs font-bold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
           </svg>
-          <span id="historyDotPing" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-sky-400"></span>
         </span>
-        <span class="rail-label-overlay pl-2">Historique des séances</span>
       </button>
     </div>
 
-    <div class="flex flex-col gap-1.5">
-      <button id="railSettingsBtn" type="button" class="rail-btn cursor-pointer" title="Réglages & Export ZIP">
-        <span class="rail-icon-slot">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </span>
-        <span class="rail-label-overlay pl-2">Réglages &amp; Export ZIP</span>
-      </button>
+    <!-- ÉTAT OUVERT : En-tête DOTS + Recherche + Bouton fermer | 2 boutons | Historique défilant en bas -->
+    <div class="sidebar-expanded-content flex flex-col h-full p-3.5 gap-3 overflow-hidden">
 
-      <button id="railProfileBtn" type="button" class="rail-btn cursor-pointer" title="Compte & Nom affiché">
-        <span class="rail-icon-slot">
-          <span id="profileAvatarBadge" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center shrink-0">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Haut : DOTS à gauche, Recherche + bouton fermer alignés à droite -->
+      <div class="flex items-center justify-between gap-2 pb-1">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg width="26" height="26" viewBox="0 0 120 120" class="shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradOpen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8"></stop>
+                <stop offset="55%" stop-color="#4f9cf9"></stop>
+                <stop offset="100%" stop-color="#38bdf8"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" stroke="rgba(148,163,184,0.22)" stroke-width="2"></rect>
+            <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4"></circle>
+            <circle cx="60" cy="60" r="16.5" fill="url(#logoGradOpen)"></circle>
+            <circle cx="37" cy="37" r="8.2" fill="#22c55e"></circle>
+            <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
+            <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
+          </svg>
+          <span class="text-sm font-extrabold tracking-wide text-white truncate">DOTS</span>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="toggleSearchBarBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Rechercher dans l'historique">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </button>
+
+          <button id="closeSidebarBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer" title="Fermer le panneau latéral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M9 3v18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de recherche masquée jusqu'au clic sur l'icône loupe -->
+      <div id="sidebarSearchWrap" class="hidden">
+        <input id="drawerSearchBox" type="text" placeholder="Rechercher une discussion..." class="w-full rounded-xl bg-[#050811] border border-slate-800 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500">
+      </div>
+
+      <!-- Uniquement 2 boutons : Nouvelle réunion & Engagements et agenda -->
+      <div class="flex flex-col gap-1.5">
+        <button id="navNewMeetingBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-xs font-semibold text-white border border-slate-800 transition cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400 shrink-0">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Nouvelle réunion</span>
+        </button>
+
+        <button id="navTasksModalBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-xs font-semibold text-white border border-slate-800 transition cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 shrink-0">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Engagements et agenda</span>
+        </button>
+      </div>
+
+      <!-- Historique des séances / discussions en bas, défilant -->
+      <div class="flex-1 min-h-0 flex flex-col pt-2 border-t border-slate-800/80">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Discussions &amp; séances</span>
+          <span id="archiveCountBadge" class="text-[11px] text-slate-500">0</span>
+        </div>
+        <div id="archivesList" class="flex-1 overflow-y-auto space-y-2 pr-1">
+          <p class="text-xs text-slate-500 italic px-1">Aucune séance enregistrée.</p>
+        </div>
+      </div>
+
+      <!-- Pied discret : Compte / Réglages -->
+      <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+        <button id="openAccountFromDrawerBtn" type="button" class="flex-1 flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-800/80 text-left cursor-pointer min-w-0">
+          <span id="drawerAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center shrink-0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </span>
-        </span>
-        <span class="rail-label-overlay pl-2 flex flex-col text-left leading-tight">
-          <span id="profileNameLabel" class="text-xs font-semibold text-white">Compte</span>
-          <span id="profileSyncSubLabel" class="text-[10px] text-slate-400">Non connecté</span>
-        </span>
-      </button>
+          <span id="drawerProfileName" class="text-xs font-medium text-slate-200 truncate">Compte</span>
+        </button>
+        <button id="openSettingsFromDrawerBtn" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0" title="Réglages">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </aside>
 
-  <!-- TIROIR LATÉRAL GAUCHE -->
-  <div id="leftDrawerBackdrop" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-xs"></div>
-  <div id="leftSlideDrawer" class="fixed top-0 left-16 bottom-0 z-50 w-[calc(100vw-4.5rem)] max-w-sm bg-[#090d1a] border-r border-slate-800 shadow-2xl transform -translate-x-[120%] transition-transform duration-300 flex flex-col">
-    <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-      <span id="drawerHeaderTitle" class="text-sm font-bold text-white">Panneau latéral</span>
-      <button id="closeLeftDrawerBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
-        ×
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
-      <!-- Vue 0 : Description de chaque icône -->
-      <div id="drawerViewMenu" class="space-y-2">
-        <p class="text-[11px] text-slate-400 mb-2">Appuie sur une icône ci-dessous pour l'utiliser :</p>
-
-        <button type="button" data-open-action="new" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
-          <span class="mt-0.5 text-sky-400 shrink-0">✎</span>
-          <div>
-            <div class="text-xs font-semibold text-white">Nouvelle discussion</div>
-            <div class="text-[11px] text-slate-400">Réinitialise l'espace pour lancer un nouvel arbitrage.</div>
-          </div>
-        </button>
-
-        <button type="button" data-open-action="search" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
-          <span class="mt-0.5 text-sky-400 shrink-0">🔍</span>
-          <div>
-            <div class="text-xs font-semibold text-white">Rechercher une discussion</div>
-            <div class="text-[11px] text-slate-400">Cherche une ancienne séance par mot-clé.</div>
-          </div>
-        </button>
-
-        <button type="button" data-open-action="tasks" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
-          <span class="mt-0.5 text-amber-400 shrink-0">▦</span>
-          <div>
-            <div class="text-xs font-semibold text-white">Engagements &amp; Agenda</div>
-            <div class="text-[11px] text-slate-400">Suivi des actions à faire et export calendrier (.ics).</div>
-          </div>
-        </button>
-
-        <button type="button" data-open-action="history" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
-          <span class="mt-0.5 text-emerald-400 shrink-0">🕒</span>
-          <div>
-            <div class="text-xs font-semibold text-white">Historique des séances</div>
-            <div class="text-[11px] text-slate-400">Ouvre et recharge une séance enregistrée.</div>
-          </div>
-        </button>
-
-        <button type="button" data-open-action="settings" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
-          <span class="mt-0.5 text-slate-300 shrink-0">⚙</span>
-          <div>
-            <div class="text-xs font-semibold text-white">Réglages &amp; Export ZIP</div>
-            <div class="text-[11px] text-slate-400">Code d'accès, sauvegarde JSON et archive ZIP.</div>
-          </div>
-        </button>
-
-        <button type="button" data-open-action="account" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
-          <span class="mt-0.5 text-indigo-400 shrink-0">👤</span>
-          <div>
-            <div class="text-xs font-semibold text-white">Compte &amp; Nom affiché</div>
-            <div class="text-[11px] text-slate-400">Nom libre et connexion cloud.</div>
-          </div>
-        </button>
-      </div>
-
-      <!-- Vue 1 : Recherche & Historique -->
-      <div id="drawerViewHistory" class="hidden space-y-3">
-        <input id="drawerSearchBox" type="text" placeholder="Rechercher dans l'historique..." class="w-full rounded-xl bg-[#050811] border border-slate-800 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500">
-        <div class="flex items-center justify-between pt-1">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Séances enregistrées</span>
-          <span id="archiveCountBadge" class="text-[11px] text-slate-500">0</span>
-        </div>
-        <div id="archivesList" class="space-y-2"><p class="text-xs text-slate-500 italic">Aucune séance enregistrée.</p></div>
-      </div>
-
-      <!-- Vue 2 : Engagements & Agenda -->
-      <div id="drawerViewTasks" class="hidden space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Engagements en cours</span>
+  <!-- CADRAN CENTRAL : ENGAGEMENTS & AGENDA -->
+  <div id="tasksCenterModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#0b101e] border border-slate-700 rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-white">Engagements &amp; Agenda</h3>
+        <div class="flex items-center gap-2">
           <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">
-            Rappels Agenda (.ics)
+            Agenda (.ics)
+          </button>
+          <button id="closeTasksModalBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+            ×
           </button>
         </div>
-        <div id="commitmentsList" class="space-y-2"><p class="text-xs text-slate-500 italic">Aucun engagement en attente.</p></div>
+      </div>
+
+      <div id="commitmentsList" class="p-4 overflow-y-auto space-y-2.5 flex-1">
+        <p class="text-xs text-slate-500 italic">Aucun engagement en attente.</p>
       </div>
     </div>
   </div>
 
   <!-- ZONE PRINCIPALE -->
-  <main class="flex-1 min-w-0 pl-16">
-    <div class="max-w-7xl mx-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6">
+  <main class="min-w-0 pl-14">
+    <div class="max-w-7xl mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
-      <!-- Barre mobile : ouvre uniquement le panneau latéral avec les icônes -->
-      <div class="flex md:hidden items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
-        <button id="mobileOpenDrawerBtn" type="button" class="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <span>Panneau latéral</span>
-        </button>
-        <button id="mobileOpenCloudBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">
-          Compte
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-
-        <!-- COLONNE GAUCHE (5/12) -->
-        <section class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4 min-w-0">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-            <h2 class="text-sm font-bold text-white">Mission &amp; Séance</h2>
-            <div class="flex items-center gap-3 text-xs">
-              <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer select-none">
-                <input id="autoSelectToggle" type="checkbox" checked="" class="rounded bg-slate-900 border-slate-700 text-sky-500">
-                <span>Auto-choix</span>
-              </label>
-              <button id="btnAllDots" type="button" class="text-slate-400 hover:text-white cursor-pointer">Tous</button>
-              <button id="btnClearDots" type="button" class="text-slate-400 hover:text-white cursor-pointer">Vider</button>
-            </div>
+      <!-- COLONNE GAUCHE (5/12) : MISSION & SÉANCE -->
+      <section class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 sm:gap-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+          <h2 class="text-sm font-bold text-white">Mission &amp; Séance</h2>
+          <div class="flex items-center gap-2.5 sm:gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer select-none">
+              <input id="autoSelectToggle" type="checkbox" checked="" class="rounded bg-slate-900 border-slate-700 text-sky-500">
+              <span>Auto-choix</span>
+            </label>
+            <button id="btnAllDots" type="button" class="px-1.5 py-0.5 text-slate-400 hover:text-white cursor-pointer">Tous</button>
+            <button id="btnClearDots" type="button" class="px-1.5 py-0.5 text-slate-400 hover:text-white cursor-pointer">Vider</button>
           </div>
+        </div>
 
-          <div id="dotsChipsArea" class="flex flex-wrap gap-1.5" role="group" aria-label="Sélection des Dots"></div>
+        <div id="dotsChipsArea" class="flex flex-wrap gap-1.5" role="group" aria-label="Sélection des Dots"></div>
 
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="missionInput" class="text-xs text-slate-400">Thème / Objectif de réunion</label>
+            <button id="voiceMissionBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">
+              Dicter
+            </button>
+          </div>
+          <textarea id="missionInput" rows="3" placeholder="Écris le nouveau thème de réunion ou ta décision à arbitrer..." class="w-full rounded-xl bg-[#050811] border border-slate-800 focus:border-sky-500 p-3 text-sm text-slate-100 placeholder-slate-500 leading-relaxed resize-y outline-none transition"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="missionInput" class="text-xs text-slate-400">Objectif à arbitrer</label>
-              <button id="voiceMissionBtn" type="button" class="text-[11px] px-2.5 py-0.5 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">
-                Dicter
+            <label for="durationSelect" class="block text-xs text-slate-400 mb-1.5">Format &amp; Durée</label>
+            <select id="durationSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
+              <option value="0" selected="">Express (3 phases)</option>
+              <option value="15">Réfléchie — 15 min</option>
+              <option value="30">Réfléchie — 30 min</option>
+              <option value="60">Réfléchie — 1 heure</option>
+            </select>
+          </div>
+          <div>
+            <label for="presenceSelect" class="block text-xs text-slate-400 mb-1.5">Présence</label>
+            <select id="presenceSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
+              <option value="with_user" selected="">Avec moi (pause si manques)</option>
+              <option value="autonomous">Huis clos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#050811]/90 border border-dashed border-slate-700/80 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-400">Documents (PDF, Word, PPT, CSV, TXT)</span>
+            <label class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 cursor-pointer shrink-0">
+              + Joindre
+              <input id="fileUploadInput" type="file" multiple="" accept=".pdf,.docx,.pptx,.txt,.csv,.json,.md" class="hidden">
+            </label>
+          </div>
+          <div id="attachedDocsList" class="mt-2 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-1">
+          <button id="startReflectiveBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition cursor-pointer">
+            Lancer la réunion réfléchie (Audit → Débat → Décision)
+          </button>
+          <button id="startDirectBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-medium text-xs border border-slate-800 transition cursor-pointer">
+            Lancer en mode direct rapide (1 tour)
+          </button>
+        </div>
+      </section>
+
+      <!-- COLONNE DROITE (7/12) -->
+      <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5 min-w-0">
+
+        <section class="glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="chronoLabel" class="text-xs font-semibold text-sky-300">Comité prêt</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="resumePhaseBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
+                Reprendre la phase
+              </button>
+              <button id="pauseOrbitBtn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#050811] hover:bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer">
+                Pause
+              </button>
+              <button id="downloadPvBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-semibold cursor-pointer">
+                PV (.docx A4)
               </button>
             </div>
-            <textarea id="missionInput" rows="3" placeholder="Décris ta décision, ton projet ou ton problème à arbitrer..." class="w-full rounded-xl bg-[#050811] border border-slate-800 focus:border-sky-500 p-3 text-sm text-slate-100 placeholder-slate-500 leading-relaxed resize-y outline-none transition"></textarea>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="durationSelect" class="block text-xs text-slate-400 mb-1.5">Format &amp; Durée</label>
-              <select id="durationSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
-                <option value="0" selected="">Express (3 phases)</option>
-                <option value="15">Réfléchie — 15 min</option>
-                <option value="30">Réfléchie — 30 min</option>
-                <option value="60">Réfléchie — 1 heure</option>
-              </select>
-            </div>
-            <div>
-              <label for="presenceSelect" class="block text-xs text-slate-400 mb-1.5">Présence</label>
-              <select id="presenceSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
-                <option value="with_user" selected="">Avec moi (pause si manques)</option>
-                <option value="autonomous">Huis clos</option>
-              </select>
-            </div>
-          </div>
+          <div id="orbitStage" class="relative w-full h-64 sm:h-96 rounded-2xl bg-[#04060e] border border-slate-800/90 overflow-hidden select-none">
+            <canvas id="orbitFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none" width="571" height="383"></canvas>
 
-          <div class="rounded-xl bg-[#050811]/90 border border-dashed border-slate-700/80 p-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-400">Documents (PDF, Word, PPT, CSV, TXT)</span>
-              <label class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 cursor-pointer shrink-0">
-                + Joindre
-                <input id="fileUploadInput" type="file" multiple="" accept=".pdf,.docx,.pptx,.txt,.csv,.json,.md" class="hidden">
-              </label>
-            </div>
-            <div id="attachedDocsList" class="mt-2 flex flex-wrap gap-1.5"></div>
-          </div>
+            <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-sky-400/40 radar-wave pointer-events-none"></div>
+            <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-indigo-400/40 radar-wave-delay pointer-events-none"></div>
 
-          <div class="flex flex-col gap-2.5 pt-1">
-            <button id="startReflectiveBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition cursor-pointer">
-              Lancer la réunion réfléchie (Audit → Débat → Décision)
+            <div class="absolute left-1/2 top-1/2 z-20 w-20 h-20 rounded-full core-orb flex flex-col items-center justify-center text-center leading-none border border-white/30">
+              <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
+              <span id="blockingCountPill" class="text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap">0 alerte</span>
+            </div>
+
+            <div id="orbitNodesLayer" class="absolute inset-0 z-30"></div>
+          </div>
+        </section>
+
+        <!-- Bloc Informations Manquantes -->
+        <section id="missingInfoDock" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border-2 border-indigo-500/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold uppercase">Pause</span>
+              <h3 class="text-sm font-semibold text-indigo-100">Informations manquantes avant de trancher</h3>
+            </div>
+            <button id="voiceMissingBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 cursor-pointer">
+              Dicter
             </button>
-            <button id="startDirectBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-medium text-xs border border-slate-800 transition cursor-pointer">
-              Lancer en mode direct rapide (1 tour)
+          </div>
+
+          <ul id="missingQuestionsList" class="space-y-1.5 text-xs sm:text-sm text-indigo-100 list-disc pl-5 mb-3"></ul>
+
+          <textarea id="missingReplyInput" rows="4" placeholder="Écris tes précisions ici (budget FCFA, délais, périmètre...) — zone extensible..." class="w-full rounded-xl bg-[#050811] border border-indigo-400/60 focus:border-indigo-300 p-3 text-sm text-white placeholder-slate-400 leading-relaxed resize-y outline-none"></textarea>
+
+          <div class="mt-3 flex flex-col sm:flex-row gap-2.5">
+            <button id="submitMissingReplyBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+              Envoyer &amp; poursuivre
+            </button>
+            <button id="skipMissingReplyBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
+              Faire avec les infos disponibles
             </button>
           </div>
         </section>
 
-        <!-- COLONNE DROITE (7/12) -->
-        <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
+        <!-- Débat en direct -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <select id="directTargetSelect" class="sm:w-44 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs text-slate-200 outline-none">
+              <option value="all">Tous les dots</option>
+            </select>
+            <input id="directReplyInput" type="text" placeholder="Intervenir en séance..." class="flex-1 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
+            <button id="sendDirectReplyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
+              Envoyer
+            </button>
+          </div>
 
-          <section class="glass-panel rounded-2xl p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span id="chronoLabel" class="text-xs font-semibold text-sky-300">Comité prêt</span>
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="resumePhaseBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
-                  Reprendre la phase
-                </button>
-                <button id="pauseOrbitBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[#050811] hover:bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer">
-                  Pause
-                </button>
-                <button id="downloadPvBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-semibold cursor-pointer">
-                  PV (.docx A4)
-                </button>
-              </div>
-            </div>
+          <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-64 overflow-y-auto pr-1">
+            <p class="text-xs text-slate-500 italic p-2">Configure ta mission à gauche et lance le comité.</p>
+          </div>
+        </section>
 
-            <div id="orbitStage" class="relative w-full h-72 sm:h-96 rounded-2xl bg-[#04060e] border border-slate-800/90 overflow-hidden select-none">
-              <canvas id="orbitFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none" width="571" height="383"></canvas>
-
-              <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-sky-400/40 radar-wave pointer-events-none"></div>
-              <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-indigo-400/40 radar-wave-delay pointer-events-none"></div>
-
-              <div class="absolute left-1/2 top-1/2 z-20 w-20 h-20 rounded-full core-orb flex flex-col items-center justify-center text-center leading-none border border-white/30">
-                <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
-                <span id="blockingCountPill" class="text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap">0 alerte</span>
-              </div>
-
-              <div id="orbitNodesLayer" class="absolute inset-0 z-30"></div>
-            </div>
-          </section>
-
-          <!-- Bloc Informations Manquantes -->
-          <section id="missingInfoDock" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border-2 border-indigo-500/70">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold uppercase">Pause</span>
-                <h3 class="text-sm font-semibold text-indigo-100">Informations manquantes avant de trancher</h3>
-              </div>
-              <button id="voiceMissingBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 cursor-pointer">
-                Dicter
+        <!-- Synthèse & Livrable Exécutif -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 border-emerald-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
+            <h3 class="text-sm font-bold text-emerald-300">Synthèse d'Awa &amp; Livrable</h3>
+            <div class="flex items-center gap-2">
+              <button id="copyDeliverableBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold cursor-pointer">
+                Copier
+              </button>
+              <button id="exportDeliverableDocBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold cursor-pointer">
+                Télécharger (.txt)
               </button>
             </div>
+          </div>
 
-            <ul id="missingQuestionsList" class="space-y-1.5 text-xs sm:text-sm text-indigo-100 list-disc pl-5 mb-3"></ul>
+          <div id="syntheseContainer" class="text-xs sm:text-sm space-y-1.5 text-slate-200">
+            <p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>
+          </div>
 
-            <textarea id="missingReplyInput" rows="4" placeholder="Écris tes précisions ici (budget FCFA, délais, périmètre...) — zone extensible..." class="w-full rounded-xl bg-[#050811] border border-indigo-400/60 focus:border-indigo-300 p-3 text-sm text-white placeholder-slate-400 leading-relaxed resize-y outline-none"></textarea>
+          <div id="deliverableBox" class="hidden rounded-xl bg-[#04060e] border border-sky-500/30 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">Livrable Exécutif</div>
+            <pre id="deliverableContent" class="text-xs text-sky-100/95 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+          </div>
+        </section>
 
-            <div class="mt-3 flex flex-wrap gap-2.5">
-              <button id="submitMissingReplyBtn" type="button" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
-                Envoyer &amp; poursuivre
-              </button>
-              <button id="skipMissingReplyBtn" type="button" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
-                Faire avec les infos disponibles
-              </button>
-            </div>
-          </section>
-
-          <!-- Débat en direct -->
-          <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <select id="directTargetSelect" class="sm:w-44 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs text-slate-200 outline-none">
-                <option value="all">Tous les dots</option>
-              </select>
-              <input id="directReplyInput" type="text" placeholder="Intervenir en séance..." class="flex-1 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
-              <button id="sendDirectReplyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
-                Envoyer
-              </button>
-            </div>
-
-            <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-64 overflow-y-auto pr-1">
-              <p class="text-xs text-slate-500 italic p-2">Configure ta mission à gauche et lance le comité.</p>
-            </div>
-          </section>
-
-          <!-- Synthèse & Livrable Exécutif -->
-          <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 border-emerald-500/25">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
-              <h3 class="text-sm font-bold text-emerald-300">Synthèse d'Awa &amp; Livrable</h3>
-              <div class="flex items-center gap-2">
-                <button id="copyDeliverableBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold cursor-pointer">
-                  Copier
-                </button>
-                <button id="exportDeliverableDocBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold cursor-pointer">
-                  Télécharger (.txt)
-                </button>
-              </div>
-            </div>
-
-            <div id="syntheseContainer" class="text-xs sm:text-sm space-y-1.5 text-slate-200">
-              <p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>
-            </div>
-
-            <div id="deliverableBox" class="hidden rounded-xl bg-[#04060e] border border-sky-500/30 p-3.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">Livrable Exécutif</div>
-              <pre id="deliverableContent" class="text-xs text-sky-100/95 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
-            </div>
-          </section>
-
-        </div>
       </div>
     </div>
   </main>
 
-  <!-- MODALE UNIFIÉE : RÉGLAGES -->
+  <!-- MODALE UNIFIÉE : RÉGLAGES & COMPTE -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#0b101e] border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -827,9 +745,9 @@
       const outBox = document.getElementById("authSignedOutBox");
       const inBox = document.getElementById("authSignedInBox");
       const label = document.getElementById("authUserLabel");
-      const subLabel = document.getElementById("profileSyncSubLabel");
-      const nameLabel = document.getElementById("profileNameLabel");
-      const avatarBadge = document.getElementById("profileAvatarBadge");
+      const drawerName = document.getElementById("drawerProfileName");
+      const collapsedAvatar = document.getElementById("collapsedAvatarSlot");
+      const drawerAvatar = document.getElementById("drawerAvatarBadge");
       const chosenName = getCustomDisplayName();
 
       if (currentUser && currentUser.email) {
@@ -839,24 +757,22 @@
         outBox.classList.add("hidden");
         inBox.classList.remove("hidden");
         label.textContent = `Connecté : ${emailText}`;
-        nameLabel.textContent = displayName;
-        subLabel.textContent = "Synchronisé";
-        subLabel.className = "text-[10px] text-emerald-400";
-        avatarBadge.className = "w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow";
-        avatarBadge.textContent = initial;
+        if (drawerName) drawerName.textContent = displayName;
+        if (collapsedAvatar) collapsedAvatar.textContent = initial;
+        if (drawerAvatar) drawerAvatar.textContent = initial;
       } else {
         outBox.classList.remove("hidden");
         inBox.classList.add("hidden");
         label.textContent = "Non connecté";
-        nameLabel.textContent = chosenName || "Compte";
-        subLabel.textContent = "Non connecté";
-        subLabel.className = "text-[10px] text-slate-400";
+        if (drawerName) drawerName.textContent = chosenName || "Compte";
         if (chosenName) {
-          avatarBadge.className = "w-8 h-8 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow";
-          avatarBadge.textContent = chosenName.trim().charAt(0).toUpperCase();
+          const initial = chosenName.trim().charAt(0).toUpperCase();
+          if (collapsedAvatar) collapsedAvatar.textContent = initial;
+          if (drawerAvatar) drawerAvatar.textContent = initial;
         } else {
-          avatarBadge.className = "w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center shrink-0";
-          avatarBadge.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+          const userSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+          if (collapsedAvatar) collapsedAvatar.innerHTML = userSvg;
+          if (drawerAvatar) drawerAvatar.innerHTML = userSvg;
         }
       }
     }
@@ -1553,7 +1469,7 @@ create policy "Mise a jour de son propre etat DOTS"
     async function launchCommitteeSession({ isReflective }) {
       const mission = document.getElementById("missionInput").value.trim();
       if (!mission) {
-        showToast("Renseigne d'abord la mission à arbitrer.");
+        showToast("Écris d'abord le thème de la réunion.");
         return;
       }
       if (selectedDotIds.length === 0) {
@@ -1780,7 +1696,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     /* ============================================================================
-       8. ORBITE ANIMÉE, TIROIR LATÉRAL & INTERACTIONS
+       8. ORBITE ANIMÉE, PANNEAU LATÉRAL & INTERACTIONS
        ============================================================================ */
     let orbitPaused = false;
     let angleInner = 0;
@@ -1948,7 +1864,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       } else {
         pending.forEach((eng) => {
           const row = document.createElement("div");
-          row.className = "p-2.5 rounded-xl bg-[#050811] border border-slate-800 flex items-center justify-between gap-2 text-xs";
+          row.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 flex items-center justify-between gap-2.5 text-xs";
 
           const span = document.createElement("span");
           span.className = "text-slate-200 leading-snug";
@@ -1956,7 +1872,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-semibold shrink-0 cursor-pointer";
+          btn.className = "px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-semibold shrink-0 cursor-pointer";
           btn.textContent = "Fait";
           btn.onclick = () => {
             eng.status = "done";
@@ -1975,7 +1891,6 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       archList.innerHTML = "";
       const totalDec = appState.decisions_et_alertes.length;
       document.getElementById("archiveCountBadge").textContent = String(totalDec);
-      document.getElementById("historyDotPing").classList.toggle("hidden", totalDec === 0);
 
       const filtered = appState.decisions_et_alertes.filter(
         (d) =>
@@ -1986,26 +1901,26 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
       if (filtered.length === 0) {
         const p = document.createElement("p");
-        p.className = "text-xs text-slate-500 italic";
+        p.className = "text-xs text-slate-500 italic px-1";
         p.textContent = "Aucune séance enregistrée.";
         archList.appendChild(p);
       } else {
         filtered.forEach((d) => {
           const card = document.createElement("div");
-          card.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 hover:border-sky-500/40 transition space-y-1 cursor-pointer";
+          card.className = "p-2.5 rounded-xl bg-[#050811] border border-slate-800 hover:border-sky-500/40 transition space-y-1 cursor-pointer";
 
           const top = document.createElement("div");
-          top.className = "flex items-center justify-between text-[11px]";
+          top.className = "flex items-center justify-between text-[10px]";
           const dateSpan = document.createElement("span");
           dateSpan.className = "text-sky-400 font-semibold";
           dateSpan.textContent = (d.date || "").slice(0, 10);
           const openSpan = document.createElement("span");
           openSpan.className = "text-slate-500";
-          openSpan.textContent = "Charger";
+          openSpan.textContent = "Ouvrir";
           top.append(dateSpan, openSpan);
 
           const title = document.createElement("div");
-          title.className = "text-xs font-medium text-white";
+          title.className = "text-xs font-medium text-white truncate";
           title.textContent = d.sujet;
 
           const sub = document.createElement("div");
@@ -2020,8 +1935,8 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
               livrable_final: d.deliverable || "",
               actions: d.actions || []
             });
-            closeLeftDrawer();
-            showToast("Séance chargée depuis l'historique.");
+            closeSidebar();
+            showToast("Séance chargée.");
           };
           archList.appendChild(card);
         });
@@ -2029,88 +1944,89 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     const sidebarEl = document.getElementById("studioSidebar");
-    const leftDrawer = document.getElementById("leftSlideDrawer");
-    const leftBackdrop = document.getElementById("leftDrawerBackdrop");
-    let drawerIsOpen = false;
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const tasksModal = document.getElementById("tasksCenterModal");
 
-    function toggleSidebarWidth() {
-      sidebarEl.classList.toggle("is-expanded");
+    function openSidebar() {
+      sidebarEl.classList.add("is-open");
+      sidebarBackdrop.classList.remove("hidden");
     }
 
-    function setDrawerView(viewName) {
-      document.getElementById("drawerViewMenu").classList.toggle("hidden", viewName !== "menu");
-      document.getElementById("drawerViewHistory").classList.toggle("hidden", viewName !== "history");
-      document.getElementById("drawerViewTasks").classList.toggle("hidden", viewName !== "tasks");
-
-      const titleMap = {
-        menu: "Panneau latéral",
-        history: "Historique & Recherche",
-        tasks: "Engagements & Agenda"
-      };
-      document.getElementById("drawerHeaderTitle").textContent = titleMap[viewName] || "Panneau latéral";
+    function closeSidebar() {
+      sidebarEl.classList.remove("is-open");
+      sidebarBackdrop.classList.add("hidden");
     }
 
-    const openLeftDrawer = (viewName = "menu", focusSearch = false) => {
-      drawerIsOpen = true;
-      setDrawerView(viewName);
-      leftBackdrop.classList.remove("hidden");
-      leftDrawer.classList.remove("-translate-x-[120%]");
-      if (focusSearch) setTimeout(() => document.getElementById("drawerSearchBox").focus(), 120);
-    };
+    function toggleSidebar() {
+      if (sidebarEl.classList.contains("is-open")) closeSidebar();
+      else openSidebar();
+    }
 
-    const closeLeftDrawer = () => {
-      drawerIsOpen = false;
-      leftBackdrop.classList.add("hidden");
-      leftDrawer.classList.add("-translate-x-[120%]");
-      setDrawerView("menu");
-    };
+    function openTasksCenterModal() {
+      renderDrawerItems();
+      tasksModal.classList.remove("hidden");
+    }
 
-    function runNewSession() {
+    function closeTasksCenterModal() {
+      tasksModal.classList.add("hidden");
+    }
+
+    function goToNewMeetingTheme() {
       clearAllTimers();
-      document.getElementById("missionInput").value = "";
-      document.getElementById("debateLogFeed").innerHTML = `<p class="text-xs text-slate-500 italic p-2">Nouvelle séance prête.</p>`;
+      closeSidebar();
+      closeTasksCenterModal();
+      const input = document.getElementById("missionInput");
+      input.value = "";
+      document.getElementById("debateLogFeed").innerHTML = `<p class="text-xs text-slate-500 italic p-2">Écris ton nouveau thème de réunion ci-dessous.</p>`;
       document.getElementById("syntheseContainer").innerHTML = `<p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>`;
       document.getElementById("deliverableBox").classList.add("hidden");
-      document.getElementById("chronoLabel").textContent = "Comité prêt";
+      document.getElementById("chronoLabel").textContent = "Nouvelle réunion";
       userManuallyEditedDots = false;
-      closeLeftDrawer();
-      document.getElementById("missionInput").focus();
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
     }
 
-    document.querySelectorAll(".drawer-icon-item").forEach((btn) => {
-      btn.onclick = () => {
-        const action = btn.dataset.openAction;
-        if (action === "new") runNewSession();
-        else if (action === "search") {
-          setDrawerView("history");
-          setTimeout(() => document.getElementById("drawerSearchBox").focus(), 100);
-        } else if (action === "history") setDrawerView("history");
-        else if (action === "tasks") setDrawerView("tasks");
-        else if (action === "settings") {
-          closeLeftDrawer();
-          openSettingsModal("tabAccess");
-        } else if (action === "account") {
-          closeLeftDrawer();
-          openSettingsModal("tabCloud");
-        }
-      };
+    // Ouverture à la souris sur ordinateur quand la souris est sur la barre fermée
+    sidebarEl.addEventListener("mouseenter", () => {
+      if (window.matchMedia("(min-width: 768px)").matches && !sidebarEl.classList.contains("is-open")) {
+        openSidebar();
+      }
     });
 
-    document.getElementById("sidebarToggleBtn").onclick = (e) => {
+    document.getElementById("openSidebarBtnCollapsed").onclick = (e) => {
       e.stopPropagation();
-      toggleSidebarWidth();
+      openSidebar();
     };
-    document.getElementById("railNewBtn").onclick = runNewSession;
-    document.getElementById("railSearchBtn").onclick = () => openLeftDrawer("history", true);
-    document.getElementById("railTasksBtn").onclick = () => openLeftDrawer("tasks", false);
-    document.getElementById("railHistoryBtn").onclick = () => openLeftDrawer("history", false);
-    document.getElementById("toggleLeftDrawerLogo").onclick = () => openLeftDrawer("menu", false);
-    document.getElementById("mobileOpenDrawerBtn").onclick = () => openLeftDrawer("menu", false);
-    document.getElementById("closeLeftDrawerBtn").onclick = closeLeftDrawer;
-    leftBackdrop.onclick = closeLeftDrawer;
+    document.getElementById("closeSidebarBtn").onclick = (e) => {
+      e.stopPropagation();
+      closeSidebar();
+    };
+    sidebarBackdrop.onclick = closeSidebar;
+
+    document.getElementById("toggleSearchBarBtn").onclick = () => {
+      const wrap = document.getElementById("sidebarSearchWrap");
+      wrap.classList.toggle("hidden");
+      if (!wrap.classList.contains("hidden")) {
+        setTimeout(() => document.getElementById("drawerSearchBox").focus(), 60);
+      }
+    };
     document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
 
+    document.getElementById("navNewMeetingBtn").onclick = goToNewMeetingTheme;
+    document.getElementById("quickNewBtnCollapsed").onclick = goToNewMeetingTheme;
+
+    document.getElementById("navTasksModalBtn").onclick = () => {
+      closeSidebar();
+      openTasksCenterModal();
+    };
+    document.getElementById("quickTasksBtnCollapsed").onclick = openTasksCenterModal;
+    document.getElementById("closeTasksModalBtn").onclick = closeTasksCenterModal;
+    tasksModal.onclick = (e) => {
+      if (e.target === tasksModal) closeTasksCenterModal();
+    };
+
     function openSettingsModal(tabId = "tabAccess") {
+      closeSidebar();
       document.getElementById("accessCodeInput").value = localStorage.getItem(ACCESS_CODE_STORAGE) || "";
       document.getElementById("customDisplayNameInput").value = getCustomDisplayName();
       document.getElementById("settingsModal").classList.remove("hidden");
@@ -2127,9 +2043,9 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       });
     }
 
-    document.getElementById("railSettingsBtn").onclick = () => openSettingsModal("tabAccess");
-    document.getElementById("railProfileBtn").onclick = () => openSettingsModal("tabCloud");
-    document.getElementById("mobileOpenCloudBtn").onclick = () => openSettingsModal("tabCloud");
+    document.getElementById("openAccountBtnCollapsed").onclick = () => openSettingsModal("tabCloud");
+    document.getElementById("openAccountFromDrawerBtn").onclick = () => openSettingsModal("tabCloud");
+    document.getElementById("openSettingsFromDrawerBtn").onclick = () => openSettingsModal("tabAccess");
     document.getElementById("closeSettingsModalBtn").onclick = () =>
       document.getElementById("settingsModal").classList.add("hidden");
     document.querySelectorAll(".settings-tab").forEach((btn) => {
