@@ -81,11 +81,11 @@
 </head>
 <body class="flex">
 
-  <!-- BARRE LATÉRALE GAUCHE RÉTRACTABLE AU SURVOL -->
-  <aside id="studioSidebar" class="group/sidebar fixed top-0 left-0 bottom-0 z-50 w-16 hover:w-64 bg-[#070a13]/95 backdrop-blur-md border-r border-slate-800/80 flex flex-col justify-between py-4 px-3 transition-all duration-300 ease-out overflow-hidden shadow-2xl select-none">
+  <!-- BARRE LATÉRALE GAUCHE -->
+  <aside id="studioSidebar" class="group/sidebar fixed top-0 left-0 bottom-0 z-50 w-16 md:hover:w-64 bg-[#070a13]/95 backdrop-blur-md border-r border-slate-800/80 flex flex-col justify-between py-4 px-3 transition-all duration-300 ease-out overflow-hidden shadow-2xl select-none">
     <div class="flex flex-col gap-2">
       <button id="toggleLeftDrawerLogo" type="button" class="flex items-center gap-3.5 px-0.5 py-1 mb-3 rounded-xl text-left cursor-pointer">
-        <svg width="36" height="36" viewBox="0 0 120 120" class="shrink-0 transition-transform group-hover/sidebar:scale-105" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 120 120" class="shrink-0 transition-transform md:group-hover/sidebar:scale-105" aria-hidden="true">
           <defs>
             <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#818cf8"></stop>
@@ -100,7 +100,7 @@
           <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
           <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
         </svg>
-        <span class="text-base font-extrabold tracking-wide text-white whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="hidden md:inline text-base font-extrabold tracking-wide text-white whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
           DOTS
         </span>
       </button>
@@ -110,7 +110,7 @@
           <path d="M12 20h9"></path>
           <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
         </svg>
-        <span class="text-xs font-medium whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
           Nouvelle séance
         </span>
       </button>
@@ -120,7 +120,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <span class="text-xs font-medium whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
           Rechercher une discussion
         </span>
       </button>
@@ -132,7 +132,7 @@
           <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
           <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
-        <span class="text-xs font-medium whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
           Engagements &amp; Agenda
         </span>
       </button>
@@ -145,7 +145,7 @@
           </svg>
           <span id="historyDotPing" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-sky-400"></span>
         </div>
-        <span class="text-xs font-medium whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
           Historique des séances
         </span>
       </button>
@@ -157,18 +157,21 @@
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
-        <span class="text-xs font-medium whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
           Réglages &amp; Export ZIP
         </span>
       </button>
 
-      <button id="railProfileBtn" type="button" class="flex items-center gap-3 px-0.5 py-1 rounded-xl hover:bg-slate-800/60 transition cursor-pointer">
-        <span id="profileAvatarBadge" class="w-9 h-9 rounded-full bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-lg shadow-rose-500/30">
-          I
+      <button id="railProfileBtn" type="button" class="flex items-center gap-3 px-0.5 py-1 rounded-xl hover:bg-slate-800/60 transition cursor-pointer" title="Compte Cloud & Synchronisation">
+        <span id="profileAvatarBadge" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
         </span>
-        <div class="flex flex-col text-left whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          <span id="profileNameLabel" class="text-xs font-semibold text-white">Iba Khalil</span>
-          <span id="profileSyncSubLabel" class="text-[10px] text-slate-400">Mode Local</span>
+        <div class="hidden md:flex flex-col text-left whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
+          <span id="profileNameLabel" class="text-xs font-semibold text-white">Compte</span>
+          <span id="profileSyncSubLabel" class="text-[10px] text-slate-400">Non connecté</span>
         </div>
       </button>
     </div>
@@ -176,7 +179,7 @@
 
   <!-- TIROIR LATÉRAL GAUCHE DÉPLIABLE -->
   <div id="leftDrawerBackdrop" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-xs"></div>
-  <div id="leftSlideDrawer" class="fixed top-0 left-16 bottom-0 z-50 w-80 sm:w-96 bg-[#090d1a] border-r border-slate-800 shadow-2xl transform -translate-x-[120%] transition-transform duration-300 flex flex-col">
+  <div id="leftSlideDrawer" class="fixed top-0 left-16 bottom-0 z-50 w-[calc(100vw-4.5rem)] max-w-sm bg-[#090d1a] border-r border-slate-800 shadow-2xl transform -translate-x-[120%] transition-transform duration-300 flex flex-col">
     <div class="p-4 border-b border-slate-800 flex items-center justify-between">
       <span class="text-sm font-bold text-white">Discussions &amp; Engagements</span>
       <button id="closeLeftDrawerBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
@@ -208,176 +211,194 @@
   </div>
 
   <!-- ZONE PRINCIPALE -->
-  <main class="flex-1 pl-16">
-    <div class="max-w-7xl mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main class="flex-1 min-w-0 pl-16">
+    <div class="max-w-7xl mx-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6">
 
-      <!-- COLONNE GAUCHE (5/12) -->
-      <section class="lg:col-span-5 glass-panel rounded-2xl p-5 flex flex-col gap-4">
-        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-          <h2 class="text-sm font-bold text-white">Mission &amp; Séance</h2>
-          <div class="flex items-center gap-3 text-xs">
-            <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer select-none">
-              <input id="autoSelectToggle" type="checkbox" checked="" class="rounded bg-slate-900 border-slate-700 text-sky-500">
-              <span>Auto-choix</span>
-            </label>
-            <button id="btnAllDots" type="button" class="text-slate-400 hover:text-white cursor-pointer">Tous</button>
-            <button id="btnClearDots" type="button" class="text-slate-400 hover:text-white cursor-pointer">Vider</button>
+      <!-- Barre d'accès rapide mobile pour ouvrir le tiroir latéral d'un appui -->
+      <div class="flex md:hidden items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
+        <button id="mobileOpenDrawerBtn" type="button" class="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Historique &amp; Engagements</span>
+        </button>
+        <button id="mobileOpenCloudBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">
+          Compte
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+        <!-- COLONNE GAUCHE (5/12) -->
+        <section class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <h2 class="text-sm font-bold text-white">Mission &amp; Séance</h2>
+            <div class="flex items-center gap-3 text-xs">
+              <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer select-none">
+                <input id="autoSelectToggle" type="checkbox" checked="" class="rounded bg-slate-900 border-slate-700 text-sky-500">
+                <span>Auto-choix</span>
+              </label>
+              <button id="btnAllDots" type="button" class="text-slate-400 hover:text-white cursor-pointer">Tous</button>
+              <button id="btnClearDots" type="button" class="text-slate-400 hover:text-white cursor-pointer">Vider</button>
+            </div>
           </div>
-        </div>
 
-        <div id="dotsChipsArea" class="flex flex-wrap gap-1.5" role="group" aria-label="Sélection des Dots"></div>
+          <div id="dotsChipsArea" class="flex flex-wrap gap-1.5" role="group" aria-label="Sélection des Dots"></div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="missionInput" class="text-xs text-slate-400">Objectif à arbitrer</label>
-            <button id="voiceMissionBtn" type="button" class="text-[11px] px-2.5 py-0.5 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">
-              Dicter
-            </button>
-          </div>
-          <textarea id="missionInput" rows="3" placeholder="Décris ta décision, ton projet ou ton problème à arbitrer..." class="w-full rounded-xl bg-[#050811] border border-slate-800 focus:border-sky-500 p-3 text-sm text-slate-100 placeholder-slate-500 leading-relaxed resize-y outline-none transition"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="durationSelect" class="block text-xs text-slate-400 mb-1.5">Format &amp; Durée</label>
-            <select id="durationSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
-              <option value="0" selected="">Express (3 phases)</option>
-              <option value="15">Réfléchie — 15 min</option>
-              <option value="30">Réfléchie — 30 min</option>
-              <option value="60">Réfléchie — 1 heure</option>
-            </select>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="missionInput" class="text-xs text-slate-400">Objectif à arbitrer</label>
+              <button id="voiceMissionBtn" type="button" class="text-[11px] px-2.5 py-0.5 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">
+                Dicter
+              </button>
+            </div>
+            <textarea id="missionInput" rows="3" placeholder="Décris ta décision, ton projet ou ton problème à arbitrer..." class="w-full rounded-xl bg-[#050811] border border-slate-800 focus:border-sky-500 p-3 text-sm text-slate-100 placeholder-slate-500 leading-relaxed resize-y outline-none transition"></textarea>
           </div>
-          <div>
-            <label for="presenceSelect" class="block text-xs text-slate-400 mb-1.5">Présence</label>
-            <select id="presenceSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
-              <option value="with_user" selected="">Avec moi (pause si manques)</option>
-              <option value="autonomous">Huis clos</option>
-            </select>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="durationSelect" class="block text-xs text-slate-400 mb-1.5">Format &amp; Durée</label>
+              <select id="durationSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
+                <option value="0" selected="">Express (3 phases)</option>
+                <option value="15">Réfléchie — 15 min</option>
+                <option value="30">Réfléchie — 30 min</option>
+                <option value="60">Réfléchie — 1 heure</option>
+              </select>
+            </div>
+            <div>
+              <label for="presenceSelect" class="block text-xs text-slate-400 mb-1.5">Présence</label>
+              <select id="presenceSelect" class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-slate-100 outline-none focus:border-sky-500">
+                <option value="with_user" selected="">Avec moi (pause si manques)</option>
+                <option value="autonomous">Huis clos</option>
+              </select>
+            </div>
           </div>
+
+          <div class="rounded-xl bg-[#050811]/90 border border-dashed border-slate-700/80 p-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">Documents (PDF, Word, PPT, CSV, TXT)</span>
+              <label class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 cursor-pointer shrink-0">
+                + Joindre
+                <input id="fileUploadInput" type="file" multiple="" accept=".pdf,.docx,.pptx,.txt,.csv,.json,.md" class="hidden">
+              </label>
+            </div>
+            <div id="attachedDocsList" class="mt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5 pt-1">
+            <button id="startReflectiveBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition cursor-pointer">
+              Lancer la réunion réfléchie (Audit → Débat → Décision)
+            </button>
+            <button id="startDirectBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-medium text-xs border border-slate-800 transition cursor-pointer">
+              Lancer en mode direct rapide (1 tour)
+            </button>
+          </div>
+        </section>
+
+        <!-- COLONNE DROITE (7/12) -->
+        <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
+
+          <section class="glass-panel rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span id="chronoLabel" class="text-xs font-semibold text-sky-300">Comité prêt</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="resumePhaseBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
+                  Reprendre la phase
+                </button>
+                <button id="pauseOrbitBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[#050811] hover:bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer">
+                  Pause
+                </button>
+                <button id="downloadPvBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-semibold cursor-pointer">
+                  PV (.docx A4)
+                </button>
+              </div>
+            </div>
+
+            <div id="orbitStage" class="relative w-full h-72 sm:h-96 rounded-2xl bg-[#04060e] border border-slate-800/90 overflow-hidden select-none">
+              <canvas id="orbitFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none" width="571" height="383"></canvas>
+
+              <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-sky-400/40 radar-wave pointer-events-none"></div>
+              <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-indigo-400/40 radar-wave-delay pointer-events-none"></div>
+
+              <div class="absolute left-1/2 top-1/2 z-20 w-20 h-20 rounded-full core-orb flex flex-col items-center justify-center text-center leading-none border border-white/30">
+                <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
+                <span id="blockingCountPill" class="text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap">0 alerte</span>
+              </div>
+
+              <div id="orbitNodesLayer" class="absolute inset-0 z-30"></div>
+            </div>
+          </section>
+
+          <!-- Bloc Informations Manquantes -->
+          <section id="missingInfoDock" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border-2 border-indigo-500/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold uppercase">Pause</span>
+                <h3 class="text-sm font-semibold text-indigo-100">Informations manquantes avant de trancher</h3>
+              </div>
+              <button id="voiceMissingBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 cursor-pointer">
+                Dicter
+              </button>
+            </div>
+
+            <ul id="missingQuestionsList" class="space-y-1.5 text-xs sm:text-sm text-indigo-100 list-disc pl-5 mb-3"></ul>
+
+            <textarea id="missingReplyInput" rows="4" placeholder="Écris tes précisions ici (budget FCFA, délais, périmètre...) — zone extensible..." class="w-full rounded-xl bg-[#050811] border border-indigo-400/60 focus:border-indigo-300 p-3 text-sm text-white placeholder-slate-400 leading-relaxed resize-y outline-none"></textarea>
+
+            <div class="mt-3 flex flex-wrap gap-2.5">
+              <button id="submitMissingReplyBtn" type="button" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+                Envoyer &amp; poursuivre
+              </button>
+              <button id="skipMissingReplyBtn" type="button" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                Faire avec les infos disponibles
+              </button>
+            </div>
+          </section>
+
+          <!-- Débat en direct -->
+          <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <select id="directTargetSelect" class="sm:w-44 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs text-slate-200 outline-none">
+                <option value="all">Tous les dots</option>
+              </select>
+              <input id="directReplyInput" type="text" placeholder="Intervenir en séance..." class="flex-1 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
+              <button id="sendDirectReplyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
+                Envoyer
+              </button>
+            </div>
+
+            <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-64 overflow-y-auto pr-1">
+              <p class="text-xs text-slate-500 italic p-2">Configure ta mission à gauche et lance le comité.</p>
+            </div>
+          </section>
+
+          <!-- Synthèse & Livrable Exécutif -->
+          <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 border-emerald-500/25">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
+              <h3 class="text-sm font-bold text-emerald-300">Synthèse d'Awa &amp; Livrable</h3>
+              <div class="flex items-center gap-2">
+                <button id="copyDeliverableBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold cursor-pointer">
+                  Copier
+                </button>
+                <button id="exportDeliverableDocBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold cursor-pointer">
+                  Télécharger (.txt)
+                </button>
+              </div>
+            </div>
+
+            <div id="syntheseContainer" class="text-xs sm:text-sm space-y-1.5 text-slate-200">
+              <p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>
+            </div>
+
+            <div id="deliverableBox" class="hidden rounded-xl bg-[#04060e] border border-sky-500/30 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">Livrable Exécutif</div>
+              <pre id="deliverableContent" class="text-xs text-sky-100/95 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+            </div>
+          </section>
+
         </div>
-
-        <div class="rounded-xl bg-[#050811]/90 border border-dashed border-slate-700/80 p-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-400">Documents (PDF, Word, PPT, CSV, TXT)</span>
-            <label class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 cursor-pointer">
-              + Joindre
-              <input id="fileUploadInput" type="file" multiple="" accept=".pdf,.docx,.pptx,.txt,.csv,.json,.md" class="hidden">
-            </label>
-          </div>
-          <div id="attachedDocsList" class="mt-2 flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div class="flex flex-col gap-2.5 pt-1">
-          <button id="startReflectiveBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition cursor-pointer">
-            Lancer la réunion réfléchie (Audit → Débat → Décision)
-          </button>
-          <button id="startDirectBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-medium text-xs border border-slate-800 transition cursor-pointer">
-            Lancer en mode direct rapide (1 tour)
-          </button>
-        </div>
-      </section>
-
-      <!-- COLONNE DROITE (7/12) -->
-      <div class="lg:col-span-7 flex flex-col gap-5">
-
-        <section class="glass-panel rounded-2xl p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span id="chronoLabel" class="text-xs font-semibold text-sky-300">Comité prêt</span>
-            <div class="flex items-center gap-2">
-              <button id="resumePhaseBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
-                Reprendre la phase
-              </button>
-              <button id="pauseOrbitBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[#050811] hover:bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer">
-                Pause
-              </button>
-              <button id="downloadPvBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-semibold cursor-pointer">
-                PV (.docx A4)
-              </button>
-            </div>
-          </div>
-
-          <div id="orbitStage" class="relative w-full h-80 sm:h-96 rounded-2xl bg-[#04060e] border border-slate-800/90 overflow-hidden select-none">
-            <canvas id="orbitFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none" width="571" height="383"></canvas>
-
-            <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-sky-400/40 radar-wave pointer-events-none"></div>
-            <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-indigo-400/40 radar-wave-delay pointer-events-none"></div>
-
-            <div class="absolute left-1/2 top-1/2 z-20 w-20 h-20 rounded-full core-orb flex flex-col items-center justify-center text-center leading-none border border-white/30">
-              <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
-              <span id="blockingCountPill" class="text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap">0 alerte</span>
-            </div>
-
-            <div id="orbitNodesLayer" class="absolute inset-0 z-30"></div>
-          </div>
-        </section>
-
-        <!-- Bloc Informations Manquantes -->
-        <section id="missingInfoDock" class="hidden glass-panel rounded-2xl p-5 border-2 border-indigo-500/70">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold uppercase">Pause</span>
-              <h3 class="text-sm font-semibold text-indigo-100">Informations manquantes avant de trancher</h3>
-            </div>
-            <button id="voiceMissingBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 cursor-pointer">
-              Dicter
-            </button>
-          </div>
-
-          <ul id="missingQuestionsList" class="space-y-1.5 text-xs sm:text-sm text-indigo-100 list-disc pl-5 mb-3"></ul>
-
-          <textarea id="missingReplyInput" rows="4" placeholder="Écris tes précisions ici (budget FCFA, délais, périmètre...) — zone extensible..." class="w-full rounded-xl bg-[#050811] border border-indigo-400/60 focus:border-indigo-300 p-3 text-sm text-white placeholder-slate-400 leading-relaxed resize-y outline-none"></textarea>
-
-          <div class="mt-3 flex flex-wrap gap-2.5">
-            <button id="submitMissingReplyBtn" type="button" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
-              Envoyer &amp; poursuivre
-            </button>
-            <button id="skipMissingReplyBtn" type="button" class="flex-1 min-w-[190px] py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
-              Faire avec les infos disponibles
-            </button>
-          </div>
-        </section>
-
-        <!-- Débat en direct -->
-        <section class="glass-panel rounded-2xl p-5 flex flex-col gap-3">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <select id="directTargetSelect" class="sm:w-44 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs text-slate-200 outline-none">
-              <option value="all">Tous les dots</option>
-            </select>
-            <input id="directReplyInput" type="text" placeholder="Intervenir en séance..." class="flex-1 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
-            <button id="sendDirectReplyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
-              Envoyer
-            </button>
-          </div>
-
-          <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-64 overflow-y-auto pr-1">
-            <p class="text-xs text-slate-500 italic p-2">Configure ta mission à gauche et lance le comité.</p>
-          </div>
-        </section>
-
-        <!-- Synthèse & Livrable Exécutif -->
-        <section class="glass-panel rounded-2xl p-5 flex flex-col gap-3.5 border-emerald-500/25">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
-            <h3 class="text-sm font-bold text-emerald-300">Synthèse d'Awa &amp; Livrable</h3>
-            <div class="flex items-center gap-2">
-              <button id="copyDeliverableBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold cursor-pointer">
-                Copier
-              </button>
-              <button id="exportDeliverableDocBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold cursor-pointer">
-                Télécharger (.txt)
-              </button>
-            </div>
-          </div>
-
-          <div id="syntheseContainer" class="text-xs sm:text-sm space-y-1.5 text-slate-200">
-            <p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>
-          </div>
-
-          <div id="deliverableBox" class="hidden rounded-xl bg-[#04060e] border border-sky-500/30 p-3.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">Livrable Exécutif</div>
-            <pre id="deliverableContent" class="text-xs text-sky-100/95 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
-          </div>
-        </section>
-
       </div>
     </div>
   </main>
@@ -418,7 +439,7 @@
       <!-- Onglet 2 : Compte Cloud Supabase Auth -->
       <div id="tabCloud" class="settings-pane hidden space-y-3">
         <p class="text-xs text-slate-300 leading-relaxed">
-          Synchronise tes séances et engagements entre ordinateur et iPhone via <strong>Supabase Auth</strong> (protégé par RLS <code>auth.uid() = user_id</code>).
+          Synchronise tes séances et engagements entre appareils via <strong>Supabase Auth</strong> (protégé par RLS <code>auth.uid() = user_id</code>).
         </p>
         <div class="grid grid-cols-1 gap-2">
           <input id="sbUrlInput" type="url" placeholder="Supabase Project URL (https://xxxx.supabase.co)" class="w-full rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
@@ -427,7 +448,7 @@
 
         <div id="authSignedOutBox" class="pt-2 border-t border-slate-800 space-y-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="authEmailInput" type="email" placeholder="Ton email" class="rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
+            <input id="authEmailInput" type="email" placeholder="Adresse email" class="rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
             <input id="authPasswordInput" type="password" placeholder="Mot de passe" class="rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
           </div>
           <div class="flex flex-wrap gap-2">
@@ -444,8 +465,8 @@
         </div>
 
         <div id="authSignedInBox" class="hidden pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
-          <span id="authUserLabel" class="text-xs text-emerald-300 font-medium">Connecté</span>
-          <div class="flex gap-2">
+          <span id="authUserLabel" class="text-xs text-emerald-300 font-medium truncate">Connecté</span>
+          <div class="flex gap-2 shrink-0">
             <button id="sbForceSyncBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 text-xs cursor-pointer">
               Synchroniser
             </button>
@@ -655,20 +676,31 @@
       const label = document.getElementById("authUserLabel");
       const subLabel = document.getElementById("profileSyncSubLabel");
       const nameLabel = document.getElementById("profileNameLabel");
+      const avatarBadge = document.getElementById("profileAvatarBadge");
+      const mobileCloudBtn = document.getElementById("mobileOpenCloudBtn");
 
-      if (currentUser) {
+      if (currentUser && currentUser.email) {
+        const emailText = currentUser.email;
+        const initial = emailText.trim().charAt(0).toUpperCase() || "U";
         outBox.classList.add("hidden");
         inBox.classList.remove("hidden");
-        label.textContent = `Connecté : ${currentUser.email}`;
-        nameLabel.textContent = currentUser.email.split("@")[0];
-        subLabel.textContent = "Compte synchronisé";
+        label.textContent = `Connecté : ${emailText}`;
+        nameLabel.textContent = emailText.split("@")[0];
+        subLabel.textContent = "Synchronisé";
         subLabel.className = "text-[10px] text-emerald-400";
+        avatarBadge.className = "w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow";
+        avatarBadge.textContent = initial;
+        if (mobileCloudBtn) mobileCloudBtn.textContent = "Connecté";
       } else {
         outBox.classList.remove("hidden");
         inBox.classList.add("hidden");
-        nameLabel.textContent = "Iba Khalil";
-        subLabel.textContent = "Mode Local";
+        label.textContent = "Non connecté";
+        nameLabel.textContent = "Compte";
+        subLabel.textContent = "Non connecté";
         subLabel.className = "text-[10px] text-slate-400";
+        avatarBadge.className = "w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0";
+        avatarBadge.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+        if (mobileCloudBtn) mobileCloudBtn.textContent = "Compte";
       }
     }
 
@@ -1083,7 +1115,10 @@ self.addEventListener("fetch", (event) => {
 
       zip.file(
         "supabase_setup.sql",
-        `create table if not exists public.dots_user_states (
+        `grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.dots_user_states to authenticated;
+
+create table if not exists public.dots_user_states (
   user_id uuid primary key references auth.users(id) on delete cascade,
   state_json jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
@@ -1093,15 +1128,19 @@ alter table public.dots_user_states enable row level security;
 
 create policy "Lecture de son propre etat DOTS"
   on public.dots_user_states for select
+  to authenticated
   using (auth.uid() = user_id);
 
 create policy "Ecriture de son propre etat DOTS"
   on public.dots_user_states for insert
+  to authenticated
   with check (auth.uid() = user_id);
 
 create policy "Mise a jour de son propre etat DOTS"
   on public.dots_user_states for update
-  using (auth.uid() = user_id);`
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);`
       );
 
       zip.file(
@@ -1222,7 +1261,7 @@ create policy "Mise a jour de son propre etat DOTS"
       const card = document.createElement("div");
       const borderColor = blocked
         ? "border-rose-500 bg-rose-950/25"
-        : speaker.startsWith("Iba")
+        : speaker.startsWith("Chef") || speaker.startsWith("Utilisateur")
         ? "border-amber-400 bg-[#050811]"
         : speaker === "Système"
         ? "border-slate-600 bg-[#050811]/70"
@@ -1859,6 +1898,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     document.getElementById("railTasksBtn").onclick = () => openLeftDrawer(false);
     document.getElementById("railHistoryBtn").onclick = () => openLeftDrawer(false);
     document.getElementById("toggleLeftDrawerLogo").onclick = () => openLeftDrawer(false);
+    document.getElementById("mobileOpenDrawerBtn").onclick = () => openLeftDrawer(false);
     document.getElementById("closeLeftDrawerBtn").onclick = closeLeftDrawer;
     leftBackdrop.onclick = closeLeftDrawer;
     document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
@@ -1881,6 +1921,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     document.getElementById("railSettingsBtn").onclick = () => openSettingsModal("tabAccess");
     document.getElementById("railProfileBtn").onclick = () => openSettingsModal("tabCloud");
+    document.getElementById("mobileOpenCloudBtn").onclick = () => openSettingsModal("tabCloud");
     document.getElementById("closeSettingsModalBtn").onclick = () =>
       document.getElementById("settingsModal").classList.add("hidden");
     document.querySelectorAll(".settings-tab").forEach((btn) => {
@@ -2033,13 +2074,13 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       }
       document.getElementById("missingReplyInput").value = "";
       document.getElementById("missingInfoDock").classList.add("hidden");
-      appendDebateMessage({ speaker: "Iba (Chef)", tag: "Précisions", message: val });
-      executePhase(2, `Précisions apportées par le Chef : ${val}`, true);
+      appendDebateMessage({ speaker: "Chef", tag: "Précisions", message: val });
+      executePhase(2, `Précisions apportées : ${val}`, true);
     };
 
     document.getElementById("skipMissingReplyBtn").onclick = () => {
       document.getElementById("missingInfoDock").classList.add("hidden");
-      appendDebateMessage({ speaker: "Iba (Chef)", tag: "Arbitrage", message: "Faire au mieux avec les infos disponibles." });
+      appendDebateMessage({ speaker: "Chef", tag: "Arbitrage", message: "Faire au mieux avec les infos disponibles." });
       executePhase(2, "Aucune précision supplémentaire disponible : posez vos hypothèses prudentes.", true);
     };
 
@@ -2051,12 +2092,12 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       const targetId = document.getElementById("directTargetSelect").value;
       const targetName = targetId === "all" ? "Tous" : DOTS_META.find((d) => d.id === targetId)?.name || targetId;
 
-      appendDebateMessage({ speaker: "Iba (Chef)", target: targetName, tag: "Direct", message: msg });
+      appendDebateMessage({ speaker: "Chef", target: targetName, tag: "Direct", message: msg });
       if (!currentSession.mission) {
         currentSession.mission = document.getElementById("missionInput").value.trim() || msg;
         currentSession.dots = [...selectedDotIds];
       }
-      await executePhase(3, `Intervention en direct d'Iba à ${targetName} : ${msg}`, false);
+      await executePhase(3, `Intervention en direct à ${targetName} : ${msg}`, false);
     };
 
     document.getElementById("pauseOrbitBtn").onclick = (e) => {
