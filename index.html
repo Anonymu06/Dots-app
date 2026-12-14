@@ -77,107 +77,167 @@
       border: 1px solid rgba(148, 163, 184, 0.14);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
+
+    /* Barre latérale type Gemini : icône fixe à gauche, libellé au premier plan au survol */
+    .gemini-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 60;
+      width: 4rem;
+      background: rgba(7, 10, 19, 0.96);
+      backdrop-filter: blur(14px);
+      border-right: 1px solid rgba(30, 41, 59, 0.9);
+      transition: width 0.22s cubic-bezier(0.2, 0, 0, 1);
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .gemini-rail:hover {
+        width: 16rem;
+        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.65);
+      }
+    }
+    .rail-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      position: relative;
+      color: #cbd5e1;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .rail-btn:hover {
+      background: rgba(30, 41, 59, 0.85);
+      color: #ffffff;
+    }
+    .rail-icon-slot {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .rail-label-overlay {
+      position: relative;
+      z-index: 3;
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    @media (min-width: 768px) {
+      .gemini-rail:hover .rail-label-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
   </style>
 </head>
 <body class="flex">
 
-  <!-- BARRE LATÉRALE GAUCHE -->
-  <aside id="studioSidebar" class="group/sidebar fixed top-0 left-0 bottom-0 z-50 w-16 md:hover:w-64 bg-[#070a13]/95 backdrop-blur-md border-r border-slate-800/80 flex flex-col justify-between py-4 px-3 transition-all duration-300 ease-out overflow-hidden shadow-2xl select-none">
-    <div class="flex flex-col gap-2">
-      <button id="toggleLeftDrawerLogo" type="button" class="flex items-center gap-3.5 px-0.5 py-1 mb-3 rounded-xl text-left cursor-pointer" title="Panneau latéral">
-        <svg width="36" height="36" viewBox="0 0 120 120" class="shrink-0 transition-transform md:group-hover/sidebar:scale-105" aria-hidden="true">
-          <defs>
-            <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#818cf8"></stop>
-              <stop offset="55%" stop-color="#4f9cf9"></stop>
-              <stop offset="100%" stop-color="#38bdf8"></stop>
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" stroke="rgba(148,163,184,0.22)" stroke-width="2"></rect>
-          <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4"></circle>
-          <circle cx="60" cy="60" r="16.5" fill="url(#logoGradLeft)"></circle>
-          <circle cx="37" cy="37" r="8.2" fill="#22c55e"></circle>
-          <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
-          <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
-        </svg>
-        <span class="hidden md:inline text-base font-extrabold tracking-wide text-white whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          DOTS
+  <!-- BARRE LATÉRALE GAUCHE (STYLE GEMINI) -->
+  <aside id="studioSidebar" class="gemini-rail flex flex-col justify-between py-4 px-3 select-none">
+    <div class="flex flex-col gap-1.5">
+      <button id="toggleLeftDrawerLogo" type="button" class="rail-btn mb-2 text-left cursor-pointer" title="Ouvrir le panneau latéral">
+        <span class="rail-icon-slot">
+          <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8"></stop>
+                <stop offset="55%" stop-color="#4f9cf9"></stop>
+                <stop offset="100%" stop-color="#38bdf8"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" stroke="rgba(148,163,184,0.22)" stroke-width="2"></rect>
+            <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4"></circle>
+            <circle cx="60" cy="60" r="16.5" fill="url(#logoGradLeft)"></circle>
+            <circle cx="37" cy="37" r="8.2" fill="#22c55e"></circle>
+            <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
+            <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
+          </svg>
         </span>
+        <span class="rail-label-overlay text-sm font-extrabold tracking-wide text-white pl-2">DOTS</span>
       </button>
 
-      <button id="railNewBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Nouvelle séance">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-        </svg>
-        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          Nouvelle séance
+      <button id="railNewBtn" type="button" class="rail-btn cursor-pointer" title="Nouvelle discussion">
+        <span class="rail-icon-slot">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
         </span>
+        <span class="rail-label-overlay pl-2">Nouvelle discussion</span>
       </button>
 
-      <button id="railSearchBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Rechercher une discussion">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          Rechercher une discussion
+      <button id="railSearchBtn" type="button" class="rail-btn cursor-pointer" title="Rechercher une discussion">
+        <span class="rail-icon-slot">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
         </span>
+        <span class="rail-label-overlay pl-2">Rechercher une discussion</span>
       </button>
 
-      <button id="railTasksBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Engagements & Agenda">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          Engagements &amp; Agenda
+      <button id="railTasksBtn" type="button" class="rail-btn cursor-pointer" title="Engagements & Agenda">
+        <span class="rail-icon-slot">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
         </span>
+        <span class="rail-label-overlay pl-2">Engagements &amp; Agenda</span>
       </button>
 
-      <button id="railHistoryBtn" type="button" class="relative flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Historique des séances">
-        <div class="relative shrink-0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <button id="railHistoryBtn" type="button" class="rail-btn cursor-pointer" title="Historique des séances">
+        <span class="rail-icon-slot relative">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <polyline points="12 7 12 12 15 14"></polyline>
           </svg>
-          <span id="historyDotPing" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-sky-400"></span>
-        </div>
-        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          Historique des séances
+          <span id="historyDotPing" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-sky-400"></span>
         </span>
+        <span class="rail-label-overlay pl-2">Historique des séances</span>
       </button>
     </div>
 
-    <div class="flex flex-col gap-2">
-      <button id="railSettingsBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Réglages & Export ZIP">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span class="hidden md:inline text-xs font-medium whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
-          Réglages &amp; Export ZIP
-        </span>
-      </button>
-
-      <button id="railProfileBtn" type="button" class="flex items-center gap-3 px-0.5 py-1 rounded-xl hover:bg-slate-800/60 transition cursor-pointer" title="Compte & Nom affiché">
-        <span id="profileAvatarBadge" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+    <div class="flex flex-col gap-1.5">
+      <button id="railSettingsBtn" type="button" class="rail-btn cursor-pointer" title="Réglages & Export ZIP">
+        <span class="rail-icon-slot">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </span>
-        <div class="hidden md:flex flex-col text-left whitespace-nowrap opacity-0 md:group-hover/sidebar:opacity-100 transition-opacity duration-200">
+        <span class="rail-label-overlay pl-2">Réglages &amp; Export ZIP</span>
+      </button>
+
+      <button id="railProfileBtn" type="button" class="rail-btn cursor-pointer" title="Compte & Nom affiché">
+        <span class="rail-icon-slot">
+          <span id="profileAvatarBadge" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+        </span>
+        <span class="rail-label-overlay pl-2 flex flex-col text-left leading-tight">
           <span id="profileNameLabel" class="text-xs font-semibold text-white">Compte</span>
           <span id="profileSyncSubLabel" class="text-[10px] text-slate-400">Non connecté</span>
-        </div>
+        </span>
       </button>
     </div>
   </aside>
 
-  <!-- TIROIR LATÉRAL GAUCHE (S'OUVRE D'ABORD SUR LA LISTE DES ICÔNES ET LEUR RÔLE) -->
+  <!-- TIROIR LATÉRAL GAUCHE -->
   <div id="leftDrawerBackdrop" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-xs"></div>
   <div id="leftSlideDrawer" class="fixed top-0 left-16 bottom-0 z-50 w-[calc(100vw-4.5rem)] max-w-sm bg-[#090d1a] border-r border-slate-800 shadow-2xl transform -translate-x-[120%] transition-transform duration-300 flex flex-col">
     <div class="p-4 border-b border-slate-800 flex items-center justify-between">
@@ -188,15 +248,15 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
-      <!-- Vue 0 : Menu neutre des icônes (ce que représente chaque icône ; rien ne s'active sans appui) -->
+      <!-- Vue 0 : Description de chaque icône (aucun bouton retour) -->
       <div id="drawerViewMenu" class="space-y-2">
-        <p class="text-[11px] text-slate-400 mb-2">Appuie sur l'icône de ton choix pour ouvrir son outil :</p>
+        <p class="text-[11px] text-slate-400 mb-2">Appuie sur une icône ci-dessous pour l'utiliser :</p>
 
         <button type="button" data-open-action="new" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
           <span class="mt-0.5 text-sky-400 shrink-0">✎</span>
           <div>
-            <div class="text-xs font-semibold text-white">Nouvelle séance</div>
-            <div class="text-[11px] text-slate-400">Prépare un nouvel objectif à arbitrer et efface la séance en cours.</div>
+            <div class="text-xs font-semibold text-white">Nouvelle discussion</div>
+            <div class="text-[11px] text-slate-400">Réinitialise l'espace pour lancer un nouvel arbitrage.</div>
           </div>
         </button>
 
@@ -204,7 +264,7 @@
           <span class="mt-0.5 text-sky-400 shrink-0">🔍</span>
           <div>
             <div class="text-xs font-semibold text-white">Rechercher une discussion</div>
-            <div class="text-[11px] text-slate-400">Filtre et retrouve rapidement une ancienne séance par mot-clé.</div>
+            <div class="text-[11px] text-slate-400">Cherche une ancienne séance par mot-clé.</div>
           </div>
         </button>
 
@@ -212,7 +272,7 @@
           <span class="mt-0.5 text-amber-400 shrink-0">▦</span>
           <div>
             <div class="text-xs font-semibold text-white">Engagements &amp; Agenda</div>
-            <div class="text-[11px] text-slate-400">Liste des actions à suivre, validation « Fait » et export calendrier (.ics).</div>
+            <div class="text-[11px] text-slate-400">Suivi des actions à faire et export calendrier (.ics).</div>
           </div>
         </button>
 
@@ -220,7 +280,7 @@
           <span class="mt-0.5 text-emerald-400 shrink-0">🕒</span>
           <div>
             <div class="text-xs font-semibold text-white">Historique des séances</div>
-            <div class="text-[11px] text-slate-400">Consulte et recharge les séances déjà enregistrées.</div>
+            <div class="text-[11px] text-slate-400">Ouvre et recharge une séance enregistrée.</div>
           </div>
         </button>
 
@@ -228,7 +288,7 @@
           <span class="mt-0.5 text-slate-300 shrink-0">⚙</span>
           <div>
             <div class="text-xs font-semibold text-white">Réglages &amp; Export ZIP</div>
-            <div class="text-[11px] text-slate-400">Code d'accès IA, sauvegarde JSON et téléchargement du projet ZIP.</div>
+            <div class="text-[11px] text-slate-400">Code d'accès, sauvegarde JSON et archive ZIP.</div>
           </div>
         </button>
 
@@ -236,14 +296,13 @@
           <span class="mt-0.5 text-indigo-400 shrink-0">👤</span>
           <div>
             <div class="text-xs font-semibold text-white">Compte &amp; Nom affiché</div>
-            <div class="text-[11px] text-slate-400">Choisis ton nom affiché et gère la synchronisation cloud.</div>
+            <div class="text-[11px] text-slate-400">Nom libre et connexion cloud.</div>
           </div>
         </button>
       </div>
 
-      <!-- Vue 1 : Recherche & Historique (séparé) -->
+      <!-- Vue 1 : Recherche & Historique -->
       <div id="drawerViewHistory" class="hidden space-y-3">
-        <button type="button" class="drawer-back-btn text-xs text-sky-300 hover:text-sky-200 cursor-pointer">← Retour aux icônes</button>
         <input id="drawerSearchBox" type="text" placeholder="Rechercher dans l'historique..." class="w-full rounded-xl bg-[#050811] border border-slate-800 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500">
         <div class="flex items-center justify-between pt-1">
           <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Séances enregistrées</span>
@@ -252,9 +311,8 @@
         <div id="archivesList" class="space-y-2"><p class="text-xs text-slate-500 italic">Aucune séance enregistrée.</p></div>
       </div>
 
-      <!-- Vue 2 : Engagements & Agenda (séparé) -->
+      <!-- Vue 2 : Engagements & Agenda -->
       <div id="drawerViewTasks" class="hidden space-y-3">
-        <button type="button" class="drawer-back-btn text-xs text-sky-300 hover:text-sky-200 cursor-pointer">← Retour aux icônes</button>
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Engagements en cours</span>
           <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">
@@ -270,19 +328,29 @@
   <main class="flex-1 min-w-0 pl-16">
     <div class="max-w-7xl mx-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6">
 
-      <!-- Barre mobile : ouvre uniquement le panneau latéral avec les icônes -->
-      <div class="flex md:hidden items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
-        <button id="mobileOpenDrawerBtn" type="button" class="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <span>Panneau latéral</span>
-        </button>
-        <button id="mobileOpenCloudBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">
-          Compte
-        </button>
+      <!-- Barre supérieure : bouton panneau latéral + DOTS et bouton ouverture/fermeture à côté -->
+      <div class="flex items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
+        <div class="flex items-center gap-2">
+          <button id="mobileOpenDrawerBtn" type="button" class="md:hidden inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Panneau latéral</span>
+          </button>
+          <span class="hidden md:inline text-xs font-medium text-slate-400">Espace de décision</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
+          <button id="topToggleSidebarBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 flex items-center justify-center cursor-pointer" title="Ouvrir / fermer le panneau latéral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M9 3v18"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
@@ -752,7 +820,6 @@
       const subLabel = document.getElementById("profileSyncSubLabel");
       const nameLabel = document.getElementById("profileNameLabel");
       const avatarBadge = document.getElementById("profileAvatarBadge");
-      const mobileCloudBtn = document.getElementById("mobileOpenCloudBtn");
       const chosenName = getCustomDisplayName();
 
       if (currentUser && currentUser.email) {
@@ -765,9 +832,8 @@
         nameLabel.textContent = displayName;
         subLabel.textContent = "Synchronisé";
         subLabel.className = "text-[10px] text-emerald-400";
-        avatarBadge.className = "w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow";
+        avatarBadge.className = "w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow";
         avatarBadge.textContent = initial;
-        if (mobileCloudBtn) mobileCloudBtn.textContent = displayName;
       } else {
         outBox.classList.remove("hidden");
         inBox.classList.add("hidden");
@@ -776,13 +842,12 @@
         subLabel.textContent = "Non connecté";
         subLabel.className = "text-[10px] text-slate-400";
         if (chosenName) {
-          avatarBadge.className = "w-9 h-9 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow";
+          avatarBadge.className = "w-8 h-8 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow";
           avatarBadge.textContent = chosenName.trim().charAt(0).toUpperCase();
         } else {
-          avatarBadge.className = "w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0";
-          avatarBadge.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+          avatarBadge.className = "w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center shrink-0";
+          avatarBadge.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
         }
-        if (mobileCloudBtn) mobileCloudBtn.textContent = chosenName || "Compte";
       }
     }
 
@@ -1028,7 +1093,7 @@
       );
       zip.file(
         "_rels/.rels",
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
       );
       zip.file("word/document.xml", docXml);
 
@@ -1705,7 +1770,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     /* ============================================================================
-       8. ORBITE ANIMÉE, TIROIR SÉPARÉ PAR ICÔNE & INTERACTIONS
+       8. ORBITE ANIMÉE, TIROIR LATÉRAL & INTERACTIONS
        ============================================================================ */
     let orbitPaused = false;
     let angleInner = 0;
@@ -1955,6 +2020,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     const leftDrawer = document.getElementById("leftSlideDrawer");
     const leftBackdrop = document.getElementById("leftDrawerBackdrop");
+    let drawerIsOpen = false;
 
     function setDrawerView(viewName) {
       document.getElementById("drawerViewMenu").classList.toggle("hidden", viewName !== "menu");
@@ -1970,6 +2036,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     const openLeftDrawer = (viewName = "menu", focusSearch = false) => {
+      drawerIsOpen = true;
       setDrawerView(viewName);
       leftBackdrop.classList.remove("hidden");
       leftDrawer.classList.remove("-translate-x-[120%]");
@@ -1977,9 +2044,15 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     };
 
     const closeLeftDrawer = () => {
+      drawerIsOpen = false;
       leftBackdrop.classList.add("hidden");
       leftDrawer.classList.add("-translate-x-[120%]");
       setDrawerView("menu");
+    };
+
+    const toggleLeftDrawer = () => {
+      if (drawerIsOpen) closeLeftDrawer();
+      else openLeftDrawer("menu", false);
     };
 
     function runNewSession() {
@@ -1998,8 +2071,10 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       btn.onclick = () => {
         const action = btn.dataset.openAction;
         if (action === "new") runNewSession();
-        else if (action === "search") setDrawerView("history");
-        else if (action === "history") setDrawerView("history");
+        else if (action === "search") {
+          setDrawerView("history");
+          setTimeout(() => document.getElementById("drawerSearchBox").focus(), 100);
+        } else if (action === "history") setDrawerView("history");
         else if (action === "tasks") setDrawerView("tasks");
         else if (action === "settings") {
           closeLeftDrawer();
@@ -2011,16 +2086,13 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       };
     });
 
-    document.querySelectorAll(".drawer-back-btn").forEach((btn) => {
-      btn.onclick = () => setDrawerView("menu");
-    });
-
     document.getElementById("railNewBtn").onclick = runNewSession;
     document.getElementById("railSearchBtn").onclick = () => openLeftDrawer("history", true);
     document.getElementById("railTasksBtn").onclick = () => openLeftDrawer("tasks", false);
     document.getElementById("railHistoryBtn").onclick = () => openLeftDrawer("history", false);
     document.getElementById("toggleLeftDrawerLogo").onclick = () => openLeftDrawer("menu", false);
     document.getElementById("mobileOpenDrawerBtn").onclick = () => openLeftDrawer("menu", false);
+    document.getElementById("topToggleSidebarBtn").onclick = toggleLeftDrawer;
     document.getElementById("closeLeftDrawerBtn").onclick = closeLeftDrawer;
     leftBackdrop.onclick = closeLeftDrawer;
     document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
@@ -2044,7 +2116,6 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     document.getElementById("railSettingsBtn").onclick = () => openSettingsModal("tabAccess");
     document.getElementById("railProfileBtn").onclick = () => openSettingsModal("tabCloud");
-    document.getElementById("mobileOpenCloudBtn").onclick = () => openSettingsModal("tabCloud");
     document.getElementById("closeSettingsModalBtn").onclick = () =>
       document.getElementById("settingsModal").classList.add("hidden");
     document.querySelectorAll(".settings-tab").forEach((btn) => {
@@ -2164,113 +2235,4 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     document.getElementById("fileUploadInput").onchange = async (e) => {
       const files = e.target.files;
-      if (!files || !files.length) return;
-      showToast(`Lecture de ${files.length} document(s)...`);
-      const parsed = await parseFilesDynamically(files);
-      attachedDocs.push(...parsed);
-      renderAttachedDocs();
-      e.target.value = "";
-    };
-
-    function renderAttachedDocs() {
-      const box = document.getElementById("attachedDocsList");
-      box.innerHTML = "";
-      attachedDocs.forEach((doc, idx) => {
-        const chip = document.createElement("span");
-        chip.className = "inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-500/30";
-        chip.textContent = `${doc.name} `;
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "text-rose-400 font-bold hover:text-rose-300 cursor-pointer";
-        del.textContent = "×";
-        del.onclick = () => {
-          attachedDocs.splice(idx, 1);
-          renderAttachedDocs();
-        };
-        chip.appendChild(del);
-        box.appendChild(chip);
-      });
-    }
-
-    document.getElementById("startReflectiveBtn").onclick = () => launchCommitteeSession({ isReflective: true });
-    document.getElementById("startDirectBtn").onclick = () => launchCommitteeSession({ isReflective: false });
-    document.getElementById("resumePhaseBtn").onclick = () =>
-      executePhase(currentSession.currentPhase || 1, currentSession.failedPhaseNote || "", true);
-
-    document.getElementById("submitMissingReplyBtn").onclick = () => {
-      const val = document.getElementById("missingReplyInput").value.trim();
-      if (!val) {
-        showToast("Saisis tes précisions ou clique sur « Faire avec les infos disponibles ».");
-        return;
-      }
-      document.getElementById("missingReplyInput").value = "";
-      document.getElementById("missingInfoDock").classList.add("hidden");
-      appendDebateMessage({ speaker: "Chef", tag: "Précisions", message: val });
-      executePhase(2, `Précisions apportées : ${val}`, true);
-    };
-
-    document.getElementById("skipMissingReplyBtn").onclick = () => {
-      document.getElementById("missingInfoDock").classList.add("hidden");
-      appendDebateMessage({ speaker: "Chef", tag: "Arbitrage", message: "Faire au mieux avec les infos disponibles." });
-      executePhase(2, "Aucune précision supplémentaire disponible : posez vos hypothèses prudentes.", true);
-    };
-
-    document.getElementById("sendDirectReplyBtn").onclick = async () => {
-      const input = document.getElementById("directReplyInput");
-      const msg = input.value.trim();
-      if (!msg) return;
-      input.value = "";
-      const targetId = document.getElementById("directTargetSelect").value;
-      const targetName = targetId === "all" ? "Tous" : DOTS_META.find((d) => d.id === targetId)?.name || targetId;
-
-      appendDebateMessage({ speaker: "Chef", target: targetName, tag: "Direct", message: msg });
-      if (!currentSession.mission) {
-        currentSession.mission = document.getElementById("missionInput").value.trim() || msg;
-        currentSession.dots = [...selectedDotIds];
-      }
-      await executePhase(3, `Intervention en direct à ${targetName} : ${msg}`, false);
-    };
-
-    document.getElementById("pauseOrbitBtn").onclick = (e) => {
-      orbitPaused = !orbitPaused;
-      e.target.textContent = orbitPaused ? "Reprendre" : "Pause";
-    };
-
-    function setupVoiceDictation(btnId, targetTextareaId) {
-      const btn = document.getElementById(btnId);
-      const target = document.getElementById(targetTextareaId);
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        btn.classList.add("hidden");
-        return;
-      }
-      btn.onclick = () => {
-        const rec = new SpeechRec();
-        rec.lang = "fr-FR";
-        rec.interimResults = false;
-        btn.textContent = "Écoute...";
-        rec.onresult = (e) => {
-          const spoken = e.results?.[0]?.[0]?.transcript || "";
-          target.value = target.value ? `${target.value.trim()} ${spoken}` : spoken;
-        };
-        rec.onerror = () => showToast("Dictée vocale interrompue.");
-        rec.onend = () => {
-          btn.textContent = "Dicter";
-        };
-        rec.start();
-      };
-    }
-
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    renderChipsAndNodes();
-    renderDrawerItems();
-    setupVoiceDictation("voiceMissionBtn", "missionInput");
-    setupVoiceDictation("voiceMissingBtn", "missingReplyInput");
-    initSupabaseFromSavedConfig();
-    requestAnimationFrame(animateOrbitFrame);
-  </script>
-</body>
-</html>
+      if (!
