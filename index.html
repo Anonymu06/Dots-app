@@ -534,7 +534,7 @@
       box.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(box._timer);
-      box._timer = setTimeout(() => box.classList.add("hidden"), 3800);
+      box._timer = setTimeout(() => box.classList.add("hidden"), 4500);
     }
 
     /* ============================================================================
@@ -591,7 +591,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       renderDrawerItems();
       if (pushCloud && supabaseClient && currentUser) {
-        await pushStateToSupabase();
+        await pushStateToSupabase(false);
       }
     }
 
@@ -640,12 +640,12 @@
       if (data?.session?.user) {
         currentUser = data.session.user;
         updateAuthUI();
-        await pullAndMergeFromSupabase();
+        await pullAndMergeFromSupabase(true);
       }
       supabaseClient.auth.onAuthStateChange(async (_event, session) => {
         currentUser = session?.user || null;
         updateAuthUI();
-        if (currentUser) await pullAndMergeFromSupabase();
+        if (currentUser) await pullAndMergeFromSupabase(true);
       });
     }
 
@@ -697,8 +697,11 @@
       };
     }
 
-    async function pullAndMergeFromSupabase() {
-      if (!supabaseClient || !currentUser) return;
+    async function pullAndMergeFromSupabase(notify = true) {
+      if (!supabaseClient || !currentUser) {
+        if (notify) showToast("Connecte-toi d'abord à ton compte Supabase.");
+        return;
+      }
       try {
         const { data, error } = await supabaseClient
           .from("dots_user_states")
@@ -706,27 +709,40 @@
           .eq("user_id", currentUser.id)
           .maybeSingle();
 
-        if (!error && data?.state_json) {
+        if (error) {
+          showToast("Erreur lecture Supabase : " + error.message);
+          return;
+        }
+
+        if (data?.state_json) {
           appState = mergeStates(appState, data.state_json);
-          await saveAppState(true);
-          showToast("Historique & engagements synchronisés.");
-        } else if (!error && !data) {
-          await pushStateToSupabase();
+          await saveAppState(false);
+          await pushStateToSupabase(false);
+          if (notify) showToast("Historique & engagements synchronisés.");
+        } else {
+          await pushStateToSupabase(notify);
         }
       } catch (err) {
-        showToast("Sync cloud indisponible : " + err.message);
+        showToast("Erreur synchro : " + err.message);
       }
     }
 
-    async function pushStateToSupabase() {
+    async function pushStateToSupabase(notify = false) {
       if (!supabaseClient || !currentUser) return;
       try {
-        await supabaseClient.from("dots_user_states").upsert({
+        const { error } = await supabaseClient.from("dots_user_states").upsert({
           user_id: currentUser.id,
           state_json: appState,
           updated_at: new Date().toISOString()
         });
-      } catch {}
+        if (error) {
+          showToast("Erreur écriture Supabase : " + error.message);
+          return;
+        }
+        if (notify) showToast("État envoyé sur Supabase.");
+      } catch (err) {
+        showToast("Échec envoi Supabase : " + err.message);
+      }
     }
 
     /* ============================================================================
@@ -1913,7 +1929,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       if (error) showToast("Erreur : " + error.message);
       else showToast("Lien magique envoyé par email !");
     };
-    document.getElementById("sbForceSyncBtn").onclick = pullAndMergeFromSupabase;
+    document.getElementById("sbForceSyncBtn").onclick = () => pullAndMergeFromSupabase(true);
     document.getElementById("sbSignOutBtn").onclick = async () => {
       if (supabaseClient) await supabaseClient.auth.signOut();
       showToast("Déconnecté.");
