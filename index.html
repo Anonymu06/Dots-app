@@ -78,7 +78,6 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    /* Barre latérale type Gemini : icône fixe à gauche, libellé au premier plan au survol */
     .gemini-rail {
       position: fixed;
       top: 0;
@@ -93,7 +92,8 @@
       overflow: hidden;
     }
     @media (min-width: 768px) {
-      .gemini-rail:hover {
+      .gemini-rail:hover,
+      .gemini-rail.is-expanded {
         width: 16rem;
         box-shadow: 12px 0 35px rgba(0, 0, 0, 0.65);
       }
@@ -132,7 +132,8 @@
       transition: opacity 0.16s ease;
     }
     @media (min-width: 768px) {
-      .gemini-rail:hover .rail-label-overlay {
+      .gemini-rail:hover .rail-label-overlay,
+      .gemini-rail.is-expanded .rail-label-overlay {
         opacity: 1;
         pointer-events: auto;
       }
@@ -141,29 +142,38 @@
 </head>
 <body class="flex">
 
-  <!-- BARRE LATÉRALE GAUCHE (STYLE GEMINI) -->
+  <!-- BARRE LATÉRALE GAUCHE -->
   <aside id="studioSidebar" class="gemini-rail flex flex-col justify-between py-4 px-3 select-none">
     <div class="flex flex-col gap-1.5">
-      <button id="toggleLeftDrawerLogo" type="button" class="rail-btn mb-2 text-left cursor-pointer" title="Ouvrir le panneau latéral">
-        <span class="rail-icon-slot">
-          <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#818cf8"></stop>
-                <stop offset="55%" stop-color="#4f9cf9"></stop>
-                <stop offset="100%" stop-color="#38bdf8"></stop>
-              </linearGradient>
-            </defs>
-            <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" stroke="rgba(148,163,184,0.22)" stroke-width="2"></rect>
-            <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4"></circle>
-            <circle cx="60" cy="60" r="16.5" fill="url(#logoGradLeft)"></circle>
-            <circle cx="37" cy="37" r="8.2" fill="#22c55e"></circle>
-            <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
-            <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
+      <div class="flex items-center justify-between gap-1 px-0.5 py-1 mb-2 min-w-0">
+        <button id="toggleLeftDrawerLogo" type="button" class="flex items-center gap-2.5 text-left cursor-pointer min-w-0 flex-1" title="Ouvrir le panneau latéral">
+          <span class="w-9 h-9 flex items-center justify-center shrink-0">
+            <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#818cf8"></stop>
+                  <stop offset="55%" stop-color="#4f9cf9"></stop>
+                  <stop offset="100%" stop-color="#38bdf8"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" stroke="rgba(148,163,184,0.22)" stroke-width="2"></rect>
+              <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4"></circle>
+              <circle cx="60" cy="60" r="16.5" fill="url(#logoGradLeft)"></circle>
+              <circle cx="37" cy="37" r="8.2" fill="#22c55e"></circle>
+              <circle cx="94" cy="58" r="8.2" fill="#fb923c"></circle>
+              <circle cx="43" cy="88" r="8.2" fill="#f472b6"></circle>
+            </svg>
+          </span>
+          <span class="rail-label-overlay text-sm font-extrabold tracking-wide text-white truncate">DOTS</span>
+        </button>
+
+        <button id="sidebarToggleBtn" type="button" class="rail-label-overlay w-7 h-7 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 items-center justify-center shrink-0 cursor-pointer" title="Ouvrir / fermer la barre latérale">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M9 3v18"></path>
           </svg>
-        </span>
-        <span class="rail-label-overlay text-sm font-extrabold tracking-wide text-white pl-2">DOTS</span>
-      </button>
+        </button>
+      </div>
 
       <button id="railNewBtn" type="button" class="rail-btn cursor-pointer" title="Nouvelle discussion">
         <span class="rail-icon-slot">
@@ -248,7 +258,7 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
-      <!-- Vue 0 : Description de chaque icône (aucun bouton retour) -->
+      <!-- Vue 0 : Description de chaque icône -->
       <div id="drawerViewMenu" class="space-y-2">
         <p class="text-[11px] text-slate-400 mb-2">Appuie sur une icône ci-dessous pour l'utiliser :</p>
 
@@ -328,29 +338,19 @@
   <main class="flex-1 min-w-0 pl-16">
     <div class="max-w-7xl mx-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6">
 
-      <!-- Barre supérieure : bouton panneau latéral + DOTS et bouton ouverture/fermeture à côté -->
-      <div class="flex items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
-        <div class="flex items-center gap-2">
-          <button id="mobileOpenDrawerBtn" type="button" class="md:hidden inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <span>Panneau latéral</span>
-          </button>
-          <span class="hidden md:inline text-xs font-medium text-slate-400">Espace de décision</span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
-          <button id="topToggleSidebarBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 flex items-center justify-center cursor-pointer" title="Ouvrir / fermer le panneau latéral">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-              <path d="M9 3v18"></path>
-            </svg>
-          </button>
-        </div>
+      <!-- Barre mobile : ouvre uniquement le panneau latéral avec les icônes -->
+      <div class="flex md:hidden items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
+        <button id="mobileOpenDrawerBtn" type="button" class="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Panneau latéral</span>
+        </button>
+        <button id="mobileOpenCloudBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">
+          Compte
+        </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
@@ -706,10 +706,14 @@
       decisions_et_alertes: []
     };
 
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) return cloneDefaultState();
         const parsed = JSON.parse(raw);
         return {
           updatedAt: parsed.updatedAt || new Date().toISOString(),
@@ -717,7 +721,7 @@
           decisions_et_alertes: Array.isArray(parsed.decisions_et_alertes) ? parsed.decisions_et_alertes : []
         };
       } catch {
-        return structuredClone(DEFAULT_STATE);
+        return cloneDefaultState();
       }
     }
 
@@ -794,23 +798,29 @@
         if (cfg.url && cfg.anonKey) {
           await connectSupabaseClient(cfg.url, cfg.anonKey);
         }
-      } catch {}
+      } catch (err) {
+        console.warn("Init Supabase ignorée :", err);
+      }
     }
 
     async function connectSupabaseClient(url, anonKey) {
-      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-      supabaseClient = createClient(url, anonKey);
-      const { data } = await supabaseClient.auth.getSession();
-      if (data?.session?.user) {
-        currentUser = data.session.user;
-        updateAuthUI();
-        await pullAndMergeFromSupabase(true);
+      try {
+        const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+        supabaseClient = createClient(url, anonKey);
+        const { data } = await supabaseClient.auth.getSession();
+        if (data?.session?.user) {
+          currentUser = data.session.user;
+          updateAuthUI();
+          await pullAndMergeFromSupabase(true);
+        }
+        supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+          currentUser = session?.user || null;
+          updateAuthUI();
+          if (currentUser) await pullAndMergeFromSupabase(true);
+        });
+      } catch (err) {
+        showToast("Connexion Supabase impossible : " + err.message);
       }
-      supabaseClient.auth.onAuthStateChange(async (_event, session) => {
-        currentUser = session?.user || null;
-        updateAuthUI();
-        if (currentUser) await pullAndMergeFromSupabase(true);
-      });
     }
 
     function updateAuthUI() {
@@ -1093,7 +1103,7 @@
       );
       zip.file(
         "_rels/.rels",
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
       );
       zip.file("word/document.xml", docXml);
 
@@ -2018,9 +2028,14 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       }
     }
 
+    const sidebarEl = document.getElementById("studioSidebar");
     const leftDrawer = document.getElementById("leftSlideDrawer");
     const leftBackdrop = document.getElementById("leftDrawerBackdrop");
     let drawerIsOpen = false;
+
+    function toggleSidebarWidth() {
+      sidebarEl.classList.toggle("is-expanded");
+    }
 
     function setDrawerView(viewName) {
       document.getElementById("drawerViewMenu").classList.toggle("hidden", viewName !== "menu");
@@ -2048,11 +2063,6 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       leftBackdrop.classList.add("hidden");
       leftDrawer.classList.add("-translate-x-[120%]");
       setDrawerView("menu");
-    };
-
-    const toggleLeftDrawer = () => {
-      if (drawerIsOpen) closeLeftDrawer();
-      else openLeftDrawer("menu", false);
     };
 
     function runNewSession() {
@@ -2086,13 +2096,16 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       };
     });
 
+    document.getElementById("sidebarToggleBtn").onclick = (e) => {
+      e.stopPropagation();
+      toggleSidebarWidth();
+    };
     document.getElementById("railNewBtn").onclick = runNewSession;
     document.getElementById("railSearchBtn").onclick = () => openLeftDrawer("history", true);
     document.getElementById("railTasksBtn").onclick = () => openLeftDrawer("tasks", false);
     document.getElementById("railHistoryBtn").onclick = () => openLeftDrawer("history", false);
     document.getElementById("toggleLeftDrawerLogo").onclick = () => openLeftDrawer("menu", false);
     document.getElementById("mobileOpenDrawerBtn").onclick = () => openLeftDrawer("menu", false);
-    document.getElementById("topToggleSidebarBtn").onclick = toggleLeftDrawer;
     document.getElementById("closeLeftDrawerBtn").onclick = closeLeftDrawer;
     leftBackdrop.onclick = closeLeftDrawer;
     document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
@@ -2116,6 +2129,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     document.getElementById("railSettingsBtn").onclick = () => openSettingsModal("tabAccess");
     document.getElementById("railProfileBtn").onclick = () => openSettingsModal("tabCloud");
+    document.getElementById("mobileOpenCloudBtn").onclick = () => openSettingsModal("tabCloud");
     document.getElementById("closeSettingsModalBtn").onclick = () =>
       document.getElementById("settingsModal").classList.add("hidden");
     document.querySelectorAll(".settings-tab").forEach((btn) => {
@@ -2146,7 +2160,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       }
       localStorage.setItem(SB_CFG_STORAGE, JSON.stringify({ url, anonKey }));
       if (!supabaseClient) await connectSupabaseClient(url, anonKey);
-      return true;
+      return Boolean(supabaseClient);
     }
 
     document.getElementById("sbSignInBtn").onclick = async () => {
@@ -2235,4 +2249,113 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     document.getElementById("fileUploadInput").onchange = async (e) => {
       const files = e.target.files;
-      if (!
+      if (!files || !files.length) return;
+      showToast(`Lecture de ${files.length} document(s)...`);
+      const parsed = await parseFilesDynamically(files);
+      attachedDocs.push(...parsed);
+      renderAttachedDocs();
+      e.target.value = "";
+    };
+
+    function renderAttachedDocs() {
+      const box = document.getElementById("attachedDocsList");
+      box.innerHTML = "";
+      attachedDocs.forEach((doc, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-500/30";
+        chip.textContent = `${doc.name} `;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "text-rose-400 font-bold hover:text-rose-300 cursor-pointer";
+        del.textContent = "×";
+        del.onclick = () => {
+          attachedDocs.splice(idx, 1);
+          renderAttachedDocs();
+        };
+        chip.appendChild(del);
+        box.appendChild(chip);
+      });
+    }
+
+    document.getElementById("startReflectiveBtn").onclick = () => launchCommitteeSession({ isReflective: true });
+    document.getElementById("startDirectBtn").onclick = () => launchCommitteeSession({ isReflective: false });
+    document.getElementById("resumePhaseBtn").onclick = () =>
+      executePhase(currentSession.currentPhase || 1, currentSession.failedPhaseNote || "", true);
+
+    document.getElementById("submitMissingReplyBtn").onclick = () => {
+      const val = document.getElementById("missingReplyInput").value.trim();
+      if (!val) {
+        showToast("Saisis tes précisions ou clique sur « Faire avec les infos disponibles ».");
+        return;
+      }
+      document.getElementById("missingReplyInput").value = "";
+      document.getElementById("missingInfoDock").classList.add("hidden");
+      appendDebateMessage({ speaker: "Chef", tag: "Précisions", message: val });
+      executePhase(2, `Précisions apportées : ${val}`, true);
+    };
+
+    document.getElementById("skipMissingReplyBtn").onclick = () => {
+      document.getElementById("missingInfoDock").classList.add("hidden");
+      appendDebateMessage({ speaker: "Chef", tag: "Arbitrage", message: "Faire au mieux avec les infos disponibles." });
+      executePhase(2, "Aucune précision supplémentaire disponible : posez vos hypothèses prudentes.", true);
+    };
+
+    document.getElementById("sendDirectReplyBtn").onclick = async () => {
+      const input = document.getElementById("directReplyInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      const targetId = document.getElementById("directTargetSelect").value;
+      const targetName = targetId === "all" ? "Tous" : DOTS_META.find((d) => d.id === targetId)?.name || targetId;
+
+      appendDebateMessage({ speaker: "Chef", target: targetName, tag: "Direct", message: msg });
+      if (!currentSession.mission) {
+        currentSession.mission = document.getElementById("missionInput").value.trim() || msg;
+        currentSession.dots = [...selectedDotIds];
+      }
+      await executePhase(3, `Intervention en direct à ${targetName} : ${msg}`, false);
+    };
+
+    document.getElementById("pauseOrbitBtn").onclick = (e) => {
+      orbitPaused = !orbitPaused;
+      e.target.textContent = orbitPaused ? "Reprendre" : "Pause";
+    };
+
+    function setupVoiceDictation(btnId, targetTextareaId) {
+      const btn = document.getElementById(btnId);
+      const target = document.getElementById(targetTextareaId);
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        btn.classList.add("hidden");
+        return;
+      }
+      btn.onclick = () => {
+        const rec = new SpeechRec();
+        rec.lang = "fr-FR";
+        rec.interimResults = false;
+        btn.textContent = "Écoute...";
+        rec.onresult = (e) => {
+          const spoken = e.results?.[0]?.[0]?.transcript || "";
+          target.value = target.value ? `${target.value.trim()} ${spoken}` : spoken;
+        };
+        rec.onerror = () => showToast("Dictée vocale interrompue.");
+        rec.onend = () => {
+          btn.textContent = "Dicter";
+        };
+        rec.start();
+      };
+    }
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderChipsAndNodes();
+    renderDrawerItems();
+    setupVoiceDictation("voiceMissionBtn", "missionInput");
+    setupVoiceDictation("voiceMissingBtn", "missingReplyInput");
+    initSupabaseFromSavedConfig();
+    requestAnimationFrame(animateOrbitFrame);
+  </script>
+</body>
+</html>
