@@ -84,7 +84,7 @@
   <!-- BARRE LATÉRALE GAUCHE -->
   <aside id="studioSidebar" class="group/sidebar fixed top-0 left-0 bottom-0 z-50 w-16 md:hover:w-64 bg-[#070a13]/95 backdrop-blur-md border-r border-slate-800/80 flex flex-col justify-between py-4 px-3 transition-all duration-300 ease-out overflow-hidden shadow-2xl select-none">
     <div class="flex flex-col gap-2">
-      <button id="toggleLeftDrawerLogo" type="button" class="flex items-center gap-3.5 px-0.5 py-1 mb-3 rounded-xl text-left cursor-pointer">
+      <button id="toggleLeftDrawerLogo" type="button" class="flex items-center gap-3.5 px-0.5 py-1 mb-3 rounded-xl text-left cursor-pointer" title="Panneau latéral">
         <svg width="36" height="36" viewBox="0 0 120 120" class="shrink-0 transition-transform md:group-hover/sidebar:scale-105" aria-hidden="true">
           <defs>
             <linearGradient id="logoGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -105,7 +105,7 @@
         </span>
       </button>
 
-      <button id="railNewBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer">
+      <button id="railNewBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Nouvelle séance">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
           <path d="M12 20h9"></path>
           <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
@@ -115,7 +115,7 @@
         </span>
       </button>
 
-      <button id="railSearchBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer">
+      <button id="railSearchBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Rechercher une discussion">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
@@ -125,7 +125,7 @@
         </span>
       </button>
 
-      <button id="railTasksBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer">
+      <button id="railTasksBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Engagements & Agenda">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
@@ -137,7 +137,7 @@
         </span>
       </button>
 
-      <button id="railHistoryBtn" type="button" class="relative flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer">
+      <button id="railHistoryBtn" type="button" class="relative flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Historique des séances">
         <div class="relative shrink-0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
@@ -152,7 +152,7 @@
     </div>
 
     <div class="flex flex-col gap-2">
-      <button id="railSettingsBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer">
+      <button id="railSettingsBtn" type="button" class="flex items-center gap-3.5 h-10 px-2 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white transition cursor-pointer" title="Réglages & Export ZIP">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -162,7 +162,7 @@
         </span>
       </button>
 
-      <button id="railProfileBtn" type="button" class="flex items-center gap-3 px-0.5 py-1 rounded-xl hover:bg-slate-800/60 transition cursor-pointer" title="Compte Cloud & Synchronisation">
+      <button id="railProfileBtn" type="button" class="flex items-center gap-3 px-0.5 py-1 rounded-xl hover:bg-slate-800/60 transition cursor-pointer" title="Compte & Nom affiché">
         <span id="profileAvatarBadge" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
@@ -177,35 +177,91 @@
     </div>
   </aside>
 
-  <!-- TIROIR LATÉRAL GAUCHE DÉPLIABLE -->
+  <!-- TIROIR LATÉRAL GAUCHE (S'OUVRE D'ABORD SUR LA LISTE DES ICÔNES ET LEUR RÔLE) -->
   <div id="leftDrawerBackdrop" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-xs"></div>
   <div id="leftSlideDrawer" class="fixed top-0 left-16 bottom-0 z-50 w-[calc(100vw-4.5rem)] max-w-sm bg-[#090d1a] border-r border-slate-800 shadow-2xl transform -translate-x-[120%] transition-transform duration-300 flex flex-col">
     <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-      <span class="text-sm font-bold text-white">Discussions &amp; Engagements</span>
+      <span id="drawerHeaderTitle" class="text-sm font-bold text-white">Panneau latéral</span>
       <button id="closeLeftDrawerBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
         ×
       </button>
     </div>
 
-    <div class="p-3.5 border-b border-slate-800/80 space-y-2.5">
-      <input id="drawerSearchBox" type="text" placeholder="Rechercher une séance..." class="w-full rounded-xl bg-[#050811] border border-slate-800 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Suivi &amp; Agenda</span>
-        <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">
-          Rappels Agenda (.ics)
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+      <!-- Vue 0 : Menu neutre des icônes (ce que représente chaque icône ; rien ne s'active sans appui) -->
+      <div id="drawerViewMenu" class="space-y-2">
+        <p class="text-[11px] text-slate-400 mb-2">Appuie sur l'icône de ton choix pour ouvrir son outil :</p>
+
+        <button type="button" data-open-action="new" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
+          <span class="mt-0.5 text-sky-400 shrink-0">✎</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Nouvelle séance</div>
+            <div class="text-[11px] text-slate-400">Prépare un nouvel objectif à arbitrer et efface la séance en cours.</div>
+          </div>
+        </button>
+
+        <button type="button" data-open-action="search" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
+          <span class="mt-0.5 text-sky-400 shrink-0">🔍</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Rechercher une discussion</div>
+            <div class="text-[11px] text-slate-400">Filtre et retrouve rapidement une ancienne séance par mot-clé.</div>
+          </div>
+        </button>
+
+        <button type="button" data-open-action="tasks" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
+          <span class="mt-0.5 text-amber-400 shrink-0">▦</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Engagements &amp; Agenda</div>
+            <div class="text-[11px] text-slate-400">Liste des actions à suivre, validation « Fait » et export calendrier (.ics).</div>
+          </div>
+        </button>
+
+        <button type="button" data-open-action="history" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
+          <span class="mt-0.5 text-emerald-400 shrink-0">🕒</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Historique des séances</div>
+            <div class="text-[11px] text-slate-400">Consulte et recharge les séances déjà enregistrées.</div>
+          </div>
+        </button>
+
+        <button type="button" data-open-action="settings" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
+          <span class="mt-0.5 text-slate-300 shrink-0">⚙</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Réglages &amp; Export ZIP</div>
+            <div class="text-[11px] text-slate-400">Code d'accès IA, sauvegarde JSON et téléchargement du projet ZIP.</div>
+          </div>
+        </button>
+
+        <button type="button" data-open-action="account" class="drawer-icon-item w-full p-3 rounded-xl bg-[#050811] hover:bg-slate-900 border border-slate-800 text-left flex items-start gap-3 transition cursor-pointer">
+          <span class="mt-0.5 text-indigo-400 shrink-0">👤</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Compte &amp; Nom affiché</div>
+            <div class="text-[11px] text-slate-400">Choisis ton nom affiché et gère la synchronisation cloud.</div>
+          </div>
         </button>
       </div>
-    </div>
 
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
-      <div id="commitmentsList" class="space-y-2"><p class="text-xs text-slate-500 italic">Aucun engagement en attente.</p></div>
-
-      <div class="pt-2 border-t border-slate-800/80 space-y-2">
-        <div class="flex items-center justify-between">
+      <!-- Vue 1 : Recherche & Historique (séparé) -->
+      <div id="drawerViewHistory" class="hidden space-y-3">
+        <button type="button" class="drawer-back-btn text-xs text-sky-300 hover:text-sky-200 cursor-pointer">← Retour aux icônes</button>
+        <input id="drawerSearchBox" type="text" placeholder="Rechercher dans l'historique..." class="w-full rounded-xl bg-[#050811] border border-slate-800 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500">
+        <div class="flex items-center justify-between pt-1">
           <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Séances enregistrées</span>
           <span id="archiveCountBadge" class="text-[11px] text-slate-500">0</span>
         </div>
         <div id="archivesList" class="space-y-2"><p class="text-xs text-slate-500 italic">Aucune séance enregistrée.</p></div>
+      </div>
+
+      <!-- Vue 2 : Engagements & Agenda (séparé) -->
+      <div id="drawerViewTasks" class="hidden space-y-3">
+        <button type="button" class="drawer-back-btn text-xs text-sky-300 hover:text-sky-200 cursor-pointer">← Retour aux icônes</button>
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Engagements en cours</span>
+          <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">
+            Rappels Agenda (.ics)
+          </button>
+        </div>
+        <div id="commitmentsList" class="space-y-2"><p class="text-xs text-slate-500 italic">Aucun engagement en attente.</p></div>
       </div>
     </div>
   </div>
@@ -214,7 +270,7 @@
   <main class="flex-1 min-w-0 pl-16">
     <div class="max-w-7xl mx-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6">
 
-      <!-- Barre d'accès rapide mobile pour ouvrir le tiroir latéral d'un appui -->
+      <!-- Barre mobile : ouvre uniquement le panneau latéral avec les icônes -->
       <div class="flex md:hidden items-center justify-between gap-2 bg-[#0b101e]/90 border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
         <button id="mobileOpenDrawerBtn" type="button" class="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 cursor-pointer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -222,7 +278,7 @@
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <span>Historique &amp; Engagements</span>
+          <span>Panneau latéral</span>
         </button>
         <button id="mobileOpenCloudBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">
           Compte
@@ -416,7 +472,7 @@
           Code d'accès
         </button>
         <button data-tab="tabCloud" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">
-          Compte Cloud
+          Compte
         </button>
         <button data-tab="tabExport" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">
           Données &amp; ZIP
@@ -436,9 +492,19 @@
         </div>
       </div>
 
-      <!-- Onglet 2 : Compte Cloud Supabase Auth -->
+      <!-- Onglet 2 : Nom libre + Compte Cloud Supabase Auth -->
       <div id="tabCloud" class="settings-pane hidden space-y-3">
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <div class="space-y-1.5">
+          <label for="customDisplayNameInput" class="block text-xs font-medium text-slate-200">Nom affiché (libre)</label>
+          <div class="flex gap-2">
+            <input id="customDisplayNameInput" type="text" placeholder="Écris le nom que tu veux afficher..." class="flex-1 rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none focus:border-sky-500">
+            <button id="saveDisplayNameBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold cursor-pointer">
+              Valider le nom
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">
           Synchronise tes séances et engagements entre appareils via <strong>Supabase Auth</strong> (protégé par RLS <code>auth.uid() = user_id</code>).
         </p>
         <div class="grid grid-cols-1 gap-2">
@@ -564,6 +630,7 @@
     const STORAGE_KEY = "dots_v3_studio_state";
     const ACCESS_CODE_STORAGE = "dots_v3_access_code";
     const SB_CFG_STORAGE = "dots_v3_sb_cfg";
+    const CUSTOM_NAME_STORAGE = "dots_v3_custom_name";
 
     const DEFAULT_STATE = {
       updatedAt: new Date().toISOString(),
@@ -636,12 +703,20 @@
     }
 
     /* ============================================================================
-       3. SUPABASE AUTH RÉELLE + FUSION HORODATÉE
+       3. SUPABASE AUTH RÉELLE + NOM CHOISI PAR L'UTILISATEUR + FUSION HORODATÉE
        ============================================================================ */
     let supabaseClient = null;
     let currentUser = null;
 
+    function getCustomDisplayName() {
+      return (localStorage.getItem(CUSTOM_NAME_STORAGE) || "").trim();
+    }
+
     async function initSupabaseFromSavedConfig() {
+      const nameInput = document.getElementById("customDisplayNameInput");
+      if (nameInput) nameInput.value = getCustomDisplayName();
+      updateAuthUI();
+
       const raw = localStorage.getItem(SB_CFG_STORAGE);
       if (!raw) return;
       try {
@@ -678,29 +753,36 @@
       const nameLabel = document.getElementById("profileNameLabel");
       const avatarBadge = document.getElementById("profileAvatarBadge");
       const mobileCloudBtn = document.getElementById("mobileOpenCloudBtn");
+      const chosenName = getCustomDisplayName();
 
       if (currentUser && currentUser.email) {
         const emailText = currentUser.email;
-        const initial = emailText.trim().charAt(0).toUpperCase() || "U";
+        const displayName = chosenName || emailText.split("@")[0];
+        const initial = displayName.trim().charAt(0).toUpperCase() || "U";
         outBox.classList.add("hidden");
         inBox.classList.remove("hidden");
         label.textContent = `Connecté : ${emailText}`;
-        nameLabel.textContent = emailText.split("@")[0];
+        nameLabel.textContent = displayName;
         subLabel.textContent = "Synchronisé";
         subLabel.className = "text-[10px] text-emerald-400";
         avatarBadge.className = "w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow";
         avatarBadge.textContent = initial;
-        if (mobileCloudBtn) mobileCloudBtn.textContent = "Connecté";
+        if (mobileCloudBtn) mobileCloudBtn.textContent = displayName;
       } else {
         outBox.classList.remove("hidden");
         inBox.classList.add("hidden");
         label.textContent = "Non connecté";
-        nameLabel.textContent = "Compte";
+        nameLabel.textContent = chosenName || "Compte";
         subLabel.textContent = "Non connecté";
         subLabel.className = "text-[10px] text-slate-400";
-        avatarBadge.className = "w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0";
-        avatarBadge.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
-        if (mobileCloudBtn) mobileCloudBtn.textContent = "Compte";
+        if (chosenName) {
+          avatarBadge.className = "w-9 h-9 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow";
+          avatarBadge.textContent = chosenName.trim().charAt(0).toUpperCase();
+        } else {
+          avatarBadge.className = "w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0";
+          avatarBadge.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+        }
+        if (mobileCloudBtn) mobileCloudBtn.textContent = chosenName || "Compte";
       }
     }
 
@@ -946,7 +1028,7 @@
       );
       zip.file(
         "_rels/.rels",
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
       );
       zip.file("word/document.xml", docXml);
 
@@ -1149,7 +1231,7 @@ create policy "Mise a jour de son propre etat DOTS"
 1. Pousse tous les fichiers de ce dossier à la racine de ton dépôt GitHub (avec \`api/ask.js\`).
 2. Ajoute \`GEMINI_API_KEY\` et \`ACCESS_CODE\` dans les variables d'environnement Vercel puis redéploie.
 3. Renseigne ton \`ACCESS_CODE\` dans l'onglet **Code d'accès** des Réglages de l'application.
-4. Pour la synchronisation multi-appareils, exécute \`supabase_setup.sql\` dans Supabase et connecte-toi via **Réglages → Compte Cloud**.`
+4. Pour la synchronisation multi-appareils, exécute \`supabase_setup.sql\` dans Supabase et connecte-toi via **Réglages → Compte**.`
       );
 
       const blob = await zip.generateAsync({ type: "blob" });
@@ -1623,7 +1705,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     /* ============================================================================
-       8. ORBITE ANIMÉE, TIROIR LATÉRAL & INTERACTIONS
+       8. ORBITE ANIMÉE, TIROIR SÉPARÉ PAR ICÔNE & INTERACTIONS
        ============================================================================ */
     let orbitPaused = false;
     let angleInner = 0;
@@ -1873,17 +1955,34 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     const leftDrawer = document.getElementById("leftSlideDrawer");
     const leftBackdrop = document.getElementById("leftDrawerBackdrop");
-    const openLeftDrawer = (focusSearch = false) => {
+
+    function setDrawerView(viewName) {
+      document.getElementById("drawerViewMenu").classList.toggle("hidden", viewName !== "menu");
+      document.getElementById("drawerViewHistory").classList.toggle("hidden", viewName !== "history");
+      document.getElementById("drawerViewTasks").classList.toggle("hidden", viewName !== "tasks");
+
+      const titleMap = {
+        menu: "Panneau latéral",
+        history: "Historique & Recherche",
+        tasks: "Engagements & Agenda"
+      };
+      document.getElementById("drawerHeaderTitle").textContent = titleMap[viewName] || "Panneau latéral";
+    }
+
+    const openLeftDrawer = (viewName = "menu", focusSearch = false) => {
+      setDrawerView(viewName);
       leftBackdrop.classList.remove("hidden");
       leftDrawer.classList.remove("-translate-x-[120%]");
       if (focusSearch) setTimeout(() => document.getElementById("drawerSearchBox").focus(), 120);
     };
+
     const closeLeftDrawer = () => {
       leftBackdrop.classList.add("hidden");
       leftDrawer.classList.add("-translate-x-[120%]");
+      setDrawerView("menu");
     };
 
-    document.getElementById("railNewBtn").onclick = () => {
+    function runNewSession() {
       clearAllTimers();
       document.getElementById("missionInput").value = "";
       document.getElementById("debateLogFeed").innerHTML = `<p class="text-xs text-slate-500 italic p-2">Nouvelle séance prête.</p>`;
@@ -1893,18 +1992,42 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       userManuallyEditedDots = false;
       closeLeftDrawer();
       document.getElementById("missionInput").focus();
-    };
-    document.getElementById("railSearchBtn").onclick = () => openLeftDrawer(true);
-    document.getElementById("railTasksBtn").onclick = () => openLeftDrawer(false);
-    document.getElementById("railHistoryBtn").onclick = () => openLeftDrawer(false);
-    document.getElementById("toggleLeftDrawerLogo").onclick = () => openLeftDrawer(false);
-    document.getElementById("mobileOpenDrawerBtn").onclick = () => openLeftDrawer(false);
+    }
+
+    document.querySelectorAll(".drawer-icon-item").forEach((btn) => {
+      btn.onclick = () => {
+        const action = btn.dataset.openAction;
+        if (action === "new") runNewSession();
+        else if (action === "search") setDrawerView("history");
+        else if (action === "history") setDrawerView("history");
+        else if (action === "tasks") setDrawerView("tasks");
+        else if (action === "settings") {
+          closeLeftDrawer();
+          openSettingsModal("tabAccess");
+        } else if (action === "account") {
+          closeLeftDrawer();
+          openSettingsModal("tabCloud");
+        }
+      };
+    });
+
+    document.querySelectorAll(".drawer-back-btn").forEach((btn) => {
+      btn.onclick = () => setDrawerView("menu");
+    });
+
+    document.getElementById("railNewBtn").onclick = runNewSession;
+    document.getElementById("railSearchBtn").onclick = () => openLeftDrawer("history", true);
+    document.getElementById("railTasksBtn").onclick = () => openLeftDrawer("tasks", false);
+    document.getElementById("railHistoryBtn").onclick = () => openLeftDrawer("history", false);
+    document.getElementById("toggleLeftDrawerLogo").onclick = () => openLeftDrawer("menu", false);
+    document.getElementById("mobileOpenDrawerBtn").onclick = () => openLeftDrawer("menu", false);
     document.getElementById("closeLeftDrawerBtn").onclick = closeLeftDrawer;
     leftBackdrop.onclick = closeLeftDrawer;
     document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
 
     function openSettingsModal(tabId = "tabAccess") {
       document.getElementById("accessCodeInput").value = localStorage.getItem(ACCESS_CODE_STORAGE) || "";
+      document.getElementById("customDisplayNameInput").value = getCustomDisplayName();
       document.getElementById("settingsModal").classList.remove("hidden");
       switchSettingsTab(tabId);
     }
@@ -1927,6 +2050,14 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     document.querySelectorAll(".settings-tab").forEach((btn) => {
       btn.onclick = () => switchSettingsTab(btn.dataset.tab);
     });
+
+    document.getElementById("saveDisplayNameBtn").onclick = () => {
+      const val = document.getElementById("customDisplayNameInput").value.trim();
+      if (val) localStorage.setItem(CUSTOM_NAME_STORAGE, val);
+      else localStorage.removeItem(CUSTOM_NAME_STORAGE);
+      updateAuthUI();
+      showToast(val ? `Nom enregistré : ${val}` : "Nom affiché réinitialisé.");
+    };
 
     document.getElementById("saveAccessCodeBtn").onclick = () => {
       const code = document.getElementById("accessCodeInput").value.trim();
