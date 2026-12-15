@@ -78,7 +78,6 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    /* Barre latérale fermée par défaut (fine bande à gauche) ou ouverte (panneau complet) */
     .dots-sidebar {
       position: fixed;
       top: 0;
@@ -113,7 +112,7 @@
   <!-- PANNEAU LATÉRAL GAUCHE -->
   <aside id="studioSidebar" class="dots-sidebar select-none">
 
-    <!-- ÉTAT FERMÉ : bande fine avec bouton d'ouverture aligné proprement -->
+    <!-- ÉTAT FERMÉ -->
     <div class="sidebar-collapsed-content flex flex-col items-center justify-between h-full py-3.5 px-1.5">
       <div class="flex flex-col items-center gap-3">
         <button id="openSidebarBtnCollapsed" type="button" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center cursor-pointer" title="Ouvrir le panneau latéral">
@@ -150,10 +149,9 @@
       </button>
     </div>
 
-    <!-- ÉTAT OUVERT : En-tête DOTS + Recherche + Bouton fermer | 2 boutons | Historique défilant en bas -->
+    <!-- ÉTAT OUVERT -->
     <div class="sidebar-expanded-content flex flex-col h-full p-3.5 gap-3 overflow-hidden">
 
-      <!-- Haut : DOTS à gauche, Recherche + bouton fermer alignés à droite -->
       <div class="flex items-center justify-between gap-2 pb-1">
         <div class="flex items-center gap-2.5 min-w-0">
           <svg width="26" height="26" viewBox="0 0 120 120" class="shrink-0" aria-hidden="true">
@@ -191,12 +189,10 @@
         </div>
       </div>
 
-      <!-- Barre de recherche masquée jusqu'au clic sur l'icône loupe -->
       <div id="sidebarSearchWrap" class="hidden">
         <input id="drawerSearchBox" type="text" placeholder="Rechercher une discussion..." class="w-full rounded-xl bg-[#050811] border border-slate-800 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-sky-500">
       </div>
 
-      <!-- Uniquement 2 boutons : Nouvelle réunion & Engagements et agenda -->
       <div class="flex flex-col gap-1.5">
         <button id="navNewMeetingBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-xs font-semibold text-white border border-slate-800 transition cursor-pointer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400 shrink-0">
@@ -217,7 +213,6 @@
         </button>
       </div>
 
-      <!-- Historique des séances / discussions en bas, défilant -->
       <div class="flex-1 min-h-0 flex flex-col pt-2 border-t border-slate-800/80">
         <div class="flex items-center justify-between mb-2 px-1">
           <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Discussions &amp; séances</span>
@@ -228,7 +223,6 @@
         </div>
       </div>
 
-      <!-- Pied discret : Compte / Réglages -->
       <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
         <button id="openAccountFromDrawerBtn" type="button" class="flex-1 flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-800/80 text-left cursor-pointer min-w-0">
           <span id="drawerAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center shrink-0">
@@ -400,19 +394,26 @@
           </div>
         </section>
 
-        <!-- Débat en direct -->
+        <!-- Débat en direct : zone d'écriture large et confortable pleine largeur -->
         <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <select id="directTargetSelect" class="sm:w-44 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs text-slate-200 outline-none">
-              <option value="all">Tous les dots</option>
-            </select>
-            <input id="directReplyInput" type="text" placeholder="Intervenir en séance..." class="flex-1 rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
-            <button id="sendDirectReplyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
-              Envoyer
-            </button>
+          <div class="flex flex-col gap-2.5 bg-[#050811]/70 border border-slate-800/90 rounded-xl p-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="directTargetSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Destinataire</label>
+              <select id="directTargetSelect" class="rounded-lg bg-[#0b101e] border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-sky-500">
+                <option value="all">Tous les dots convoqués</option>
+              </select>
+            </div>
+
+            <textarea id="directReplyInput" rows="3" placeholder="Écris ta question, ton objection ou une consigne en pleine réunion..." class="w-full rounded-xl bg-[#04060e] border border-slate-700 focus:border-sky-500 p-3 text-sm text-white placeholder-slate-500 leading-relaxed resize-y outline-none"></textarea>
+
+            <div class="flex justify-end">
+              <button id="sendDirectReplyBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+                Poser la question / Intervenir
+              </button>
+            </div>
           </div>
 
-          <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-64 overflow-y-auto pr-1">
+          <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-72 overflow-y-auto pr-1">
             <p class="text-xs text-slate-500 italic p-2">Configure ta mission à gauche et lance le comité.</p>
           </div>
         </section>
@@ -611,7 +612,49 @@
     }
 
     /* ============================================================================
-       2. ÉTAT LOCAL & HISTORIQUE SAUVEGARDÉ PAR COMPTE
+       2. HORLOGE LOCALE & FUSEAU HORAIRE (UTC / APPAREIL) POUR LES DOTS
+       ============================================================================ */
+    function buildTemporalContext() {
+      const now = new Date();
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const offsetMin = -now.getTimezoneOffset();
+      const sign = offsetMin >= 0 ? "+" : "-";
+      const absH = String(Math.floor(Math.abs(offsetMin) / 60)).padStart(2, "0");
+      const absM = String(Math.abs(offsetMin) % 60).padStart(2, "0");
+      const utcLabel = `UTC${sign}${absH}:${absM}`;
+
+      const fmtFull = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: tz
+      });
+      const fmtDay = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: tz
+      });
+
+      const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+      const afterTomorrow = new Date(now.getTime() + 48 * 60 * 60 * 1000);
+
+      return [
+        `REPÈRE TEMPOREL EXACT DE L'UTILISATEUR :`,
+        `- Date et heure actuelles : ${fmtFull.format(now)} (${tz}, ${utcLabel})`,
+        `- Aujourd'hui : ${fmtDay.format(now)}`,
+        `- Demain : ${fmtDay.format(tomorrow)}`,
+        `- Après-demain : ${fmtDay.format(afterTomorrow)}`,
+        `Règle stricte : convertis toujours les expressions relatives ("aujourd'hui", "demain", "cette semaine", "lundi prochain") en dates calendaires exactes basées sur ce repère.`
+      ].join("\n");
+    }
+
+    /* ============================================================================
+       3. ÉTAT LOCAL & HISTORIQUE SANS DOUBLONS PAR SÉANCE
        ============================================================================ */
     const STORAGE_KEY = "dots_v3_studio_state";
     const ACCESS_CODE_STORAGE = "dots_v3_access_code";
@@ -649,6 +692,7 @@
     let avatarVisualStates = {};
     let attachedDocs = [];
     let currentSession = {
+      sessionId: null,
       mission: "",
       dots: [],
       durationMinutes: 0,
@@ -673,6 +717,46 @@
       }
     }
 
+    async function upsertCurrentSessionInHistory() {
+      if (!currentSession.sessionId) {
+        currentSession.sessionId = `dec_${Date.now()}`;
+      }
+      const entry = {
+        id: currentSession.sessionId,
+        date: new Date().toISOString(),
+        sujet: currentSession.mission,
+        decision: currentSession.finalDecision,
+        deliverable: currentSession.deliverable,
+        actions: [...currentSession.actions],
+        transcript: [...currentSession.transcript]
+      };
+
+      const existingIndex = appState.decisions_et_alertes.findIndex(
+        (d) => d.id === currentSession.sessionId
+      );
+
+      if (existingIndex !== -1) {
+        appState.decisions_et_alertes[existingIndex] = entry;
+      } else {
+        appState.decisions_et_alertes.unshift(entry);
+      }
+
+      currentSession.actions.forEach((actText, idx) => {
+        const engId = `eng_${currentSession.sessionId}_${idx}`;
+        const alreadyExists = appState.engagements.some((e) => e.id === engId || e.text === actText);
+        if (!alreadyExists) {
+          appState.engagements.unshift({
+            id: engId,
+            text: actText,
+            status: "pending",
+            updatedAt: new Date().toISOString()
+          });
+        }
+      });
+
+      await saveAppState(true);
+    }
+
     function buildPromptContextSummary() {
       const openEngagements = appState.engagements
         .filter((e) => e.status !== "done")
@@ -680,20 +764,22 @@
         .map((e) => `- [EN COURS] ${e.text}`);
 
       const recentDecisions = appState.decisions_et_alertes
+        .filter((d) => d.id !== currentSession.sessionId)
         .slice(0, 5)
         .map((d) => `- (${(d.date || "").slice(0, 10)}) ${d.sujet} => ${d.decision}`);
 
       return [
+        buildTemporalContext(),
         "Contexte opérationnel : Étudiant DESCAF (ESP Dakar), fondateur Credify, pôle gestion Enactus, audiovisuel La Ronde.",
         openEngagements.length ? `Engagements passés non soldés :\n${openEngagements.join("\n")}` : "",
         recentDecisions.length ? `5 dernières décisions tranchées :\n${recentDecisions.join("\n")}` : ""
       ]
         .filter(Boolean)
-        .join("\n");
+        .join("\n\n");
     }
 
     /* ============================================================================
-       3. SUPABASE AUTH RÉELLE + NOM CHOISI PAR L'UTILISATEUR + FUSION HORODATÉE
+       4. SUPABASE AUTH RÉELLE + NOM CHOISI PAR L'UTILISATEUR + FUSION HORODATÉE
        ============================================================================ */
     let supabaseClient = null;
     let currentUser = null;
@@ -790,7 +876,10 @@
       const mapDec = new Map();
       [...(remote.decisions_et_alertes || []), ...(local.decisions_et_alertes || [])].forEach((d) => {
         const key = d.id || `${d.date}_${d.sujet}`;
-        if (!mapDec.has(key)) mapDec.set(key, d);
+        const existing = mapDec.get(key);
+        if (!existing || (d.date || "") > (existing.date || "")) {
+          mapDec.set(key, d);
+        }
       });
 
       return {
@@ -851,7 +940,7 @@
     }
 
     /* ============================================================================
-       4. LECTURE DE DOCUMENTS PAR IMPORTS DYNAMIQUES
+       5. LECTURE DE DOCUMENTS PAR IMPORTS DYNAMIQUES
        ============================================================================ */
     const MAX_FILE_BYTES = 12 * 1024 * 1024;
 
@@ -939,7 +1028,7 @@
     }
 
     /* ============================================================================
-       5. PV WORD (.DOCX A4), RAPPELS AGENDA (.ICS) & EXPORT ZIP COMPLET
+       6. PV WORD (.DOCX A4), RAPPELS AGENDA (.ICS) & EXPORT ZIP COMPLET
        ============================================================================ */
     function escapeXml(str) {
       return String(str ?? "")
@@ -1231,7 +1320,7 @@ create policy "Mise a jour de son propre etat DOTS"
     }
 
     /* ============================================================================
-       6. MOTEUR IA VIA PROXY SERVEUR /api/ask + ACCESS_CODE
+       7. MOTEUR IA VIA PROXY SERVEUR /api/ask + ACCESS_CODE
        ============================================================================ */
     const PROXY_MODELS = ["gemini-3.8-flash"];
 
@@ -1323,14 +1412,9 @@ create policy "Mise a jour de son propre etat DOTS"
     }
 
     /* ============================================================================
-       7. DÉROULEMENT DES RÉUNIONS & RENDU SÉCURISÉ
+       8. DÉROULEMENT DES RÉUNIONS & RENDU SÉCURISÉ
        ============================================================================ */
-    function appendDebateMessage({ speaker, dotId = null, target = "", tag = "", message = "", blocked = false, criterion = "" }) {
-      currentSession.transcript.push({ speaker, dotId, target, tag, message, blocked, criterion });
-
-      const feed = document.getElementById("debateLogFeed");
-      if (feed.querySelector("p.italic")) feed.innerHTML = "";
-
+    function renderSingleDebateCard(feed, { speaker, target = "", tag = "", message = "", blocked = false, criterion = "" }) {
       const card = document.createElement("div");
       const borderColor = blocked
         ? "border-rose-500 bg-rose-950/25"
@@ -1388,6 +1472,13 @@ create policy "Mise a jour de son propre etat DOTS"
       }
 
       feed.appendChild(card);
+    }
+
+    function appendDebateMessage(item) {
+      currentSession.transcript.push(item);
+      const feed = document.getElementById("debateLogFeed");
+      if (feed.querySelector("p.italic")) feed.innerHTML = "";
+      renderSingleDebateCard(feed, item);
       feed.scrollTop = feed.scrollHeight;
     }
 
@@ -1486,6 +1577,7 @@ create policy "Mise a jour de son propre etat DOTS"
       const mode = document.getElementById("presenceSelect").value;
 
       currentSession = {
+        sessionId: `dec_${Date.now()}`,
         mission,
         dots: [...selectedDotIds],
         durationMinutes,
@@ -1538,12 +1630,12 @@ create policy "Mise a jour de son propre etat DOTS"
         .join("\n\n");
 
       const recentLog = currentSession.transcript
-        .slice(-10)
+        .slice(-12)
         .map((t) => `${t.speaker}: ${t.message}`)
         .join("\n");
 
       const phaseRule = !isReflective
-        ? "Séance directe en 1 tour : chaque Dot convoqué donne son analyse factuelle (2-3 phrases percutantes max, ton vivant sans bavardage), bloque si un critère réel manque, puis Cheikh et Awa concluent."
+        ? `Séance directe en 1 tour : chaque Dot convoqué donne son analyse factuelle (2-3 phrases percutantes max, ton vivant sans bavardage), bloque si un critère réel manque, puis Cheikh et Awa concluent. ${extraUserNote}`
         : {
             1: "PHASE 1 (Audit & Détection des manques) : Vérifie si des informations critiques manquent (budget FCFA, délais, périmètre technique, contraintes DESCAF). Si oui, liste 2 à 3 questions précises dans questions_manquantes et mets infos_suffisantes à false. Sinon mets infos_suffisantes à true.",
             2: `PHASE 2 (Confrontation & Contre-arguments) : Débat vif et factuel entre les Dots (2-3 phrases percutantes par Dot). ${extraUserNote}`,
@@ -1557,7 +1649,7 @@ ${activeDotsMeta.map((d) => `- ${d.name} (${d.role}) : ${d.persona}`).join("\n")
 
 ${buildPromptContextSummary()}
 ${docsBlock ? `\nDocuments fournis :\n${docsBlock}` : ""}
-${recentLog ? `\nÉchanges précédents :\n${recentLog}` : ""}
+${recentLog ? `\nÉchanges précédents de cette séance :\n${recentLog}` : ""}
 
 Mission : "${currentSession.mission}"
 Consigne : ${phaseRule}
@@ -1582,12 +1674,12 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     "tranche": "Ce qui est acté",
     "a_verifier_en_reel": "Ce qu'il faut vérifier sur le terrain"
   },
-  "actions": ["Responsable — Action — Échéance"]
+  "actions": ["Responsable — Action — Échéance (avec date exacte)"]
 }`;
 
       appendDebateMessage({
         speaker: "Système",
-        tag: isReflective ? `Phase ${phaseNum}/3` : "Tour unique",
+        tag: isReflective ? `Phase ${phaseNum}/3` : "En séance",
         message: isReflective ? `Exécution Phase ${phaseNum}/3...` : "Analyse en cours..."
       });
 
@@ -1657,27 +1749,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
           clearAllTimers();
           document.getElementById("chronoLabel").textContent = "Séance terminée";
           renderFinalSynthese(result);
-
-          appState.decisions_et_alertes.unshift({
-            id: `dec_${Date.now()}`,
-            date: new Date().toISOString(),
-            sujet: currentSession.mission,
-            decision: currentSession.finalDecision,
-            deliverable: currentSession.deliverable,
-            actions: currentSession.actions,
-            transcript: currentSession.transcript
-          });
-
-          currentSession.actions.forEach((actText, idx) => {
-            appState.engagements.unshift({
-              id: `eng_${Date.now()}_${idx}`,
-              text: actText,
-              status: "pending",
-              updatedAt: new Date().toISOString()
-            });
-          });
-
-          await saveAppState(true);
+          await upsertCurrentSessionInHistory();
         }
       } catch (err) {
         activeDotsMeta.forEach((d) => {
@@ -1696,7 +1768,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     /* ============================================================================
-       8. ORBITE ANIMÉE, PANNEAU LATÉRAL & INTERACTIONS
+       9. ORBITE ANIMÉE, PANNEAU LATÉRAL & INTERACTIONS
        ============================================================================ */
     let orbitPaused = false;
     let angleInner = 0;
@@ -1717,7 +1789,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       const targetSelect = document.getElementById("directTargetSelect");
       chipsArea.innerHTML = "";
       nodesLayer.innerHTML = "";
-      targetSelect.innerHTML = `<option value="all">Tous les dots</option>`;
+      targetSelect.innerHTML = `<option value="all">Tous les dots convoqués</option>`;
       nodeElements.clear();
 
       DOTS_META.forEach((dot) => {
@@ -1929,14 +2001,26 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
           card.append(top, title, sub);
           card.onclick = () => {
+            currentSession.sessionId = d.id || `dec_${Date.now()}`;
+            currentSession.mission = d.sujet;
+            currentSession.transcript = Array.isArray(d.transcript) ? [...d.transcript] : [];
             document.getElementById("missionInput").value = d.sujet;
+
+            const feed = document.getElementById("debateLogFeed");
+            feed.innerHTML = "";
+            if (currentSession.transcript.length > 0) {
+              currentSession.transcript.forEach((msgItem) => renderSingleDebateCard(feed, msgItem));
+            } else {
+              feed.innerHTML = `<p class="text-xs text-slate-500 italic p-2">Séance rechargée.</p>`;
+            }
+
             renderFinalSynthese({
               decision_finale: d.decision,
               livrable_final: d.deliverable || "",
               actions: d.actions || []
             });
             closeSidebar();
-            showToast("Séance chargée.");
+            showToast("Séance rechargée (la suite restera dans cette même séance).");
           };
           archList.appendChild(card);
         });
@@ -1957,11 +2041,6 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       sidebarBackdrop.classList.add("hidden");
     }
 
-    function toggleSidebar() {
-      if (sidebarEl.classList.contains("is-open")) closeSidebar();
-      else openSidebar();
-    }
-
     function openTasksCenterModal() {
       renderDrawerItems();
       tasksModal.classList.remove("hidden");
@@ -1975,6 +2054,20 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       clearAllTimers();
       closeSidebar();
       closeTasksCenterModal();
+      currentSession = {
+        sessionId: null,
+        mission: "",
+        dots: [],
+        durationMinutes: 0,
+        mode: "with_user",
+        currentPhase: 0,
+        transcript: [],
+        missingQuestions: [],
+        finalDecision: "",
+        deliverable: "",
+        actions: [],
+        failedPhaseNote: null
+      };
       const input = document.getElementById("missionInput");
       input.value = "";
       document.getElementById("debateLogFeed").innerHTML = `<p class="text-xs text-slate-500 italic p-2">Écris ton nouveau thème de réunion ci-dessous.</p>`;
@@ -1986,7 +2079,6 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       input.focus();
     }
 
-    // Ouverture à la souris sur ordinateur quand la souris est sur la barre fermée
     sidebarEl.addEventListener("mouseenter", () => {
       if (window.matchMedia("(min-width: 768px)").matches && !sidebarEl.classList.contains("is-open")) {
         openSidebar();
@@ -2224,12 +2316,15 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       const targetId = document.getElementById("directTargetSelect").value;
       const targetName = targetId === "all" ? "Tous" : DOTS_META.find((d) => d.id === targetId)?.name || targetId;
 
-      appendDebateMessage({ speaker: "Chef", target: targetName, tag: "Direct", message: msg });
+      appendDebateMessage({ speaker: "Chef", target: targetName, tag: "Question en séance", message: msg });
       if (!currentSession.mission) {
         currentSession.mission = document.getElementById("missionInput").value.trim() || msg;
         currentSession.dots = [...selectedDotIds];
       }
-      await executePhase(3, `Intervention en direct à ${targetName} : ${msg}`, false);
+      if (!currentSession.sessionId) {
+        currentSession.sessionId = `dec_${Date.now()}`;
+      }
+      await executePhase(3, `Question posée en pleine réunion à ${targetName} : ${msg}. Mets à jour la décision et les actions de cette séance en tenant compte de cette précision.`, false);
     };
 
     document.getElementById("pauseOrbitBtn").onclick = (e) => {
