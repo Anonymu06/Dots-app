@@ -17,7 +17,7 @@ export default async function handler(req, res) {
 
   try {
     const { model, body } = req.body || {};
-    const targetModel = model || "gemini-2.5-flash";
+    const targetModel = model || "gemini-3.8-flash";
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const upstream = await fetch(url, {
