@@ -10,6 +10,7 @@
   <title>DOTS</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="./icon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -244,11 +245,15 @@
   </aside>
 
   <!-- CADRAN CENTRAL : ENGAGEMENTS & AGENDA -->
-  <div id="tasksCenterModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-[#0b101e] border border-slate-700 rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
+  <div id="tasksCenterModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#0b101e] border border-slate-700 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <h3 class="text-sm font-bold text-white">Engagements &amp; Agenda</h3>
         <div class="flex items-center gap-2">
+          <select id="icsModeSelect" class="rounded-lg bg-[#050811] border border-slate-700 px-2 py-1 text-[11px] text-slate-200 outline-none">
+            <option value="single">1 rappel / engagement</option>
+            <option value="three">3 rappels (J-1, J, J+1)</option>
+          </select>
           <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">
             Agenda (.ics)
           </button>
@@ -258,8 +263,59 @@
         </div>
       </div>
 
+      <!-- Onglets simples En cours / Terminés + ajout manuel rapide -->
+      <div class="px-4 pt-3 pb-2 border-b border-slate-800/80 flex items-center justify-between gap-2 bg-[#080c17]">
+        <div class="flex gap-1.5 text-xs">
+          <button id="tabEngOpenBtn" type="button" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer">
+            En cours
+          </button>
+          <button id="tabEngDoneBtn" type="button" class="px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">
+            Terminés
+          </button>
+        </div>
+        <button id="toggleAddManualEngBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">
+          + Ajouter
+        </button>
+      </div>
+
+      <div id="manualEngForm" class="hidden px-4 py-3 border-b border-slate-800 bg-[#050811]/90 space-y-2">
+        <input id="manualEngTitleInput" type="text" placeholder="Titre de l'engagement..." class="w-full rounded-xl bg-[#0b101e] border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
+        <div class="flex gap-2">
+          <input id="manualEngDueInput" type="datetime-local" class="flex-1 rounded-xl bg-[#0b101e] border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 outline-none">
+          <button id="saveManualEngBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+
       <div id="commitmentsList" class="p-4 overflow-y-auto space-y-2.5 flex-1">
         <p class="text-xs text-slate-500 italic">Aucun engagement en attente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CADRAN DE VALIDATION DES ENGAGEMENTS PROPOSES PAR LES DOTS -->
+  <div id="confirmEngModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#0b101e] border border-sky-500/40 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold text-white">Validation des engagements proposés</h3>
+          <p class="text-[11px] text-slate-400">Les Dots te demandent de confirmer avant d'enregistrer ces engagements.</p>
+        </div>
+        <button id="closeConfirmEngBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+          ×
+        </button>
+      </div>
+
+      <div id="pendingEngReviewList" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="p-3.5 border-t border-slate-800 bg-[#080c17] flex flex-wrap items-center justify-end gap-2">
+        <button id="discardAllProposedEngBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer">
+          Ne rien enregistrer
+        </button>
+        <button id="confirmSaveProposedEngBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold cursor-pointer">
+          Confirmer et enregistrer
+        </button>
       </div>
     </div>
   </div>
@@ -394,7 +450,7 @@
           </div>
         </section>
 
-        <!-- Débat en direct : zone d'écriture large et confortable pleine largeur -->
+        <!-- Débat en direct -->
         <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
           <div class="flex flex-col gap-2.5 bg-[#050811]/70 border border-slate-800/90 rounded-xl p-3">
             <div class="flex items-center justify-between gap-2">
@@ -466,7 +522,6 @@
         </button>
       </div>
 
-      <!-- Onglet 1 : Code d'accès proxy /api/ask -->
       <div id="tabAccess" class="settings-pane space-y-3">
         <p class="text-xs text-slate-300 leading-relaxed">
           Saisis le <code>ACCESS_CODE</code> enregistré dans les variables d'environnement Vercel. La clé Gemini reste cachée côté serveur sur <code>/api/ask</code>.
@@ -479,7 +534,6 @@
         </div>
       </div>
 
-      <!-- Onglet 2 : Nom libre + Compte Cloud Supabase Auth -->
       <div id="tabCloud" class="settings-pane hidden space-y-3">
         <div class="space-y-1.5">
           <label for="customDisplayNameInput" class="block text-xs font-medium text-slate-200">Nom affiché (libre)</label>
@@ -530,7 +584,6 @@
         </div>
       </div>
 
-      <!-- Onglet 3 : Sauvegarde JSON & Export ZIP Projet -->
       <div id="tabExport" class="settings-pane hidden space-y-3">
         <p class="text-xs text-slate-300 leading-relaxed">
           Télécharge l'archive complète prête pour GitHub et Vercel (<code>index.html</code>, <code>manifest.json</code>, <code>icon.svg</code>, <code>sw.js</code>, <code>supabase_setup.sql</code>, <code>README.md</code>) ou sauvegarde ton historique.
@@ -557,6 +610,59 @@
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white shadow-2xl"></div>
 
   <script type="module">
+    /* ============================================================================
+       0. ICÔNE D'APPLICATION (ÉCRAN D'ACCUEIL / PWA)
+       ============================================================================ */
+    function setupAppIconPng() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 192;
+        c.height = 192;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0b0f1e";
+        ctx.beginPath();
+        ctx.roundRect(8, 8, 176, 176, 44);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(148,163,184,0.38)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.arc(96, 96, 54, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const grad = ctx.createLinearGradient(65, 65, 127, 127);
+        grad.addColorStop(0, "#818cf8");
+        grad.addColorStop(0.55, "#4f9cf9");
+        grad.addColorStop(1, "#38bdf8");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(96, 96, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dots = [
+          { x: 60, y: 60, color: "#22c55e" },
+          { x: 149, y: 93, color: "#fb923c" },
+          { x: 69, y: 140, color: "#f472b6" }
+        ];
+        dots.forEach((d) => {
+          ctx.fillStyle = d.color;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, 13, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const pngUrl = c.toDataURL("image/png");
+        const appleLink = document.getElementById("appleTouchIconLink");
+        if (appleLink) appleLink.href = pngUrl;
+        return pngUrl;
+      } catch {
+        return "./icon.svg";
+      }
+    }
+    const generatedPngIcon = setupAppIconPng();
+
     /* ============================================================================
        1. LES 11 DOTS AU COMPLET & DÉTECTEUR PAR MOTS ENTIERS SANS ACCENTS
        ============================================================================ */
@@ -654,7 +760,7 @@
     }
 
     /* ============================================================================
-       3. ÉTAT LOCAL & HISTORIQUE SANS DOUBLONS PAR SÉANCE
+       3. ÉTAT LOCAL, ENGAGEMENTS SANS ÉCRASEMENT AVEUGLE & HISTORIQUE
        ============================================================================ */
     const STORAGE_KEY = "dots_v3_studio_state";
     const ACCESS_CODE_STORAGE = "dots_v3_access_code";
@@ -671,6 +777,29 @@
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
+    function normalizeEngagementRecord(raw, fallbackIdx = 0) {
+      if (typeof raw === "string") {
+        return {
+          id: `eng_${Date.now()}_${fallbackIdx}`,
+          text: raw,
+          status: "pending",
+          dueDate: "",
+          blockedNote: "",
+          sourceMeeting: "",
+          updatedAt: new Date().toISOString()
+        };
+      }
+      return {
+        id: raw.id || `eng_${Date.now()}_${fallbackIdx}`,
+        text: raw.text || "",
+        status: raw.status === "done" ? "done" : raw.status === "blocked" ? "blocked" : "pending",
+        dueDate: raw.dueDate || "",
+        blockedNote: raw.blockedNote || "",
+        sourceMeeting: raw.sourceMeeting || "",
+        updatedAt: raw.updatedAt || new Date().toISOString()
+      };
+    }
+
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -678,7 +807,9 @@
         const parsed = JSON.parse(raw);
         return {
           updatedAt: parsed.updatedAt || new Date().toISOString(),
-          engagements: Array.isArray(parsed.engagements) ? parsed.engagements : [],
+          engagements: Array.isArray(parsed.engagements)
+            ? parsed.engagements.map((e, i) => normalizeEngagementRecord(e, i))
+            : [],
           decisions_et_alertes: Array.isArray(parsed.decisions_et_alertes) ? parsed.decisions_et_alertes : []
         };
       } catch {
@@ -687,6 +818,9 @@
     }
 
     let appState = loadAppState();
+    let activeEngTab = "open"; // "open" | "done"
+    let pendingProposedEngagements = [];
+
     let selectedDotIds = ["cheikh", "mariama", "moussa", "souleymane", "awa"];
     let userManuallyEditedDots = false;
     let avatarVisualStates = {};
@@ -712,9 +846,175 @@
       appState.updatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       renderDrawerItems();
+      renderCommitmentsModal();
       if (pushCloud && supabaseClient && currentUser) {
         await pushStateToSupabase(false);
       }
+    }
+
+    function findSimilarEngagement(candidateText) {
+      const candWords = new Set(
+        normalizeText(candidateText)
+          .split(/[^a-z0-9]+/)
+          .filter((w) => w.length >= 4)
+      );
+      if (candWords.size === 0) return null;
+
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const existing of appState.engagements) {
+        if (existing.status === "done") continue;
+        const exNorm = normalizeText(existing.text);
+        const candNorm = normalizeText(candidateText);
+        if (exNorm === candNorm) return existing;
+
+        const exWords = new Set(exNorm.split(/[^a-z0-9]+/).filter((w) => w.length >= 4));
+        if (exWords.size === 0) continue;
+
+        let overlap = 0;
+        for (const w of candWords) {
+          if (exWords.has(w)) overlap++;
+        }
+        const ratio = overlap / Math.min(candWords.size, exWords.size);
+        if (ratio >= 0.6 && ratio > bestScore) {
+          bestScore = ratio;
+          bestMatch = existing;
+        }
+      }
+      return bestMatch;
+    }
+
+    function prepareEngagementConfirmation(actionsList, sourceMeetingTitle) {
+      const cleanActions = (Array.isArray(actionsList) ? actionsList : [])
+        .map((a) => String(a || "").trim())
+        .filter(Boolean);
+
+      if (cleanActions.length === 0) return;
+
+      pendingProposedEngagements = cleanActions.map((actText, idx) => {
+        const match = findSimilarEngagement(actText);
+        return {
+          tempId: `prop_${Date.now()}_${idx}`,
+          text: actText,
+          dueDate: "",
+          sourceMeeting: sourceMeetingTitle || "",
+          selected: true,
+          similarExistingId: match ? match.id : null,
+          similarExistingText: match ? match.text : "",
+          conflictChoice: match ? "keep_both" : "add_new" // "replace_existing" | "keep_both"
+        };
+      });
+
+      openConfirmEngModal();
+    }
+
+    function openConfirmEngModal() {
+      const list = document.getElementById("pendingEngReviewList");
+      list.innerHTML = "";
+
+      pendingProposedEngagements.forEach((prop) => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 space-y-2.5 text-xs";
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-start gap-2.5";
+
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = prop.selected;
+        chk.className = "mt-1 rounded bg-slate-900 border-slate-700 text-sky-500 cursor-pointer";
+        chk.onchange = () => {
+          prop.selected = chk.checked;
+        };
+
+        const bodyCol = document.createElement("div");
+        bodyCol.className = "flex-1 space-y-2";
+
+        const textInput = document.createElement("input");
+        textInput.type = "text";
+        textInput.value = prop.text;
+        textInput.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700 px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-500";
+        textInput.oninput = () => {
+          prop.text = textInput.value;
+        };
+
+        const dateInput = document.createElement("input");
+        dateInput.type = "datetime-local";
+        dateInput.value = prop.dueDate;
+        dateInput.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300 outline-none";
+        dateInput.oninput = () => {
+          prop.dueDate = dateInput.value;
+        };
+
+        bodyCol.append(textInput, dateInput);
+
+        if (prop.similarExistingId) {
+          const warnBox = document.createElement("div");
+          warnBox.className = "p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/35 space-y-1.5";
+
+          const warnTitle = document.createElement("p");
+          warnTitle.className = "text-[11px] text-amber-200 leading-snug";
+          warnTitle.textContent = `Un engagement similaire semble déjà exister : « ${prop.similarExistingText} ». Souhaitez-vous remplacer l'engagement existant ou conserver les deux séparément ?`;
+
+          const choiceSelect = document.createElement("select");
+          choiceSelect.className = "w-full rounded-lg bg-[#0b101e] border border-amber-500/40 px-2 py-1 text-[11px] text-amber-100 outline-none";
+          const optReplace = document.createElement("option");
+          optReplace.value = "replace_existing";
+          optReplace.textContent = "Remplacer l'engagement existant";
+          const optKeep = document.createElement("option");
+          optKeep.value = "keep_both";
+          optKeep.textContent = "Conserver les deux séparément";
+          choiceSelect.append(optReplace, optKeep);
+          choiceSelect.value = prop.conflictChoice;
+          choiceSelect.onchange = () => {
+            prop.conflictChoice = choiceSelect.value;
+          };
+
+          warnBox.append(warnTitle, choiceSelect);
+          bodyCol.appendChild(warnBox);
+        }
+
+        topRow.append(chk, bodyCol);
+        card.appendChild(topRow);
+        list.appendChild(card);
+      });
+
+      document.getElementById("confirmEngModal").classList.remove("hidden");
+    }
+
+    function closeConfirmEngModal() {
+      document.getElementById("confirmEngModal").classList.add("hidden");
+      pendingProposedEngagements = [];
+    }
+
+    async function applyConfirmedEngagements() {
+      const chosen = pendingProposedEngagements.filter((p) => p.selected && p.text.trim());
+      for (const prop of chosen) {
+        if (prop.similarExistingId && prop.conflictChoice === "replace_existing") {
+          const existing = appState.engagements.find((e) => e.id === prop.similarExistingId);
+          if (existing) {
+            existing.text = prop.text.trim();
+            if (prop.dueDate) existing.dueDate = prop.dueDate;
+            existing.sourceMeeting = prop.sourceMeeting || existing.sourceMeeting;
+            existing.updatedAt = new Date().toISOString();
+            continue;
+          }
+        }
+        appState.engagements.unshift({
+          id: `eng_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          text: prop.text.trim(),
+          status: "pending",
+          dueDate: prop.dueDate || "",
+          blockedNote: "",
+          sourceMeeting: prop.sourceMeeting || "",
+          updatedAt: new Date().toISOString()
+        });
+      }
+
+      closeConfirmEngModal();
+      await saveAppState(true);
+      showToast(chosen.length ? `${chosen.length} engagement(s) enregistré(s).` : "Aucun engagement ajouté.");
     }
 
     async function upsertCurrentSessionInHistory() {
@@ -741,27 +1041,18 @@
         appState.decisions_et_alertes.unshift(entry);
       }
 
-      currentSession.actions.forEach((actText, idx) => {
-        const engId = `eng_${currentSession.sessionId}_${idx}`;
-        const alreadyExists = appState.engagements.some((e) => e.id === engId || e.text === actText);
-        if (!alreadyExists) {
-          appState.engagements.unshift({
-            id: engId,
-            text: actText,
-            status: "pending",
-            updatedAt: new Date().toISOString()
-          });
-        }
-      });
-
       await saveAppState(true);
+
+      if (currentSession.actions.length > 0) {
+        prepareEngagementConfirmation(currentSession.actions, currentSession.mission);
+      }
     }
 
     function buildPromptContextSummary() {
       const openEngagements = appState.engagements
         .filter((e) => e.status !== "done")
         .slice(0, 8)
-        .map((e) => `- [EN COURS] ${e.text}`);
+        .map((e) => `- [EN COURS] ${e.text}${e.dueDate ? ` (échéance : ${e.dueDate})` : ""}`);
 
       const recentDecisions = appState.decisions_et_alertes
         .filter((d) => d.id !== currentSession.sessionId)
@@ -866,7 +1157,8 @@
     function mergeStates(local, remote) {
       if (!remote) return local;
       const mapEng = new Map();
-      [...(remote.engagements || []), ...(local.engagements || [])].forEach((item) => {
+      [...(remote.engagements || []), ...(local.engagements || [])].forEach((rawItem, idx) => {
+        const item = normalizeEngagementRecord(rawItem, idx);
         const existing = mapEng.get(item.id);
         if (!existing || (item.updatedAt || "") > (existing.updatedAt || "")) {
           mapEng.set(item.id, item);
@@ -1118,26 +1410,25 @@
     }
 
     function downloadCalendarIcs() {
-      const pending = appState.engagements.filter((e) => e.status !== "done");
-      if (pending.length === 0) {
+      const openEngagements = appState.engagements.filter((e) => e.status !== "done");
+      if (openEngagements.length === 0) {
         showToast("Aucun engagement en cours à exporter vers l'Agenda.");
         return;
       }
 
+      const mode = document.getElementById("icsModeSelect")?.value || "single";
       const formatIcsDate = (dateObj) =>
         dateObj.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
       const events = [];
-      const base = new Date();
-      base.setDate(base.getDate() + 1);
+      const fallbackBase = new Date();
+      fallbackBase.setDate(fallbackBase.getDate() + 1);
 
-      pending.forEach((eng, idx) => {
-        const jMinus1 = new Date(base.getTime() - 24 * 3600 * 1000);
-        jMinus1.setHours(18, 0, 0, 0);
-        const dayJ = new Date(base.getTime());
-        dayJ.setHours(9, 0, 0, 0);
-        const jPlus1 = new Date(base.getTime() + 24 * 3600 * 1000);
-        jPlus1.setHours(19, 0, 0, 0);
+      openEngagements.forEach((eng, idx) => {
+        const startMain = eng.dueDate && !Number.isNaN(Date.parse(eng.dueDate))
+          ? new Date(eng.dueDate)
+          : new Date(fallbackBase.getTime() + idx * 24 * 3600 * 1000);
+        if (!eng.dueDate) startMain.setHours(9, 0, 0, 0);
 
         const makeEvent = (dt, prefix, desc) => {
           const dtEnd = new Date(dt.getTime() + 30 * 60 * 1000);
@@ -1147,20 +1438,26 @@
             `DTSTAMP:${formatIcsDate(new Date())}`,
             `DTSTART:${formatIcsDate(dt)}`,
             `DTEND:${formatIcsDate(dtEnd)}`,
-            `SUMMARY:${prefix} : ${eng.text.replace(/[\r\n]+/g, " ")}`,
+            `SUMMARY:${prefix ? `${prefix} : ` : ""}${eng.text.replace(/[\r\n]+/g, " ")}`,
             `DESCRIPTION:${desc}`,
             "BEGIN:VALARM",
             "TRIGGER:-PT30M",
             "ACTION:DISPLAY",
-            `DESCRIPTION:Rappel DOTS — ${prefix}`,
+            `DESCRIPTION:Rappel DOTS`,
             "END:VALARM",
             "END:VEVENT"
           ].join("\r\n");
         };
 
-        events.push(makeEvent(jMinus1, "[J-1 Préparation DOTS]", "Préparer les éléments requis avant exécution demain."));
-        events.push(makeEvent(dayJ, "[Jour J Action DOTS]", "Exécuter l'action validée en comité DOTS."));
-        events.push(makeEvent(jPlus1, "[J+1 Bilan DOTS — Est-ce fait ?]", "Ouvrir l'application DOTS et cocher Fait."));
+        if (mode === "three") {
+          const jMinus1 = new Date(startMain.getTime() - 24 * 3600 * 1000);
+          const jPlus1 = new Date(startMain.getTime() + 24 * 3600 * 1000);
+          events.push(makeEvent(jMinus1, "[J-1]", "Préparer les éléments requis."));
+          events.push(makeEvent(startMain, "[Jour J]", "Exécuter l'engagement DOTS."));
+          events.push(makeEvent(jPlus1, "[J+1]", "Vérifier l'avancement dans DOTS."));
+        } else {
+          events.push(makeEvent(startMain, "", "Engagement à suivre dans DOTS."));
+        }
       });
 
       const icsContent = [
@@ -1173,7 +1470,7 @@
 
       const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
       triggerSafeDownload(blob, `Rappels_DOTS_${new Date().toISOString().slice(0, 10)}.ics`);
-      showToast("Fichier Agenda (.ics) généré (J-1, Jour J, J+1).");
+      showToast(`${events.length} événement(s) exporté(s) (.ics).`);
     }
 
     function triggerSafeDownload(blob, filename) {
@@ -1211,6 +1508,7 @@
             background_color: "#060810",
             theme_color: "#060810",
             icons: [
+              { src: generatedPngIcon, sizes: "192x192", type: "image/png", purpose: "any maskable" },
               { src: "./icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
             ]
           },
@@ -1768,7 +2066,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     /* ============================================================================
-       9. ORBITE ANIMÉE, PANNEAU LATÉRAL & INTERACTIONS
+       9. ORBITE ANIMÉE, ENGAGEMENTS ÉDITABLES & PANNEAU LATÉRAL
        ============================================================================ */
     let orbitPaused = false;
     let angleInner = 0;
@@ -1923,41 +2221,123 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       requestAnimationFrame(animateOrbitFrame);
     }
 
-    function renderDrawerItems() {
+    function renderCommitmentsModal() {
       const compList = document.getElementById("commitmentsList");
       compList.innerHTML = "";
-      const pending = appState.engagements.filter((e) => e.status !== "done");
 
-      if (pending.length === 0) {
+      const list = activeEngTab === "done"
+        ? appState.engagements.filter((e) => e.status === "done")
+        : appState.engagements.filter((e) => e.status !== "done");
+
+      if (list.length === 0) {
         const empty = document.createElement("p");
         empty.className = "text-xs text-slate-500 italic";
-        empty.textContent = "Aucun engagement en attente.";
+        empty.textContent = activeEngTab === "done"
+          ? "Aucun engagement terminé."
+          : "Aucun engagement en cours.";
         compList.appendChild(empty);
-      } else {
-        pending.forEach((eng) => {
-          const row = document.createElement("div");
-          row.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 flex items-center justify-between gap-2.5 text-xs";
+        return;
+      }
 
-          const span = document.createElement("span");
-          span.className = "text-slate-200 leading-snug";
-          span.textContent = eng.text;
+      list.forEach((eng) => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 space-y-2 text-xs";
 
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-semibold shrink-0 cursor-pointer";
-          btn.textContent = "Fait";
-          btn.onclick = () => {
+        const titleInput = document.createElement("input");
+        titleInput.type = "text";
+        titleInput.value = eng.text;
+        titleInput.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700/80 px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-500";
+        titleInput.onchange = () => {
+          eng.text = titleInput.value.trim() || eng.text;
+          eng.updatedAt = new Date().toISOString();
+          saveAppState(true);
+          showToast("Engagement mis à jour.");
+        };
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+        const dateInput = document.createElement("input");
+        dateInput.type = "datetime-local";
+        dateInput.value = eng.dueDate || "";
+        dateInput.className = "rounded-lg bg-[#0b101e] border border-slate-700/80 px-2 py-1 text-[11px] text-slate-300 outline-none";
+        dateInput.onchange = () => {
+          eng.dueDate = dateInput.value;
+          eng.updatedAt = new Date().toISOString();
+          saveAppState(true);
+          showToast("Échéance mise à jour.");
+        };
+
+        const actionsRow = document.createElement("div");
+        actionsRow.className = "flex items-center gap-1.5";
+
+        if (eng.status !== "done") {
+          const blockBtn = document.createElement("button");
+          blockBtn.type = "button";
+          blockBtn.className = eng.status === "blocked"
+            ? "px-2 py-1 rounded bg-rose-500/25 text-rose-200 border border-rose-500/40 text-[11px] font-semibold cursor-pointer"
+            : "px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer";
+          blockBtn.textContent = eng.status === "blocked" ? "Débloquer" : "Bloqué";
+          blockBtn.onclick = () => {
+            eng.status = eng.status === "blocked" ? "pending" : "blocked";
+            eng.updatedAt = new Date().toISOString();
+            saveAppState(true);
+          };
+
+          const doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold cursor-pointer";
+          doneBtn.textContent = "Fait";
+          doneBtn.onclick = () => {
+            if (!window.confirm("Confirmer que cet engagement est terminé ?")) return;
             eng.status = "done";
             eng.updatedAt = new Date().toISOString();
             saveAppState(true);
-            showToast("Engagement validé.");
+            showToast("Déplacé dans Terminés (récupérable à tout moment).");
           };
 
-          row.append(span, btn);
-          compList.appendChild(row);
-        });
-      }
+          actionsRow.append(blockBtn, doneBtn);
+        } else {
+          const restoreBtn = document.createElement("button");
+          restoreBtn.type = "button";
+          restoreBtn.className = "px-2.5 py-1 rounded bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-[11px] font-semibold cursor-pointer";
+          restoreBtn.textContent = "Remettre en cours";
+          restoreBtn.onclick = () => {
+            eng.status = "pending";
+            eng.updatedAt = new Date().toISOString();
+            saveAppState(true);
+            showToast("Engagement remis en cours.");
+          };
+          actionsRow.appendChild(restoreBtn);
+        }
 
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "px-2 py-1 rounded bg-rose-500/10 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] cursor-pointer";
+        delBtn.textContent = "Suppr.";
+        delBtn.onclick = () => {
+          if (!window.confirm("Supprimer définitivement cet engagement ?")) return;
+          appState.engagements = appState.engagements.filter((item) => item.id !== eng.id);
+          saveAppState(true);
+          showToast("Engagement supprimé.");
+        };
+
+        actionsRow.appendChild(delBtn);
+        metaRow.append(dateInput, actionsRow);
+        card.append(titleInput, metaRow);
+
+        if (eng.sourceMeeting) {
+          const src = document.createElement("div");
+          src.className = "text-[10px] text-slate-500 truncate";
+          src.textContent = `Réunion : ${eng.sourceMeeting}`;
+          card.appendChild(src);
+        }
+
+        compList.appendChild(card);
+      });
+    }
+
+    function renderDrawerItems() {
       const filter = normalizeText(document.getElementById("drawerSearchBox").value);
       const archList = document.getElementById("archivesList");
       archList.innerHTML = "";
@@ -2042,7 +2422,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     }
 
     function openTasksCenterModal() {
-      renderDrawerItems();
+      renderCommitmentsModal();
       tasksModal.classList.remove("hidden");
     }
 
@@ -2116,6 +2496,41 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
     tasksModal.onclick = (e) => {
       if (e.target === tasksModal) closeTasksCenterModal();
     };
+
+    document.getElementById("tabEngOpenBtn").onclick = () => {
+      activeEngTab = "open";
+      document.getElementById("tabEngOpenBtn").className = "px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer";
+      document.getElementById("tabEngDoneBtn").className = "px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer";
+      renderCommitmentsModal();
+    };
+    document.getElementById("tabEngDoneBtn").onclick = () => {
+      activeEngTab = "done";
+      document.getElementById("tabEngDoneBtn").className = "px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer";
+      document.getElementById("tabEngOpenBtn").className = "px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer";
+      renderCommitmentsModal();
+    };
+
+    document.getElementById("toggleAddManualEngBtn").onclick = () => {
+      document.getElementById("manualEngForm").classList.toggle("hidden");
+    };
+    document.getElementById("saveManualEngBtn").onclick = async () => {
+      const titleVal = document.getElementById("manualEngTitleInput").value.trim();
+      const dueVal = document.getElementById("manualEngDueInput").value;
+      if (!titleVal) {
+        showToast("Écris le titre de l'engagement.");
+        return;
+      }
+      document.getElementById("manualEngTitleInput").value = "";
+      document.getElementById("manualEngForm").classList.add("hidden");
+      prepareEngagementConfirmation([{ text: titleVal, dueDate: dueVal }], "Ajout manuel");
+      const prop = pendingProposedEngagements[0];
+      if (prop) prop.dueDate = dueVal;
+      openConfirmEngModal();
+    };
+
+    document.getElementById("closeConfirmEngBtn").onclick = closeConfirmEngModal;
+    document.getElementById("discardAllProposedEngBtn").onclick = closeConfirmEngModal;
+    document.getElementById("confirmSaveProposedEngBtn").onclick = applyConfirmedEngagements;
 
     function openSettingsModal(tabId = "tabAccess") {
       closeSidebar();
@@ -2363,6 +2778,7 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
 
     renderChipsAndNodes();
     renderDrawerItems();
+    renderCommitmentsModal();
     setupVoiceDictation("voiceMissionBtn", "missionInput");
     setupVoiceDictation("voiceMissingBtn", "missingReplyInput");
     initSupabaseFromSavedConfig();
