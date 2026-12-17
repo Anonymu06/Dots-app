@@ -190,6 +190,9 @@
       </div>
 
       <div class="flex justify-end gap-2 pt-1">
+        <button id="copyShareLinkBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 cursor-pointer">
+          Copier le lien
+        </button>
         <button id="grantShareAccessBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold cursor-pointer">
           Autoriser &amp; copier le lien
         </button>
@@ -448,13 +451,10 @@
         </div>
       </div>
       <div id="tabExport" class="settings-pane hidden space-y-3">
-        <p class="text-xs text-slate-300 leading-relaxed">Télécharge une sauvegarde ou l'archive projet.</p>
-        <div class="flex flex-col gap-2.5">
-          <button id="downloadProjectZipBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg cursor-pointer">Télécharger le ZIP complet (.zip)</button>
-          <div class="flex gap-2">
-            <button id="exportJsonBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 cursor-pointer">Exporter historique (.json)</button>
-            <label class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700 text-center cursor-pointer">Importer (.json)<input id="importJsonInput" type="file" accept=".json" class="hidden"></label>
-          </div>
+        <p class="text-xs text-slate-300 leading-relaxed">Télécharge une sauvegarde de ton historique.</p>
+        <div class="flex gap-2">
+          <button id="exportJsonBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 cursor-pointer">Exporter historique (.json)</button>
+          <label class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700 text-center cursor-pointer">Importer (.json)<input id="importJsonInput" type="file" accept=".json" class="hidden"></label>
         </div>
       </div>
     </div>
@@ -484,7 +484,7 @@
         return pngUrl;
       } catch { return "./icon.svg"; }
     }
-    const generatedPngIcon = setupAppIconPng();
+    setupAppIconPng();
 
     const DOTS_META = [
       { id: "cheikh", name: "Cheikh", ring: 1, initials: "CH", grad: "from-blue-500 to-indigo-600", role: "Stratégie & Arbitrage", persona: "Directeur général pondéré : tranche entre ambition et réalisme académique DESCAF, refuse la dispersion.", keywords: ["strategie", "priorite", "arbitrage", "decision", "vision", "plan", "lancement", "choix", "objectif"] },
@@ -593,7 +593,7 @@
     let appState = loadAppState();
     let activeEngTab = "open";
     let pendingProposedEngagements = [];
-    let activeShareRole = "editor"; // "owner" | "editor" | "viewer"
+    let activeShareRole = "owner"; // "owner" | "editor" | "viewer"
     let activeSharedMeetingId = null;
     let menuTargetSessionId = null;
     let shareTargetSession = null;
@@ -1271,6 +1271,14 @@
       document.getElementById("shareLinkOutput").value = `${window.location.origin}${window.location.pathname}?meeting=${encodeURIComponent(sessionObj.id)}`;
       document.getElementById("shareSessionModal").classList.remove("hidden");
     }
+
+    document.getElementById("copyShareLinkBtn").onclick = () => {
+      const linkInput = document.getElementById("shareLinkOutput");
+      if (!linkInput.value) return;
+      linkInput.select();
+      document.execCommand("copy");
+      showToast("Lien copié !");
+    };
 
     document.getElementById("grantShareAccessBtn").onclick = async () => {
       if (!shareTargetSession) return;
