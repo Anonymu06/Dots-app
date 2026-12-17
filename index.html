@@ -27,132 +27,63 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
 
     @keyframes coreBreath {
-      0%, 100% {
-        transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 0 30px rgba(99, 102, 241, 0.55), 0 0 70px rgba(56, 189, 248, 0.3), inset 0 0 18px rgba(255,255,255,0.28);
-      }
-      50% {
-        transform: translate(-50%, -50%) scale(1.06);
-        box-shadow: 0 0 46px rgba(99, 102, 241, 0.8), 0 0 95px rgba(56, 189, 248, 0.45), inset 0 0 24px rgba(255,255,255,0.38);
-      }
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 30px rgba(99, 102, 241, 0.55), 0 0 70px rgba(56, 189, 248, 0.3), inset 0 0 18px rgba(255,255,255,0.28); }
+      50% { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 0 46px rgba(99, 102, 241, 0.8), 0 0 95px rgba(56, 189, 248, 0.45), inset 0 0 24px rgba(255,255,255,0.38); }
     }
-    .core-orb {
-      background: radial-gradient(circle at 30% 30%, #818cf8 0%, #38bdf8 62%, #0284c7 100%);
-      animation: coreBreath 3.2s ease-in-out infinite;
-    }
-
-    @keyframes radarWave {
-      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.55; }
-      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
-    }
-    .radar-wave {
-      animation: radarWave 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    }
-    .radar-wave-delay {
-      animation: radarWave 3.8s cubic-bezier(0.16, 1, 0.3, 1) 1.9s infinite;
-    }
+    .core-orb { background: radial-gradient(circle at 30% 30%, #818cf8 0%, #38bdf8 62%, #0284c7 100%); animation: coreBreath 3.2s ease-in-out infinite; }
+    @keyframes radarWave { 0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.55; } 100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; } }
+    .radar-wave { animation: radarWave 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .radar-wave-delay { animation: radarWave 3.8s cubic-bezier(0.16, 1, 0.3, 1) 1.9s infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .core-orb, .radar-wave, .radar-wave-delay {
-        animation: none !important;
-      }
+      .core-orb, .radar-wave, .radar-wave-delay { animation: none !important; }
     }
 
-    .dot-speaking-fx {
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.85), 0 0 24px rgba(56, 189, 248, 0.7);
-      transform: scale(1.1);
-    }
-    .dot-blocked-fx {
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.9), 0 0 24px rgba(244, 63, 94, 0.7);
-    }
+    .dot-speaking-fx { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.85), 0 0 24px rgba(56, 189, 248, 0.7); transform: scale(1.1); }
+    .dot-blocked-fx { box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.9), 0 0 24px rgba(244, 63, 94, 0.7); }
+    .glass-panel { background: rgba(11, 16, 30, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.14); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45); }
 
-    .glass-panel {
-      background: rgba(11, 16, 30, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
+    .dots-sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; width: 3.5rem; background: #070a13; border-right: 1px solid rgba(30, 41, 59, 0.95); transition: width 0.2s ease, transform 0.2s ease; display: flex; flex-direction: column; }
+    .dots-sidebar.is-open { width: 20rem; max-width: calc(100vw - 3.5rem); box-shadow: 12px 0 36px rgba(0, 0, 0, 0.7); }
+    .dots-sidebar:not(.is-open) .sidebar-expanded-content { display: none; }
+    .dots-sidebar.is-open .sidebar-collapsed-content { display: none; }
 
-    .dots-sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 50;
-      width: 3.5rem;
-      background: #070a13;
-      border-right: 1px solid rgba(30, 41, 59, 0.95);
-      transition: width 0.2s ease, transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .dots-sidebar.is-open {
-      width: 19rem;
-      max-width: calc(100vw - 3.5rem);
-      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.7);
-    }
-    .dots-sidebar:not(.is-open) .sidebar-expanded-content {
-      display: none;
-    }
-    .dots-sidebar.is-open .sidebar-collapsed-content {
-      display: none;
-    }
+    .history-row .three-dots-btn { opacity: 0; transition: opacity 0.15s ease; }
+    .history-row:hover .three-dots-btn, .history-row .three-dots-btn.is-active { opacity: 1; }
+    @media (hover: none) { .history-row .three-dots-btn { opacity: 1; } }
   </style>
 </head>
 <body class="bg-[#060810] text-slate-100">
 
-  <!-- VOILE DE FERMETURE QUAND LE PANNEAU LATÉRAL EST OUVERT -->
   <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-black/55"></div>
 
   <!-- PANNEAU LATÉRAL GAUCHE -->
   <aside id="studioSidebar" class="dots-sidebar select-none">
-
-    <!-- ÉTAT FERMÉ -->
     <div class="sidebar-collapsed-content flex flex-col items-center justify-between h-full py-3.5 px-1.5">
       <div class="flex flex-col items-center gap-3">
         <button id="openSidebarBtnCollapsed" type="button" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center cursor-pointer" title="Ouvrir le panneau latéral">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <path d="M9 3v18"></path>
-          </svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></svg>
         </button>
-
         <button id="quickNewBtnCollapsed" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Nouvelle réunion">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-          </svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
         </button>
-
         <button id="quickTasksBtnCollapsed" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Engagements et agenda">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          </svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
         </button>
       </div>
-
       <button id="openAccountBtnCollapsed" type="button" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center cursor-pointer" title="Compte & Réglages">
         <span id="collapsedAvatarSlot" class="flex items-center justify-center text-xs font-bold">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </span>
       </button>
     </div>
 
-    <!-- ÉTAT OUVERT -->
     <div class="sidebar-expanded-content flex flex-col h-full p-3.5 gap-3 overflow-hidden">
-
       <div class="flex items-center justify-between gap-2 pb-1">
         <div class="flex items-center gap-2.5 min-w-0">
           <svg width="26" height="26" viewBox="0 0 120 120" class="shrink-0" aria-hidden="true">
@@ -172,20 +103,12 @@
           </svg>
           <span class="text-sm font-extrabold tracking-wide text-white truncate">DOTS</span>
         </div>
-
         <div class="flex items-center gap-1 shrink-0">
-          <button id="toggleSearchBarBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Rechercher dans l'historique">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
+          <button id="toggleSearchBarBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" title="Rechercher">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
           </button>
-
-          <button id="closeSidebarBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer" title="Fermer le panneau latéral">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-              <path d="M9 3v18"></path>
-            </svg>
+          <button id="closeSidebarBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer" title="Fermer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></svg>
           </button>
         </div>
       </div>
@@ -196,20 +119,11 @@
 
       <div class="flex flex-col gap-1.5">
         <button id="navNewMeetingBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-xs font-semibold text-white border border-slate-800 transition cursor-pointer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400 shrink-0">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-400 shrink-0"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
           <span>Nouvelle réunion</span>
         </button>
-
         <button id="navTasksModalBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-xs font-semibold text-white border border-slate-800 transition cursor-pointer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 shrink-0">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 shrink-0"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
           <span>Engagements et agenda</span>
         </button>
       </div>
@@ -219,7 +133,7 @@
           <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Discussions &amp; séances</span>
           <span id="archiveCountBadge" class="text-[11px] text-slate-500">0</span>
         </div>
-        <div id="archivesList" class="flex-1 overflow-y-auto space-y-2 pr-1">
+        <div id="archivesList" class="flex-1 overflow-y-auto space-y-1.5 pr-1">
           <p class="text-xs text-slate-500 italic px-1">Aucune séance enregistrée.</p>
         </div>
       </div>
@@ -227,22 +141,61 @@
       <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
         <button id="openAccountFromDrawerBtn" type="button" class="flex-1 flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-800/80 text-left cursor-pointer min-w-0">
           <span id="drawerAvatarBadge" class="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center shrink-0">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </span>
           <span id="drawerProfileName" class="text-xs font-medium text-slate-200 truncate">Compte</span>
         </button>
         <button id="openSettingsFromDrawerBtn" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0" title="Réglages">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
       </div>
     </div>
   </aside>
+
+  <!-- MENU CONTEXTUEL 3 POINTS -->
+  <div id="sessionMenuPopover" class="fixed z-50 hidden w-48 rounded-xl bg-[#0b101e] border border-slate-700 shadow-2xl py-1 text-xs">
+    <button id="menuRenameSessionBtn" type="button" class="w-full px-3 py-2 text-left text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer"><span>✎</span><span>Renommer</span></button>
+    <button id="menuShareSessionBtn" type="button" class="w-full px-3 py-2 text-left text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer"><span>🔗</span><span>Partager (Supabase)</span></button>
+    <button id="menuPinSessionBtn" type="button" class="w-full px-3 py-2 text-left text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer"><span>📌</span><span id="menuPinSessionLabel">Épingler</span></button>
+    <div class="my-1 border-t border-slate-800"></div>
+    <button id="menuDeleteSessionBtn" type="button" class="w-full px-3 py-2 text-left text-rose-300 hover:bg-rose-950/40 flex items-center gap-2 cursor-pointer"><span>🗑</span><span>Supprimer</span></button>
+  </div>
+
+  <!-- MODALE PARTAGE DE RÉUNION VIA SUPABASE (RLS) -->
+  <div id="shareSessionModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#0b101e] border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="text-sm font-bold text-white">Partager la réunion (Supabase)</h3>
+        <button id="closeShareModalBtn" type="button" class="text-slate-400 hover:text-white text-lg cursor-pointer">×</button>
+      </div>
+
+      <p id="shareSessionTitleLabel" class="text-xs text-sky-300 font-semibold truncate"></p>
+
+      <div class="space-y-1.5">
+        <label for="shareInviteEmailInput" class="block text-xs text-slate-300">Email du compte invité</label>
+        <input id="shareInviteEmailInput" type="email" placeholder="collaborateur@exemple.com" class="w-full rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none focus:border-sky-500">
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="sharePermissionSelect" class="block text-xs text-slate-300">Niveau d'accès (vérifié côté serveur)</label>
+        <select id="sharePermissionSelect" class="w-full rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none focus:border-sky-500">
+          <option value="editor">Éditeur (peut consulter et intervenir)</option>
+          <option value="viewer">Observateur (lecture seule)</option>
+        </select>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="shareLinkOutput" class="block text-xs text-slate-400">Lien propre à envoyer</label>
+        <input id="shareLinkOutput" type="text" readonly class="w-full rounded-xl bg-[#050811] border border-slate-800 p-2.5 text-[11px] text-slate-200 outline-none">
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="grantShareAccessBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold cursor-pointer">
+          Autoriser &amp; copier le lien
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- CADRAN CENTRAL : ENGAGEMENTS & AGENDA -->
   <div id="tasksCenterModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
@@ -254,37 +207,24 @@
             <option value="single">1 rappel / engagement</option>
             <option value="three">3 rappels (J-1, J, J+1)</option>
           </select>
-          <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">
-            Agenda (.ics)
-          </button>
-          <button id="closeTasksModalBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
-            ×
-          </button>
+          <button id="exportIcsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 font-semibold cursor-pointer">Agenda (.ics)</button>
+          <button id="closeTasksModalBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">×</button>
         </div>
       </div>
 
-      <!-- Onglets simples En cours / Terminés + ajout manuel rapide -->
       <div class="px-4 pt-3 pb-2 border-b border-slate-800/80 flex items-center justify-between gap-2 bg-[#080c17]">
         <div class="flex gap-1.5 text-xs">
-          <button id="tabEngOpenBtn" type="button" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer">
-            En cours
-          </button>
-          <button id="tabEngDoneBtn" type="button" class="px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">
-            Terminés
-          </button>
+          <button id="tabEngOpenBtn" type="button" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer">En cours</button>
+          <button id="tabEngDoneBtn" type="button" class="px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">Terminés</button>
         </div>
-        <button id="toggleAddManualEngBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">
-          + Ajouter
-        </button>
+        <button id="toggleAddManualEngBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">+ Ajouter</button>
       </div>
 
       <div id="manualEngForm" class="hidden px-4 py-3 border-b border-slate-800 bg-[#050811]/90 space-y-2">
         <input id="manualEngTitleInput" type="text" placeholder="Titre de l'engagement..." class="w-full rounded-xl bg-[#0b101e] border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
         <div class="flex gap-2">
           <input id="manualEngDueInput" type="datetime-local" class="flex-1 rounded-xl bg-[#0b101e] border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 outline-none">
-          <button id="saveManualEngBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">
-            Enregistrer
-          </button>
+          <button id="saveManualEngBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer">Enregistrer</button>
         </div>
       </div>
 
@@ -294,28 +234,20 @@
     </div>
   </div>
 
-  <!-- CADRAN DE VALIDATION DES ENGAGEMENTS PROPOSES PAR LES DOTS -->
+  <!-- CADRAN DE VALIDATION DES ENGAGEMENTS PROPOSÉS -->
   <div id="confirmEngModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
     <div class="bg-[#0b101e] border border-sky-500/40 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold text-white">Validation des engagements proposés</h3>
-          <p class="text-[11px] text-slate-400">Les Dots te demandent de confirmer avant d'enregistrer ces engagements.</p>
+          <p class="text-[11px] text-slate-400">Confirme avant d'enregistrer ces engagements.</p>
         </div>
-        <button id="closeConfirmEngBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
-          ×
-        </button>
+        <button id="closeConfirmEngBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">×</button>
       </div>
-
       <div id="pendingEngReviewList" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
-
       <div class="p-3.5 border-t border-slate-800 bg-[#080c17] flex flex-wrap items-center justify-end gap-2">
-        <button id="discardAllProposedEngBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer">
-          Ne rien enregistrer
-        </button>
-        <button id="confirmSaveProposedEngBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold cursor-pointer">
-          Confirmer et enregistrer
-        </button>
+        <button id="discardAllProposedEngBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer">Ne rien enregistrer</button>
+        <button id="confirmSaveProposedEngBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold cursor-pointer">Confirmer et enregistrer</button>
       </div>
     </div>
   </div>
@@ -324,10 +256,12 @@
   <main class="min-w-0 pl-14">
     <div class="max-w-7xl mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
-      <!-- COLONNE GAUCHE (5/12) : MISSION & SÉANCE -->
-      <section class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 sm:gap-4 min-w-0">
+      <section id="missionSectionCard" class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 sm:gap-4 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-          <h2 class="text-sm font-bold text-white">Mission &amp; Séance</h2>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-white">Mission &amp; Séance</h2>
+            <span id="sharedRoleBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 font-semibold"></span>
+          </div>
           <div class="flex items-center gap-2.5 sm:gap-3 text-xs">
             <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer select-none">
               <input id="autoSelectToggle" type="checkbox" checked="" class="rounded bg-slate-900 border-slate-700 text-sky-500">
@@ -343,9 +277,7 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label for="missionInput" class="text-xs text-slate-400">Thème / Objectif de réunion</label>
-            <button id="voiceMissionBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">
-              Dicter
-            </button>
+            <button id="voiceMissionBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 cursor-pointer">Dicter</button>
           </div>
           <textarea id="missionInput" rows="3" placeholder="Écris le nouveau thème de réunion ou ta décision à arbitrer..." class="w-full rounded-xl bg-[#050811] border border-slate-800 focus:border-sky-500 p-3 text-sm text-slate-100 placeholder-slate-500 leading-relaxed resize-y outline-none transition"></textarea>
         </div>
@@ -390,282 +322,170 @@
         </div>
       </section>
 
-      <!-- COLONNE DROITE (7/12) -->
       <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5 min-w-0">
-
         <section class="glass-panel rounded-2xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span id="chronoLabel" class="text-xs font-semibold text-sky-300">Comité prêt</span>
             <div class="flex flex-wrap items-center gap-2">
-              <button id="resumePhaseBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
-                Reprendre la phase
-              </button>
-              <button id="pauseOrbitBtn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#050811] hover:bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer">
-                Pause
-              </button>
-              <button id="downloadPvBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-semibold cursor-pointer">
-                PV (.docx A4)
-              </button>
+              <button id="resumePhaseBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Reprendre la phase</button>
+              <button id="pauseOrbitBtn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#050811] hover:bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer">Pause</button>
+              <button id="downloadPvBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-semibold cursor-pointer">PV (.docx A4)</button>
             </div>
           </div>
-
           <div id="orbitStage" class="relative w-full h-64 sm:h-96 rounded-2xl bg-[#04060e] border border-slate-800/90 overflow-hidden select-none">
             <canvas id="orbitFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none" width="571" height="383"></canvas>
-
             <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-sky-400/40 radar-wave pointer-events-none"></div>
             <div class="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-indigo-400/40 radar-wave-delay pointer-events-none"></div>
-
             <div class="absolute left-1/2 top-1/2 z-20 w-20 h-20 rounded-full core-orb flex flex-col items-center justify-center text-center leading-none border border-white/30">
               <span class="text-xs font-extrabold tracking-wider text-white">DOTS</span>
               <span id="blockingCountPill" class="text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap">0 alerte</span>
             </div>
-
             <div id="orbitNodesLayer" class="absolute inset-0 z-30"></div>
           </div>
         </section>
 
-        <!-- Bloc Informations Manquantes -->
         <section id="missingInfoDock" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border-2 border-indigo-500/70">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[11px] font-bold uppercase">Pause</span>
               <h3 class="text-sm font-semibold text-indigo-100">Informations manquantes avant de trancher</h3>
             </div>
-            <button id="voiceMissingBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 cursor-pointer">
-              Dicter
-            </button>
+            <button id="voiceMissingBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 cursor-pointer">Dicter</button>
           </div>
-
           <ul id="missingQuestionsList" class="space-y-1.5 text-xs sm:text-sm text-indigo-100 list-disc pl-5 mb-3"></ul>
-
-          <textarea id="missingReplyInput" rows="4" placeholder="Écris tes précisions ici (budget FCFA, délais, périmètre...) — zone extensible..." class="w-full rounded-xl bg-[#050811] border border-indigo-400/60 focus:border-indigo-300 p-3 text-sm text-white placeholder-slate-400 leading-relaxed resize-y outline-none"></textarea>
-
+          <textarea id="missingReplyInput" rows="4" placeholder="Écris tes précisions ici..." class="w-full rounded-xl bg-[#050811] border border-indigo-400/60 focus:border-indigo-300 p-3 text-sm text-white placeholder-slate-400 leading-relaxed resize-y outline-none"></textarea>
           <div class="mt-3 flex flex-col sm:flex-row gap-2.5">
-            <button id="submitMissingReplyBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
-              Envoyer &amp; poursuivre
-            </button>
-            <button id="skipMissingReplyBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm transition cursor-pointer">
-              Faire avec les infos disponibles
-            </button>
+            <button id="submitMissingReplyBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">Envoyer &amp; poursuivre</button>
+            <button id="skipMissingReplyBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm transition cursor-pointer">Faire avec les infos disponibles</button>
           </div>
         </section>
 
-        <!-- Débat en direct -->
         <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
-          <div class="flex flex-col gap-2.5 bg-[#050811]/70 border border-slate-800/90 rounded-xl p-3">
+          <div id="directInterventionBox" class="flex flex-col gap-2.5 bg-[#050811]/70 border border-slate-800/90 rounded-xl p-3">
             <div class="flex items-center justify-between gap-2">
               <label for="directTargetSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Destinataire</label>
               <select id="directTargetSelect" class="rounded-lg bg-[#0b101e] border border-slate-700 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-sky-500">
                 <option value="all">Tous les dots convoqués</option>
               </select>
             </div>
-
             <textarea id="directReplyInput" rows="3" placeholder="Écris ta question, ton objection ou une consigne en pleine réunion..." class="w-full rounded-xl bg-[#04060e] border border-slate-700 focus:border-sky-500 p-3 text-sm text-white placeholder-slate-500 leading-relaxed resize-y outline-none"></textarea>
-
             <div class="flex justify-end">
-              <button id="sendDirectReplyBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
-                Poser la question / Intervenir
-              </button>
+              <button id="sendDirectReplyBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">Poser la question / Intervenir</button>
             </div>
           </div>
-
           <div id="debateLogFeed" class="space-y-2.5 text-xs sm:text-sm max-h-72 overflow-y-auto pr-1">
             <p class="text-xs text-slate-500 italic p-2">Configure ta mission à gauche et lance le comité.</p>
           </div>
         </section>
 
-        <!-- Synthèse & Livrable Exécutif -->
         <section class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 border-emerald-500/25">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
             <h3 class="text-sm font-bold text-emerald-300">Synthèse d'Awa &amp; Livrable</h3>
             <div class="flex items-center gap-2">
-              <button id="copyDeliverableBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold cursor-pointer">
-                Copier
-              </button>
-              <button id="exportDeliverableDocBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold cursor-pointer">
-                Télécharger (.txt)
-              </button>
+              <button id="copyDeliverableBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold cursor-pointer">Copier</button>
+              <button id="exportDeliverableDocBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold cursor-pointer">Télécharger (.txt)</button>
             </div>
           </div>
-
           <div id="syntheseContainer" class="text-xs sm:text-sm space-y-1.5 text-slate-200">
             <p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>
           </div>
-
           <div id="deliverableBox" class="hidden rounded-xl bg-[#04060e] border border-sky-500/30 p-3.5">
             <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">Livrable Exécutif</div>
             <pre id="deliverableContent" class="text-xs text-sky-100/95 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
           </div>
         </section>
-
       </div>
     </div>
   </main>
 
-  <!-- MODALE UNIFIÉE : RÉGLAGES & COMPTE -->
+  <!-- MODALE RÉGLAGES & COMPTE -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#0b101e] border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-sm font-bold text-white">Réglages</h3>
         <button id="closeSettingsModalBtn" type="button" class="text-slate-400 hover:text-white text-lg cursor-pointer">×</button>
       </div>
-
       <div class="flex gap-1.5 bg-[#050811] p-1 rounded-xl border border-slate-800 text-xs">
-        <button data-tab="tabAccess" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer">
-          Code d'accès
-        </button>
-        <button data-tab="tabCloud" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">
-          Compte
-        </button>
-        <button data-tab="tabExport" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">
-          Données &amp; ZIP
-        </button>
+        <button data-tab="tabAccess" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer">Code d'accès</button>
+        <button data-tab="tabCloud" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">Compte</button>
+        <button data-tab="tabExport" type="button" class="settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer">Données &amp; ZIP</button>
       </div>
-
       <div id="tabAccess" class="settings-pane space-y-3">
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Saisis le <code>ACCESS_CODE</code> enregistré dans les variables d'environnement Vercel. La clé Gemini reste cachée côté serveur sur <code>/api/ask</code>.
-        </p>
+        <p class="text-xs text-slate-300 leading-relaxed">Saisis le <code>ACCESS_CODE</code> enregistré dans Vercel. La clé Gemini reste côté serveur sur <code>/api/ask</code>.</p>
         <input id="accessCodeInput" type="password" placeholder="Ton ACCESS_CODE Vercel..." class="w-full rounded-xl bg-[#050811] border border-slate-700 p-3 text-xs text-white outline-none focus:border-sky-500">
-        <div class="flex justify-end">
-          <button id="saveAccessCodeBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
-            Enregistrer le code
-          </button>
-        </div>
+        <div class="flex justify-end"><button id="saveAccessCodeBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">Enregistrer le code</button></div>
       </div>
-
       <div id="tabCloud" class="settings-pane hidden space-y-3">
         <div class="space-y-1.5">
           <label for="customDisplayNameInput" class="block text-xs font-medium text-slate-200">Nom affiché (libre)</label>
           <div class="flex gap-2">
             <input id="customDisplayNameInput" type="text" placeholder="Écris le nom que tu veux afficher..." class="flex-1 rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none focus:border-sky-500">
-            <button id="saveDisplayNameBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold cursor-pointer">
-              Valider le nom
-            </button>
+            <button id="saveDisplayNameBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold cursor-pointer">Valider le nom</button>
           </div>
         </div>
-
-        <p class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">
-          Synchronise tes séances et engagements entre appareils via <strong>Supabase Auth</strong> (protégé par RLS <code>auth.uid() = user_id</code>).
-        </p>
+        <p class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">Synchronise tes séances et partage tes réunions via <strong>Supabase Auth</strong>.</p>
         <div class="grid grid-cols-1 gap-2">
           <input id="sbUrlInput" type="url" placeholder="Supabase Project URL (https://xxxx.supabase.co)" class="w-full rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
           <input id="sbAnonInput" type="password" placeholder="Supabase Anon Public Key" class="w-full rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
         </div>
-
         <div id="authSignedOutBox" class="pt-2 border-t border-slate-800 space-y-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input id="authEmailInput" type="email" placeholder="Adresse email" class="rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
             <input id="authPasswordInput" type="password" placeholder="Mot de passe" class="rounded-xl bg-[#050811] border border-slate-700 p-2.5 text-xs text-white outline-none">
           </div>
           <div class="flex flex-wrap gap-2">
-            <button id="sbSignInBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
-              Se connecter
-            </button>
-            <button id="sbSignUpBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 cursor-pointer">
-              Créer un compte
-            </button>
-            <button id="sbMagicLinkBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-200 border border-indigo-500/40 text-xs font-medium cursor-pointer">
-              Recevoir un lien magique par email
-            </button>
+            <button id="sbSignInBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">Se connecter</button>
+            <button id="sbSignUpBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 cursor-pointer">Créer un compte</button>
+            <button id="sbMagicLinkBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-200 border border-indigo-500/40 text-xs font-medium cursor-pointer">Recevoir un lien magique par email</button>
           </div>
         </div>
-
         <div id="authSignedInBox" class="hidden pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
           <span id="authUserLabel" class="text-xs text-emerald-300 font-medium truncate">Connecté</span>
           <div class="flex gap-2 shrink-0">
-            <button id="sbForceSyncBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 text-xs cursor-pointer">
-              Synchroniser
-            </button>
-            <button id="sbSignOutBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs cursor-pointer">
-              Déconnexion
-            </button>
+            <button id="sbForceSyncBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 text-xs cursor-pointer">Synchroniser</button>
+            <button id="sbSignOutBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs cursor-pointer">Déconnexion</button>
           </div>
         </div>
       </div>
-
       <div id="tabExport" class="settings-pane hidden space-y-3">
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Télécharge l'archive complète prête pour GitHub et Vercel (<code>index.html</code>, <code>manifest.json</code>, <code>icon.svg</code>, <code>sw.js</code>, <code>supabase_setup.sql</code>, <code>README.md</code>) ou sauvegarde ton historique.
-        </p>
+        <p class="text-xs text-slate-300 leading-relaxed">Télécharge une sauvegarde ou l'archive projet.</p>
         <div class="flex flex-col gap-2.5">
-          <button id="downloadProjectZipBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg cursor-pointer">
-            Télécharger le ZIP complet (.zip)
-          </button>
+          <button id="downloadProjectZipBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg cursor-pointer">Télécharger le ZIP complet (.zip)</button>
           <div class="flex gap-2">
-            <button id="exportJsonBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 cursor-pointer">
-              Exporter historique (.json)
-            </button>
-            <label class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700 text-center cursor-pointer">
-              Importer (.json)
-              <input id="importJsonInput" type="file" accept=".json" class="hidden">
-            </label>
+            <button id="exportJsonBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 cursor-pointer">Exporter historique (.json)</button>
+            <label class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-medium border border-slate-700 text-center cursor-pointer">Importer (.json)<input id="importJsonInput" type="file" accept=".json" class="hidden"></label>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white shadow-2xl"></div>
 
   <script type="module">
-    /* ============================================================================
-       0. ICÔNE D'APPLICATION (ÉCRAN D'ACCUEIL / PWA)
-       ============================================================================ */
     function setupAppIconPng() {
       try {
         const c = document.createElement("canvas");
-        c.width = 192;
-        c.height = 192;
+        c.width = 192; c.height = 192;
         const ctx = c.getContext("2d");
         ctx.fillStyle = "#0b0f1e";
-        ctx.beginPath();
-        ctx.roundRect(8, 8, 176, 176, 44);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(148,163,184,0.38)";
-        ctx.lineWidth = 3;
-        ctx.setLineDash([7, 7]);
-        ctx.beginPath();
-        ctx.arc(96, 96, 54, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
+        ctx.beginPath(); ctx.roundRect(8, 8, 176, 176, 44); ctx.fill();
+        ctx.strokeStyle = "rgba(148,163,184,0.38)"; ctx.lineWidth = 3; ctx.setLineDash([7, 7]);
+        ctx.beginPath(); ctx.arc(96, 96, 54, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
         const grad = ctx.createLinearGradient(65, 65, 127, 127);
-        grad.addColorStop(0, "#818cf8");
-        grad.addColorStop(0.55, "#4f9cf9");
-        grad.addColorStop(1, "#38bdf8");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(96, 96, 26, 0, Math.PI * 2);
-        ctx.fill();
-
-        const dots = [
-          { x: 60, y: 60, color: "#22c55e" },
-          { x: 149, y: 93, color: "#fb923c" },
-          { x: 69, y: 140, color: "#f472b6" }
-        ];
-        dots.forEach((d) => {
-          ctx.fillStyle = d.color;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, 13, 0, Math.PI * 2);
-          ctx.fill();
+        grad.addColorStop(0, "#818cf8"); grad.addColorStop(0.55, "#4f9cf9"); grad.addColorStop(1, "#38bdf8");
+        ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(96, 96, 26, 0, Math.PI * 2); ctx.fill();
+        [{ x: 60, y: 60, color: "#22c55e" }, { x: 149, y: 93, color: "#fb923c" }, { x: 69, y: 140, color: "#f472b6" }].forEach((d) => {
+          ctx.fillStyle = d.color; ctx.beginPath(); ctx.arc(d.x, d.y, 13, 0, Math.PI * 2); ctx.fill();
         });
-
         const pngUrl = c.toDataURL("image/png");
         const appleLink = document.getElementById("appleTouchIconLink");
         if (appleLink) appleLink.href = pngUrl;
         return pngUrl;
-      } catch {
-        return "./icon.svg";
-      }
+      } catch { return "./icon.svg"; }
     }
     const generatedPngIcon = setupAppIconPng();
 
-    /* ============================================================================
-       1. LES 11 DOTS AU COMPLET & DÉTECTEUR PAR MOTS ENTIERS SANS ACCENTS
-       ============================================================================ */
     const DOTS_META = [
       { id: "cheikh", name: "Cheikh", ring: 1, initials: "CH", grad: "from-blue-500 to-indigo-600", role: "Stratégie & Arbitrage", persona: "Directeur général pondéré : tranche entre ambition et réalisme académique DESCAF, refuse la dispersion.", keywords: ["strategie", "priorite", "arbitrage", "decision", "vision", "plan", "lancement", "choix", "objectif"] },
       { id: "mariama", name: "Mariama", ring: 1, initials: "MA", grad: "from-purple-500 to-fuchsia-600", role: "Finances", persona: "Directrice financière : surveille chaque franc CFA, les marges, la rentabilité et l'équilibre budgétaire.", keywords: ["budget", "cout", "fcfa", "finance", "marge", "tarif", "depense", "rentabilite", "enactus"] },
@@ -681,31 +501,29 @@
     ];
 
     function normalizeText(str) {
-      return String(str ?? "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+      return String(str ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function summarizeMeetingTitle(rawText) {
+      const cleaned = String(rawText || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return "Réunion sur le projet";
+      const stopWords = new Set(["je","tu","il","elle","on","nous","vous","ils","elles","le","la","les","un","une","des","du","de","d","l","et","ou","mais","donc","or","ni","car","pour","avec","dans","sur","par","en","au","aux","ce","cet","cette","mon","ma","mes","ton","ta","tes","son","sa","ses","que","qui","quoi","dont","est","sont","ai","as","a","avoir","etre","faire","veux","voudrais","dois","faut","reunion","seance","discuter","parler","voir","sujet"]);
+      const words = normalizeText(cleaned).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !stopWords.has(w));
+      const focus = (words.length ? words : normalizeText(cleaned).split(/[^a-z0-9]+/).filter(Boolean)).slice(0, 4);
+      const phrase = focus.join(" ");
+      return phrase ? `Réunion sur ${phrase}` : "Réunion sur le thème";
     }
 
     function detectRelevantDots(missionText) {
       const words = new Set(normalizeText(missionText).split(/[^a-z0-9]+/).filter(Boolean));
       if (words.size === 0) return ["cheikh", "mariama", "moussa", "souleymane", "awa"];
-
       const scored = DOTS_META.map((dot) => {
         let score = 0;
-        for (const kw of dot.keywords) {
-          if (words.has(kw)) score += 2;
-        }
+        for (const kw of dot.keywords) if (words.has(kw)) score += 2;
         if (dot.id === "cheikh" || dot.id === "awa") score += 1;
         return { id: dot.id, score };
       });
-
-      const selected = scored
-        .filter((s) => s.score >= 2)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 6)
-        .map((s) => s.id);
-
+      const selected = scored.filter((s) => s.score >= 2).sort((a, b) => b.score - a.score).slice(0, 6).map((s) => s.id);
       return selected.length >= 3 ? selected : ["cheikh", "mariama", "moussa", "souleymane", "awa"];
     }
 
@@ -717,9 +535,6 @@
       box._timer = setTimeout(() => box.classList.add("hidden"), 4500);
     }
 
-    /* ============================================================================
-       2. HORLOGE LOCALE & FUSEAU HORAIRE (UTC / APPAREIL) POUR LES DOTS
-       ============================================================================ */
     function buildTemporalContext() {
       const now = new Date();
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -727,67 +542,29 @@
       const sign = offsetMin >= 0 ? "+" : "-";
       const absH = String(Math.floor(Math.abs(offsetMin) / 60)).padStart(2, "0");
       const absM = String(Math.abs(offsetMin) % 60).padStart(2, "0");
-      const utcLabel = `UTC${sign}${absH}:${absM}`;
-
-      const fmtFull = new Intl.DateTimeFormat("fr-FR", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: tz
-      });
-      const fmtDay = new Intl.DateTimeFormat("fr-FR", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: tz
-      });
-
-      const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-      const afterTomorrow = new Date(now.getTime() + 48 * 60 * 60 * 1000);
-
+      const fmtFull = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: tz });
+      const fmtDay = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: tz });
+      const tomorrow = new Date(now.getTime() + 86400000);
+      const afterTomorrow = new Date(now.getTime() + 172800000);
       return [
         `REPÈRE TEMPOREL EXACT DE L'UTILISATEUR :`,
-        `- Date et heure actuelles : ${fmtFull.format(now)} (${tz}, ${utcLabel})`,
+        `- Date et heure actuelles : ${fmtFull.format(now)} (${tz}, UTC${sign}${absH}:${absM})`,
         `- Aujourd'hui : ${fmtDay.format(now)}`,
         `- Demain : ${fmtDay.format(tomorrow)}`,
         `- Après-demain : ${fmtDay.format(afterTomorrow)}`,
-        `Règle stricte : convertis toujours les expressions relatives ("aujourd'hui", "demain", "cette semaine", "lundi prochain") en dates calendaires exactes basées sur ce repère.`
+        `Convertis toujours les expressions relatives en dates calendaires exactes.`
       ].join("\n");
     }
 
-    /* ============================================================================
-       3. ÉTAT LOCAL, ENGAGEMENTS SANS ÉCRASEMENT AVEUGLE & HISTORIQUE
-       ============================================================================ */
     const STORAGE_KEY = "dots_v3_studio_state";
     const ACCESS_CODE_STORAGE = "dots_v3_access_code";
     const SB_CFG_STORAGE = "dots_v3_sb_cfg";
     const CUSTOM_NAME_STORAGE = "dots_v3_custom_name";
-
-    const DEFAULT_STATE = {
-      updatedAt: new Date().toISOString(),
-      engagements: [],
-      decisions_et_alertes: []
-    };
-
-    function cloneDefaultState() {
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
+    const DEFAULT_STATE = { updatedAt: new Date().toISOString(), engagements: [], decisions_et_alertes: [] };
 
     function normalizeEngagementRecord(raw, fallbackIdx = 0) {
       if (typeof raw === "string") {
-        return {
-          id: `eng_${Date.now()}_${fallbackIdx}`,
-          text: raw,
-          status: "pending",
-          dueDate: "",
-          blockedNote: "",
-          sourceMeeting: "",
-          updatedAt: new Date().toISOString()
-        };
+        return { id: `eng_${Date.now()}_${fallbackIdx}`, text: raw, status: "pending", dueDate: "", blockedNote: "", sourceMeeting: "", updatedAt: new Date().toISOString() };
       }
       return {
         id: raw.id || `eng_${Date.now()}_${fallbackIdx}`,
@@ -803,95 +580,167 @@
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefaultState();
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
         return {
           updatedAt: parsed.updatedAt || new Date().toISOString(),
-          engagements: Array.isArray(parsed.engagements)
-            ? parsed.engagements.map((e, i) => normalizeEngagementRecord(e, i))
-            : [],
+          engagements: Array.isArray(parsed.engagements) ? parsed.engagements.map((e, i) => normalizeEngagementRecord(e, i)) : [],
           decisions_et_alertes: Array.isArray(parsed.decisions_et_alertes) ? parsed.decisions_et_alertes : []
         };
-      } catch {
-        return cloneDefaultState();
-      }
+      } catch { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
     }
 
     let appState = loadAppState();
-    let activeEngTab = "open"; // "open" | "done"
+    let activeEngTab = "open";
     let pendingProposedEngagements = [];
+    let activeShareRole = "editor"; // "owner" | "editor" | "viewer"
+    let activeSharedMeetingId = null;
+    let menuTargetSessionId = null;
+    let shareTargetSession = null;
 
     let selectedDotIds = ["cheikh", "mariama", "moussa", "souleymane", "awa"];
     let userManuallyEditedDots = false;
     let avatarVisualStates = {};
     let attachedDocs = [];
-    let currentSession = {
-      sessionId: null,
-      mission: "",
-      dots: [],
-      durationMinutes: 0,
-      mode: "with_user",
-      currentPhase: 0,
-      transcript: [],
-      missingQuestions: [],
-      finalDecision: "",
-      deliverable: "",
-      actions: [],
-      failedPhaseNote: null
-    };
+    let currentSession = { sessionId: null, title: "", pinned: false, mission: "", dots: [], durationMinutes: 0, mode: "with_user", currentPhase: 0, transcript: [], missingQuestions: [], finalDecision: "", deliverable: "", actions: [], failedPhaseNote: null };
     let phaseTimerId = null;
     let countdownTimerId = null;
+
+    function applySharedRolePermissions() {
+      const badge = document.getElementById("sharedRoleBadge");
+      const isViewer = activeShareRole === "viewer";
+      if (isViewer) {
+        badge.textContent = "Observateur (lecture seule)";
+        badge.classList.remove("hidden");
+      } else if (activeShareRole === "editor" && activeSharedMeetingId) {
+        badge.textContent = "Éditeur (partagé)";
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+      document.getElementById("directInterventionBox").classList.toggle("hidden", isViewer);
+      document.getElementById("startReflectiveBtn").disabled = isViewer;
+      document.getElementById("startDirectBtn").disabled = isViewer;
+      document.getElementById("startReflectiveBtn").classList.toggle("opacity-50", isViewer);
+      document.getElementById("startDirectBtn").classList.toggle("opacity-50", isViewer);
+    }
+
+    async function loadSharedMeetingFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const meetingId = params.get("meeting");
+      if (!meetingId) return;
+
+      activeSharedMeetingId = meetingId;
+      if (!supabaseClient || !currentUser) {
+        openSettingsModal("tabCloud");
+        showToast("Connecte-toi avec ton compte Supabase pour ouvrir cette réunion partagée.");
+        return;
+      }
+
+      try {
+        const { data: meeting, error } = await supabaseClient
+          .from("dots_shared_meetings")
+          .select("id, owner_id, title, session_json")
+          .eq("id", meetingId)
+          .maybeSingle();
+
+        if (error || !meeting) {
+          showToast("Accès refusé ou réunion introuvable (vérifie ton compte invité).");
+          return;
+        }
+
+        let role = "viewer";
+        if (meeting.owner_id === currentUser.id) {
+          role = "owner";
+        } else {
+          const { data: member } = await supabaseClient
+            .from("dots_meeting_members")
+            .select("role")
+            .eq("meeting_id", meetingId)
+            .ilike("member_email", currentUser.email || "")
+            .maybeSingle();
+          role = member?.role === "editor" ? "editor" : "viewer";
+        }
+
+        activeShareRole = role;
+        applySharedRolePermissions();
+
+        const s = meeting.session_json || {};
+        currentSession = {
+          sessionId: meeting.id,
+          title: meeting.title || s.title || summarizeMeetingTitle(s.sujet || ""),
+          pinned: Boolean(s.pinned),
+          mission: s.sujet || "",
+          dots: [...selectedDotIds],
+          durationMinutes: 0,
+          mode: "with_user",
+          currentPhase: 3,
+          transcript: Array.isArray(s.transcript) ? [...s.transcript] : [],
+          missingQuestions: [],
+          finalDecision: s.decision || "",
+          deliverable: s.deliverable || "",
+          actions: Array.isArray(s.actions) ? [...s.actions] : [],
+          failedPhaseNote: null
+        };
+
+        document.getElementById("missionInput").value = currentSession.mission;
+        const feed = document.getElementById("debateLogFeed");
+        feed.innerHTML = "";
+        currentSession.transcript.forEach((msgItem) => renderSingleDebateCard(feed, msgItem));
+        renderFinalSynthese({
+          decision_finale: currentSession.finalDecision,
+          livrable_final: currentSession.deliverable,
+          actions: currentSession.actions
+        });
+
+        showToast(role === "viewer" ? "Réunion ouverte en lecture seule (Observateur)." : "Réunion ouverte en mode Éditeur.");
+      } catch (err) {
+        showToast("Erreur ouverture réunion partagée : " + err.message);
+      }
+    }
+
+    async function syncSharedMeetingToSupabase(entry) {
+      if (!supabaseClient || !currentUser || !activeSharedMeetingId) return;
+      if (activeShareRole === "viewer") return;
+      try {
+        await supabaseClient.from("dots_shared_meetings").update({
+          title: entry.title,
+          session_json: entry,
+          updated_at: new Date().toISOString()
+        }).eq("id", entry.id);
+      } catch {}
+    }
 
     async function saveAppState(pushCloud = true) {
       appState.updatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       renderDrawerItems();
       renderCommitmentsModal();
-      if (pushCloud && supabaseClient && currentUser) {
-        await pushStateToSupabase(false);
-      }
+      if (pushCloud && supabaseClient && currentUser) await pushStateToSupabase(false);
     }
 
     function findSimilarEngagement(candidateText) {
-      const candWords = new Set(
-        normalizeText(candidateText)
-          .split(/[^a-z0-9]+/)
-          .filter((w) => w.length >= 4)
-      );
+      const candWords = new Set(normalizeText(candidateText).split(/[^a-z0-9]+/).filter((w) => w.length >= 4));
       if (candWords.size === 0) return null;
-
-      let bestMatch = null;
-      let bestScore = 0;
-
+      let bestMatch = null, bestScore = 0;
       for (const existing of appState.engagements) {
         if (existing.status === "done") continue;
         const exNorm = normalizeText(existing.text);
         const candNorm = normalizeText(candidateText);
         if (exNorm === candNorm) return existing;
-
         const exWords = new Set(exNorm.split(/[^a-z0-9]+/).filter((w) => w.length >= 4));
         if (exWords.size === 0) continue;
-
         let overlap = 0;
-        for (const w of candWords) {
-          if (exWords.has(w)) overlap++;
-        }
+        for (const w of candWords) if (exWords.has(w)) overlap++;
         const ratio = overlap / Math.min(candWords.size, exWords.size);
-        if (ratio >= 0.6 && ratio > bestScore) {
-          bestScore = ratio;
-          bestMatch = existing;
-        }
+        if (ratio >= 0.6 && ratio > bestScore) { bestScore = ratio; bestMatch = existing; }
       }
       return bestMatch;
     }
 
     function prepareEngagementConfirmation(actionsList, sourceMeetingTitle) {
-      const cleanActions = (Array.isArray(actionsList) ? actionsList : [])
-        .map((a) => String(a || "").trim())
-        .filter(Boolean);
-
+      const cleanActions = (Array.isArray(actionsList) ? actionsList : []).map((a) => String(a || "").trim()).filter(Boolean);
       if (cleanActions.length === 0) return;
-
       pendingProposedEngagements = cleanActions.map((actText, idx) => {
         const match = findSimilarEngagement(actText);
         return {
@@ -902,84 +751,51 @@
           selected: true,
           similarExistingId: match ? match.id : null,
           similarExistingText: match ? match.text : "",
-          conflictChoice: match ? "keep_both" : "add_new" // "replace_existing" | "keep_both"
+          conflictChoice: match ? "keep_both" : "add_new"
         };
       });
-
       openConfirmEngModal();
     }
 
     function openConfirmEngModal() {
       const list = document.getElementById("pendingEngReviewList");
       list.innerHTML = "";
-
       pendingProposedEngagements.forEach((prop) => {
         const card = document.createElement("div");
         card.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 space-y-2.5 text-xs";
-
         const topRow = document.createElement("div");
         topRow.className = "flex items-start gap-2.5";
-
         const chk = document.createElement("input");
-        chk.type = "checkbox";
-        chk.checked = prop.selected;
+        chk.type = "checkbox"; chk.checked = prop.selected;
         chk.className = "mt-1 rounded bg-slate-900 border-slate-700 text-sky-500 cursor-pointer";
-        chk.onchange = () => {
-          prop.selected = chk.checked;
-        };
-
+        chk.onchange = () => { prop.selected = chk.checked; };
         const bodyCol = document.createElement("div");
         bodyCol.className = "flex-1 space-y-2";
-
         const textInput = document.createElement("input");
-        textInput.type = "text";
-        textInput.value = prop.text;
+        textInput.type = "text"; textInput.value = prop.text;
         textInput.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700 px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-500";
-        textInput.oninput = () => {
-          prop.text = textInput.value;
-        };
-
+        textInput.oninput = () => { prop.text = textInput.value; };
         const dateInput = document.createElement("input");
-        dateInput.type = "datetime-local";
-        dateInput.value = prop.dueDate;
+        dateInput.type = "datetime-local"; dateInput.value = prop.dueDate;
         dateInput.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300 outline-none";
-        dateInput.oninput = () => {
-          prop.dueDate = dateInput.value;
-        };
-
+        dateInput.oninput = () => { prop.dueDate = dateInput.value; };
         bodyCol.append(textInput, dateInput);
-
         if (prop.similarExistingId) {
           const warnBox = document.createElement("div");
           warnBox.className = "p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/35 space-y-1.5";
-
           const warnTitle = document.createElement("p");
           warnTitle.className = "text-[11px] text-amber-200 leading-snug";
-          warnTitle.textContent = `Un engagement similaire semble déjà exister : « ${prop.similarExistingText} ». Souhaitez-vous remplacer l'engagement existant ou conserver les deux séparément ?`;
-
+          warnTitle.textContent = `Un engagement similaire semble déjà exister : « ${prop.similarExistingText} ».`;
           const choiceSelect = document.createElement("select");
           choiceSelect.className = "w-full rounded-lg bg-[#0b101e] border border-amber-500/40 px-2 py-1 text-[11px] text-amber-100 outline-none";
-          const optReplace = document.createElement("option");
-          optReplace.value = "replace_existing";
-          optReplace.textContent = "Remplacer l'engagement existant";
-          const optKeep = document.createElement("option");
-          optKeep.value = "keep_both";
-          optKeep.textContent = "Conserver les deux séparément";
-          choiceSelect.append(optReplace, optKeep);
+          choiceSelect.innerHTML = `<option value="replace_existing">Remplacer l'engagement existant</option><option value="keep_both">Conserver les deux séparément</option>`;
           choiceSelect.value = prop.conflictChoice;
-          choiceSelect.onchange = () => {
-            prop.conflictChoice = choiceSelect.value;
-          };
-
+          choiceSelect.onchange = () => { prop.conflictChoice = choiceSelect.value; };
           warnBox.append(warnTitle, choiceSelect);
           bodyCol.appendChild(warnBox);
         }
-
-        topRow.append(chk, bodyCol);
-        card.appendChild(topRow);
-        list.appendChild(card);
+        topRow.append(chk, bodyCol); card.appendChild(topRow); list.appendChild(card);
       });
-
       document.getElementById("confirmEngModal").classList.remove("hidden");
     }
 
@@ -1011,18 +827,18 @@
           updatedAt: new Date().toISOString()
         });
       }
-
       closeConfirmEngModal();
       await saveAppState(true);
       showToast(chosen.length ? `${chosen.length} engagement(s) enregistré(s).` : "Aucun engagement ajouté.");
     }
 
     async function upsertCurrentSessionInHistory() {
-      if (!currentSession.sessionId) {
-        currentSession.sessionId = `dec_${Date.now()}`;
-      }
+      if (!currentSession.sessionId) currentSession.sessionId = `dec_${Date.now()}`;
+      if (!currentSession.title) currentSession.title = summarizeMeetingTitle(currentSession.mission);
       const entry = {
         id: currentSession.sessionId,
+        title: currentSession.title,
+        pinned: Boolean(currentSession.pinned),
         date: new Date().toISOString(),
         sujet: currentSession.mission,
         decision: currentSession.finalDecision,
@@ -1030,72 +846,50 @@
         actions: [...currentSession.actions],
         transcript: [...currentSession.transcript]
       };
-
-      const existingIndex = appState.decisions_et_alertes.findIndex(
-        (d) => d.id === currentSession.sessionId
-      );
-
+      const existingIndex = appState.decisions_et_alertes.findIndex((d) => d.id === currentSession.sessionId);
       if (existingIndex !== -1) {
+        const prev = appState.decisions_et_alertes[existingIndex];
+        entry.title = prev.title || entry.title;
+        entry.pinned = Boolean(prev.pinned);
         appState.decisions_et_alertes[existingIndex] = entry;
       } else {
         appState.decisions_et_alertes.unshift(entry);
       }
-
       await saveAppState(true);
-
-      if (currentSession.actions.length > 0) {
-        prepareEngagementConfirmation(currentSession.actions, currentSession.mission);
+      await syncSharedMeetingToSupabase(entry);
+      if (currentSession.actions.length > 0 && activeShareRole !== "viewer") {
+        prepareEngagementConfirmation(currentSession.actions, entry.title);
       }
     }
 
     function buildPromptContextSummary() {
-      const openEngagements = appState.engagements
-        .filter((e) => e.status !== "done")
-        .slice(0, 8)
-        .map((e) => `- [EN COURS] ${e.text}${e.dueDate ? ` (échéance : ${e.dueDate})` : ""}`);
-
-      const recentDecisions = appState.decisions_et_alertes
-        .filter((d) => d.id !== currentSession.sessionId)
-        .slice(0, 5)
-        .map((d) => `- (${(d.date || "").slice(0, 10)}) ${d.sujet} => ${d.decision}`);
-
+      const openEngagements = appState.engagements.filter((e) => e.status !== "done").slice(0, 8).map((e) => `- [EN COURS] ${e.text}${e.dueDate ? ` (échéance : ${e.dueDate})` : ""}`);
+      const recentDecisions = appState.decisions_et_alertes.filter((d) => d.id !== currentSession.sessionId).slice(0, 5).map((d) => `- (${(d.date || "").slice(0, 10)}) ${d.title || d.sujet} => ${d.decision}`);
       return [
         buildTemporalContext(),
         "Contexte opérationnel : Étudiant DESCAF (ESP Dakar), fondateur Credify, pôle gestion Enactus, audiovisuel La Ronde.",
         openEngagements.length ? `Engagements passés non soldés :\n${openEngagements.join("\n")}` : "",
         recentDecisions.length ? `5 dernières décisions tranchées :\n${recentDecisions.join("\n")}` : ""
-      ]
-        .filter(Boolean)
-        .join("\n\n");
+      ].filter(Boolean).join("\n\n");
     }
 
-    /* ============================================================================
-       4. SUPABASE AUTH RÉELLE + NOM CHOISI PAR L'UTILISATEUR + FUSION HORODATÉE
-       ============================================================================ */
     let supabaseClient = null;
     let currentUser = null;
 
-    function getCustomDisplayName() {
-      return (localStorage.getItem(CUSTOM_NAME_STORAGE) || "").trim();
-    }
+    function getCustomDisplayName() { return (localStorage.getItem(CUSTOM_NAME_STORAGE) || "").trim(); }
 
     async function initSupabaseFromSavedConfig() {
       const nameInput = document.getElementById("customDisplayNameInput");
       if (nameInput) nameInput.value = getCustomDisplayName();
       updateAuthUI();
-
       const raw = localStorage.getItem(SB_CFG_STORAGE);
       if (!raw) return;
       try {
         const cfg = JSON.parse(raw);
         document.getElementById("sbUrlInput").value = cfg.url || "";
         document.getElementById("sbAnonInput").value = cfg.anonKey || "";
-        if (cfg.url && cfg.anonKey) {
-          await connectSupabaseClient(cfg.url, cfg.anonKey);
-        }
-      } catch (err) {
-        console.warn("Init Supabase ignorée :", err);
-      }
+        if (cfg.url && cfg.anonKey) await connectSupabaseClient(cfg.url, cfg.anonKey);
+      } catch (err) { console.warn("Init Supabase ignorée :", err); }
     }
 
     async function connectSupabaseClient(url, anonKey) {
@@ -1106,16 +900,18 @@
         if (data?.session?.user) {
           currentUser = data.session.user;
           updateAuthUI();
-          await pullAndMergeFromSupabase(true);
+          await pullAndMergeFromSupabase(false);
+          await loadSharedMeetingFromUrl();
         }
         supabaseClient.auth.onAuthStateChange(async (_event, session) => {
           currentUser = session?.user || null;
           updateAuthUI();
-          if (currentUser) await pullAndMergeFromSupabase(true);
+          if (currentUser) {
+            await pullAndMergeFromSupabase(false);
+            await loadSharedMeetingFromUrl();
+          }
         });
-      } catch (err) {
-        showToast("Connexion Supabase impossible : " + err.message);
-      }
+      } catch (err) { showToast("Connexion Supabase impossible : " + err.message); }
     }
 
     function updateAuthUI() {
@@ -1126,31 +922,22 @@
       const collapsedAvatar = document.getElementById("collapsedAvatarSlot");
       const drawerAvatar = document.getElementById("drawerAvatarBadge");
       const chosenName = getCustomDisplayName();
-
       if (currentUser && currentUser.email) {
-        const emailText = currentUser.email;
-        const displayName = chosenName || emailText.split("@")[0];
+        const displayName = chosenName || currentUser.email.split("@")[0];
         const initial = displayName.trim().charAt(0).toUpperCase() || "U";
-        outBox.classList.add("hidden");
-        inBox.classList.remove("hidden");
-        label.textContent = `Connecté : ${emailText}`;
+        outBox.classList.add("hidden"); inBox.classList.remove("hidden");
+        label.textContent = `Connecté : ${currentUser.email}`;
         if (drawerName) drawerName.textContent = displayName;
         if (collapsedAvatar) collapsedAvatar.textContent = initial;
         if (drawerAvatar) drawerAvatar.textContent = initial;
       } else {
-        outBox.classList.remove("hidden");
-        inBox.classList.add("hidden");
+        outBox.classList.remove("hidden"); inBox.classList.add("hidden");
         label.textContent = "Non connecté";
         if (drawerName) drawerName.textContent = chosenName || "Compte";
-        if (chosenName) {
-          const initial = chosenName.trim().charAt(0).toUpperCase();
-          if (collapsedAvatar) collapsedAvatar.textContent = initial;
-          if (drawerAvatar) drawerAvatar.textContent = initial;
-        } else {
-          const userSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
-          if (collapsedAvatar) collapsedAvatar.innerHTML = userSvg;
-          if (drawerAvatar) drawerAvatar.innerHTML = userSvg;
-        }
+        const initial = chosenName ? chosenName.trim().charAt(0).toUpperCase() : "";
+        const userSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+        if (collapsedAvatar) collapsedAvatar[initial ? "textContent" : "innerHTML"] = initial || userSvg;
+        if (drawerAvatar) drawerAvatar[initial ? "textContent" : "innerHTML"] = initial || userSvg;
       }
     }
 
@@ -1160,46 +947,26 @@
       [...(remote.engagements || []), ...(local.engagements || [])].forEach((rawItem, idx) => {
         const item = normalizeEngagementRecord(rawItem, idx);
         const existing = mapEng.get(item.id);
-        if (!existing || (item.updatedAt || "") > (existing.updatedAt || "")) {
-          mapEng.set(item.id, item);
-        }
+        if (!existing || (item.updatedAt || "") > (existing.updatedAt || "")) mapEng.set(item.id, item);
       });
-
       const mapDec = new Map();
       [...(remote.decisions_et_alertes || []), ...(local.decisions_et_alertes || [])].forEach((d) => {
         const key = d.id || `${d.date}_${d.sujet}`;
         const existing = mapDec.get(key);
-        if (!existing || (d.date || "") > (existing.date || "")) {
-          mapDec.set(key, d);
-        }
+        if (!existing || (d.date || "") > (existing.date || "")) mapDec.set(key, d);
       });
-
       return {
         updatedAt: new Date().toISOString(),
         engagements: Array.from(mapEng.values()),
-        decisions_et_alertes: Array.from(mapDec.values()).sort((a, b) =>
-          (b.date || "").localeCompare(a.date || "")
-        )
+        decisions_et_alertes: Array.from(mapDec.values()).sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       };
     }
 
     async function pullAndMergeFromSupabase(notify = true) {
-      if (!supabaseClient || !currentUser) {
-        if (notify) showToast("Connecte-toi d'abord à ton compte Supabase.");
-        return;
-      }
+      if (!supabaseClient || !currentUser) return;
       try {
-        const { data, error } = await supabaseClient
-          .from("dots_user_states")
-          .select("state_json")
-          .eq("user_id", currentUser.id)
-          .maybeSingle();
-
-        if (error) {
-          showToast("Erreur lecture Supabase : " + error.message);
-          return;
-        }
-
+        const { data, error } = await supabaseClient.from("dots_user_states").select("state_json").eq("user_id", currentUser.id).maybeSingle();
+        if (error) { if (notify) showToast("Erreur lecture Supabase : " + error.message); return; }
         if (data?.state_json) {
           appState = mergeStates(appState, data.state_json);
           await saveAppState(false);
@@ -1208,567 +975,70 @@
         } else {
           await pushStateToSupabase(notify);
         }
-      } catch (err) {
-        showToast("Erreur synchro : " + err.message);
-      }
+      } catch (err) { if (notify) showToast("Erreur synchro : " + err.message); }
     }
 
     async function pushStateToSupabase(notify = false) {
       if (!supabaseClient || !currentUser) return;
       try {
-        const { error } = await supabaseClient.from("dots_user_states").upsert({
-          user_id: currentUser.id,
-          state_json: appState,
-          updated_at: new Date().toISOString()
-        });
-        if (error) {
-          showToast("Erreur écriture Supabase : " + error.message);
-          return;
-        }
-        if (notify) showToast("État envoyé sur Supabase.");
-      } catch (err) {
-        showToast("Échec envoi Supabase : " + err.message);
-      }
+        const { error } = await supabaseClient.from("dots_user_states").upsert({ user_id: currentUser.id, state_json: appState, updated_at: new Date().toISOString() });
+        if (error && notify) showToast("Erreur écriture Supabase : " + error.message);
+        else if (notify) showToast("État envoyé sur Supabase.");
+      } catch {}
     }
 
-    /* ============================================================================
-       5. LECTURE DE DOCUMENTS PAR IMPORTS DYNAMIQUES
-       ============================================================================ */
-    const MAX_FILE_BYTES = 12 * 1024 * 1024;
-
-    async function parseFilesDynamically(fileList) {
-      const results = [];
-      for (const file of Array.from(fileList)) {
-        if (file.size > MAX_FILE_BYTES) {
-          showToast(`Fichier ignoré (> 12 Mo) : ${file.name}`);
-          continue;
-        }
-        const ext = file.name.split(".").pop().toLowerCase();
-        let rawText = "";
-
-        try {
-          if (ext === "pdf") {
-            const pdfjsLib = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs");
-            pdfjsLib.GlobalWorkerOptions.workerSrc =
-              "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
-            const buffer = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-            for (let i = 1; i <= pdf.numPages; i++) {
-              const page = await pdf.getPage(i);
-              const content = await page.getTextContent();
-              rawText += `\n[Page ${i}] ` + content.items.map((it) => it.str).join(" ");
-            }
-          } else if (ext === "docx") {
-            const { default: JSZip } = await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm");
-            const zip = await JSZip.loadAsync(await file.arrayBuffer());
-            const xmlFile = zip.file("word/document.xml");
-            if (xmlFile) {
-              const xml = await xmlFile.async("text");
-              const doc = new DOMParser().parseFromString(xml, "application/xml");
-              const paragraphs = Array.from(doc.getElementsByTagName("*")).filter((el) => el.localName === "p");
-              rawText = paragraphs
-                .map((p) =>
-                  Array.from(p.getElementsByTagName("*"))
-                    .filter((el) => el.localName === "t")
-                    .map((t) => t.textContent || "")
-                    .join("")
-                )
-                .filter(Boolean)
-                .join("\n");
-            }
-          } else if (ext === "pptx") {
-            const { default: JSZip } = await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm");
-            const zip = await JSZip.loadAsync(await file.arrayBuffer());
-            const slideFiles = Object.keys(zip.files)
-              .filter((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k))
-              .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
-            for (const path of slideFiles) {
-              const xml = await zip.files[path].async("text");
-              const doc = new DOMParser().parseFromString(xml, "application/xml");
-              const texts = Array.from(doc.getElementsByTagName("*"))
-                .filter((el) => el.localName === "t")
-                .map((n) => n.textContent || "");
-              rawText += `\n[Slide ${path.match(/\d+/)[0]}] ${texts.join(" ")}`;
-            }
-          } else if (ext === "xlsx" || ext === "xls") {
-            rawText = "[Fichier Excel détecté : exporte-le en CSV pour préserver fidèlement toutes les colonnes chiffrées.]";
-          } else {
-            rawText = await file.text();
-          }
-        } catch (err) {
-          rawText = `[Erreur lecture ${file.name} : ${err.message}]`;
-        }
-
-        const normalizedLines = rawText
-          .split(/\r?\n/)
-          .map((l) => l.trim())
-          .filter(Boolean)
-          .join("\n");
-
-        const excerpt =
-          normalizedLines.length <= 9500
-            ? normalizedLines
-            : `${normalizedLines.slice(0, 6200)}\n\n[... milieu tronqué ...]\n\n${normalizedLines.slice(-3000)}`;
-
-        results.push({
-          name: file.name,
-          type: ext.toUpperCase(),
-          excerpt
-        });
-      }
-      return results;
-    }
-
-    /* ============================================================================
-       6. PV WORD (.DOCX A4), RAPPELS AGENDA (.ICS) & EXPORT ZIP COMPLET
-       ============================================================================ */
-    function escapeXml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
-    }
-
-    async function downloadPvWordA4() {
-      const { default: JSZip } = await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm");
-
-      const pXml = (text, { bold = false, italic = false, size = 22, spaceAfter = 110 } = {}) => {
-        const rPr = [
-          bold ? "<w:b/>" : "",
-          italic ? "<w:i/>" : "",
-          `<w:sz w:val="${size}"/>`,
-          `<w:szCs w:val="${size}"/>`
-        ]
-          .filter(Boolean)
-          .join("");
-        return `<w:p><w:pPr><w:spacing w:after="${spaceAfter}"/></w:pPr><w:r>${
-          rPr ? `<w:rPr>${rPr}</w:rPr>` : ""
-        }<w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`;
-      };
-
-      const hXml = (text) =>
-        `<w:p><w:pPr><w:spacing w:before="220" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="CBD5E1"/></w:pBdr></w:pPr><w:r><w:rPr><w:b/><w:color w:val="1E3A8A"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>${escapeXml(
-          text
-        )}</w:t></w:r></w:p>`;
-
-      const mission = currentSession.mission || document.getElementById("missionInput").value.trim() || "Comité exécutif";
-      const nowStr = new Date().toLocaleString("fr-FR");
-      const participants = (currentSession.dots.length ? currentSession.dots : selectedDotIds)
-        .map((id) => DOTS_META.find((d) => d.id === id)?.name || id)
-        .join(", ");
-
-      const body = [
-        pXml("PROCÈS-VERBAL DE COMITÉ — DOTS", { bold: true, size: 32, spaceAfter: 80 }),
-        pXml(`Date : ${nowStr}  |  Format : A4  |  Participants : ${participants}`, { italic: true, size: 20, spaceAfter: 200 }),
-        hXml("1. Objet & Pièces analysées"),
-        pXml(`• Mission : ${mission}`),
-        pXml(`• Documents joints : ${attachedDocs.length ? attachedDocs.map((d) => d.name).join(", ") : "Aucun"}`),
-        hXml("2. Informations manquantes relevées en audit"),
-        ...(currentSession.missingQuestions.length
-          ? currentSession.missingQuestions.map((q) => pXml(`• ${q}`))
-          : [pXml("• Aucune information critique manquante signalée.")]),
-        hXml("3. Débats & Objections factuelles"),
-        ...(currentSession.transcript.length
-          ? currentSession.transcript.map((t) => pXml(`${t.speaker} : ${t.message}`))
-          : [pXml("• Aucun échange enregistré.")]),
-        hXml("4. Décision retenue & Livrable"),
-        pXml(currentSession.finalDecision || "En cours d'arbitrage.", { bold: true }),
-        ...(currentSession.deliverable ? [pXml(currentSession.deliverable, { size: 20 })] : []),
-        hXml("5. Plan d'action"),
-        ...(currentSession.actions.length
-          ? currentSession.actions.map((a) => pXml(`• ${a}`))
-          : [pXml("• Définir les prochaines étapes opérationnelles.")])
-      ].join("\n");
-
-      const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    ${body}
-    <w:sectPr>
-      <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`;
-
-      const zip = new JSZip();
-      zip.file(
-        "[Content_Types].xml",
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`
-      );
-      zip.file(
-        "_rels/.rels",
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`
-      );
-      zip.file("word/document.xml", docXml);
-
-      const blob = await zip.generateAsync({ type: "blob" });
-      triggerSafeDownload(blob, `PV_Dots_${new Date().toISOString().slice(0, 10)}.docx`);
-      showToast("PV Word (A4) téléchargé.");
-    }
-
-    function downloadCalendarIcs() {
-      const openEngagements = appState.engagements.filter((e) => e.status !== "done");
-      if (openEngagements.length === 0) {
-        showToast("Aucun engagement en cours à exporter vers l'Agenda.");
-        return;
-      }
-
-      const mode = document.getElementById("icsModeSelect")?.value || "single";
-      const formatIcsDate = (dateObj) =>
-        dateObj.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
-      const events = [];
-      const fallbackBase = new Date();
-      fallbackBase.setDate(fallbackBase.getDate() + 1);
-
-      openEngagements.forEach((eng, idx) => {
-        const startMain = eng.dueDate && !Number.isNaN(Date.parse(eng.dueDate))
-          ? new Date(eng.dueDate)
-          : new Date(fallbackBase.getTime() + idx * 24 * 3600 * 1000);
-        if (!eng.dueDate) startMain.setHours(9, 0, 0, 0);
-
-        const makeEvent = (dt, prefix, desc) => {
-          const dtEnd = new Date(dt.getTime() + 30 * 60 * 1000);
-          return [
-            "BEGIN:VEVENT",
-            `UID:dots-${eng.id}-${prefix}-${idx}@dots.app`,
-            `DTSTAMP:${formatIcsDate(new Date())}`,
-            `DTSTART:${formatIcsDate(dt)}`,
-            `DTEND:${formatIcsDate(dtEnd)}`,
-            `SUMMARY:${prefix ? `${prefix} : ` : ""}${eng.text.replace(/[\r\n]+/g, " ")}`,
-            `DESCRIPTION:${desc}`,
-            "BEGIN:VALARM",
-            "TRIGGER:-PT30M",
-            "ACTION:DISPLAY",
-            `DESCRIPTION:Rappel DOTS`,
-            "END:VALARM",
-            "END:VEVENT"
-          ].join("\r\n");
-        };
-
-        if (mode === "three") {
-          const jMinus1 = new Date(startMain.getTime() - 24 * 3600 * 1000);
-          const jPlus1 = new Date(startMain.getTime() + 24 * 3600 * 1000);
-          events.push(makeEvent(jMinus1, "[J-1]", "Préparer les éléments requis."));
-          events.push(makeEvent(startMain, "[Jour J]", "Exécuter l'engagement DOTS."));
-          events.push(makeEvent(jPlus1, "[J+1]", "Vérifier l'avancement dans DOTS."));
-        } else {
-          events.push(makeEvent(startMain, "", "Engagement à suivre dans DOTS."));
-        }
-      });
-
-      const icsContent = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//DOTS//FR",
-        ...events,
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-      triggerSafeDownload(blob, `Rappels_DOTS_${new Date().toISOString().slice(0, 10)}.ics`);
-      showToast(`${events.length} événement(s) exporté(s) (.ics).`);
-    }
-
-    function triggerSafeDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-    }
-
-    function serializeCleanHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('[data-bard-client-injected="true"]').forEach((el) => el.remove());
-      return "<!DOCTYPE html>\n" + clone.outerHTML;
-    }
-
-    async function exportFullProjectZip() {
-      const { default: JSZip } = await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm");
-      const zip = new JSZip();
-
-      zip.file("index.html", serializeCleanHtml());
-
-      zip.file(
-        "manifest.json",
-        JSON.stringify(
-          {
-            name: "DOTS",
-            short_name: "DOTS",
-            description: "Comité décisionnel, arbitrage factuel, suivi d'engagements et PV Word.",
-            start_url: "./index.html",
-            display: "standalone",
-            background_color: "#060810",
-            theme_color: "#060810",
-            icons: [
-              { src: generatedPngIcon, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-              { src: "./icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
-            ]
-          },
-          null,
-          2
-        )
-      );
-
-      zip.file(
-        "icon.svg",
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <defs>
-    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8" />
-      <stop offset="55%" stop-color="#4f9cf9" />
-      <stop offset="100%" stop-color="#38bdf8" />
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="112" height="112" rx="28" fill="#0b0f1e" />
-  <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4" />
-  <circle cx="60" cy="60" r="16.5" fill="url(#logoGrad)" />
-  <circle cx="37" cy="37" r="8.2" fill="#22c55e" />
-  <circle cx="94" cy="58" r="8.2" fill="#fb923c" />
-  <circle cx="43" cy="88" r="8.2" fill="#f472b6" />
-</svg>`
-      );
-
-      zip.file(
-        "sw.js",
-        `const CACHE_NAME = "dots-pwa-v3";
-const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
-
-self.addEventListener("install", (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== location.origin) return;
-
-  event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(event.request))
-  );
-});`
-      );
-
-      zip.file(
-        "supabase_setup.sql",
-        `grant usage on schema public to authenticated;
-grant select, insert, update, delete on table public.dots_user_states to authenticated;
-
-create table if not exists public.dots_user_states (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  state_json jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.dots_user_states enable row level security;
-
-create policy "Lecture de son propre etat DOTS"
-  on public.dots_user_states for select
-  to authenticated
-  using (auth.uid() = user_id);
-
-create policy "Ecriture de son propre etat DOTS"
-  on public.dots_user_states for insert
-  to authenticated
-  with check (auth.uid() = user_id);
-
-create policy "Mise a jour de son propre etat DOTS"
-  on public.dots_user_states for update
-  to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);`
-      );
-
-      zip.file(
-        "README.md",
-        `# DOTS — Déploiement GitHub & Vercel
-1. Pousse tous les fichiers de ce dossier à la racine de ton dépôt GitHub (avec \`api/ask.js\`).
-2. Ajoute \`GEMINI_API_KEY\` et \`ACCESS_CODE\` dans les variables d'environnement Vercel puis redéploie.
-3. Renseigne ton \`ACCESS_CODE\` dans l'onglet **Code d'accès** des Réglages de l'application.
-4. Pour la synchronisation multi-appareils, exécute \`supabase_setup.sql\` dans Supabase et connecte-toi via **Réglages → Compte**.`
-      );
-
-      const blob = await zip.generateAsync({ type: "blob" });
-      triggerSafeDownload(blob, "dots-app-v3-complet.zip");
-      showToast("Archive dots-app-v3-complet.zip téléchargée !");
-    }
-
-    /* ============================================================================
-       7. MOTEUR IA VIA PROXY SERVEUR /api/ask + ACCESS_CODE
-       ============================================================================ */
     const PROXY_MODELS = ["gemini-3.8-flash"];
-
     async function callGeminiStructured(promptText) {
       const accessCode = (localStorage.getItem(ACCESS_CODE_STORAGE) || "").trim();
-      if (!accessCode) {
-        openSettingsModal("tabAccess");
-        throw new Error("Code d'accès (ACCESS_CODE) manquant dans Réglages.");
-      }
-
+      if (!accessCode) { openSettingsModal("tabAccess"); throw new Error("Code d'accès (ACCESS_CODE) manquant dans Réglages."); }
       let lastErr = "Erreur réseau vers /api/ask";
-
       for (const model of PROXY_MODELS) {
         for (let attempt = 1; attempt <= 2; attempt++) {
           try {
             const res = await fetch("/api/ask", {
               method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-access-code": accessCode
-              },
-              body: JSON.stringify({
-                model,
-                body: {
-                  contents: [{ parts: [{ text: promptText }] }],
-                  generationConfig: {
-                    responseMimeType: "application/json",
-                    maxOutputTokens: 4096,
-                    temperature: 0.65
-                  }
-                }
-              })
+              headers: { "Content-Type": "application/json", "x-access-code": accessCode },
+              body: JSON.stringify({ model, body: { contents: [{ parts: [{ text: promptText }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 4096, temperature: 0.65 } } })
             });
-
             const rawBody = await res.text();
-            let data = {};
-            try {
-              data = rawBody ? JSON.parse(rawBody) : {};
-            } catch {
-              data = {};
-            }
-
+            let data = {}; try { data = rawBody ? JSON.parse(rawBody) : {}; } catch {}
             if (!res.ok) {
-              const serverMsg = data?.error?.message || rawBody || res.statusText;
-              lastErr = `${model} (${res.status}) : ${serverMsg}`;
-              if (res.status === 401 || res.status === 500) {
-                throw new Error(lastErr);
-              }
-              if (res.status === 503 || res.status === 429 || res.status === 502) {
-                await new Promise((r) => setTimeout(r, 2000 * attempt));
-                continue;
-              }
-              if (res.status === 404) break;
+              lastErr = `${model} (${res.status}) : ${data?.error?.message || rawBody || res.statusText}`;
+              if (res.status === 401 || res.status === 500) throw new Error(lastErr);
+              if (res.status === 503 || res.status === 429 || res.status === 502) { await new Promise((r) => setTimeout(r, 2000 * attempt)); continue; }
               throw new Error(lastErr);
             }
-
-            const rawText =
-              data?.candidates?.[0]?.content?.parts
-                ?.map((p) => p?.text || "")
-                .join("") || "";
-
+            const rawText = data?.candidates?.[0]?.content?.parts?.map((p) => p?.text || "").join("") || "";
             return safeParseModelJson(rawText);
-          } catch (err) {
-            lastErr = err.message;
-            if (/401|500/.test(lastErr)) break;
-          }
+          } catch (err) { lastErr = err.message; if (/401|500/.test(lastErr)) break; }
         }
-        if (/401|500/.test(lastErr)) break;
       }
-
       throw new Error(lastErr);
     }
 
     function safeParseModelJson(raw) {
-      const cleaned = String(raw || "")
-        .replace(/^```json\s*/i, "")
-        .replace(/```\s*$/i, "")
-        .trim();
-      try {
-        return JSON.parse(cleaned);
-      } catch {
-        const firstBrace = cleaned.indexOf("{");
-        const lastBrace = cleaned.lastIndexOf("}");
-        if (firstBrace !== -1 && lastBrace > firstBrace) {
-          return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
-        }
-        throw new Error("Réponse JSON incomplète du modèle (clique sur Reprendre la phase).");
+      const cleaned = String(raw || "").replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      try { return JSON.parse(cleaned); } catch {
+        const a = cleaned.indexOf("{"), b = cleaned.lastIndexOf("}");
+        if (a !== -1 && b > a) return JSON.parse(cleaned.slice(a, b + 1));
+        throw new Error("Réponse JSON incomplète du modèle.");
       }
     }
 
-    /* ============================================================================
-       8. DÉROULEMENT DES RÉUNIONS & RENDU SÉCURISÉ
-       ============================================================================ */
     function renderSingleDebateCard(feed, { speaker, target = "", tag = "", message = "", blocked = false, criterion = "" }) {
       const card = document.createElement("div");
-      const borderColor = blocked
-        ? "border-rose-500 bg-rose-950/25"
-        : speaker.startsWith("Chef") || speaker.startsWith("Utilisateur")
-        ? "border-amber-400 bg-[#050811]"
-        : speaker === "Système"
-        ? "border-slate-600 bg-[#050811]/70"
-        : "border-cyan-400 bg-[#050811]";
-
+      const borderColor = blocked ? "border-rose-500 bg-rose-950/25" : speaker.startsWith("Chef") || speaker.startsWith("Utilisateur") ? "border-amber-400 bg-[#050811]" : speaker === "Système" ? "border-slate-600 bg-[#050811]/70" : "border-cyan-400 bg-[#050811]";
       card.className = `p-3.5 rounded-xl border-l-4 ${borderColor}`;
-
-      const header = document.createElement("div");
-      header.className = "flex flex-wrap items-center justify-between gap-2 mb-1";
-
-      const leftHead = document.createElement("div");
-      leftHead.className = "flex items-center gap-1.5 flex-wrap";
-
-      const nameEl = document.createElement("strong");
-      nameEl.className = blocked ? "text-xs text-amber-300" : "text-xs text-cyan-300";
-      nameEl.textContent = speaker;
-      leftHead.appendChild(nameEl);
-
-      if (target) {
-        const targetEl = document.createElement("span");
-        targetEl.className = "text-[11px] text-slate-400";
-        targetEl.textContent = `→ ${target}`;
-        leftHead.appendChild(targetEl);
-      }
-
-      if (blocked) {
-        const badge = document.createElement("span");
-        badge.className = "px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold uppercase";
-        badge.textContent = "Blocage";
-        leftHead.appendChild(badge);
-      }
-
-      const tagEl = document.createElement("span");
-      tagEl.className = "text-[11px] text-slate-500";
-      tagEl.textContent = tag;
-
-      header.appendChild(leftHead);
-      header.appendChild(tagEl);
-      card.appendChild(header);
-
-      const bodyEl = document.createElement("p");
-      bodyEl.className = "text-slate-200 whitespace-pre-wrap leading-relaxed";
-      bodyEl.textContent = message;
-      card.appendChild(bodyEl);
-
-      if (criterion) {
-        const critEl = document.createElement("p");
-        critEl.className = "text-[11px] text-amber-300/90 mt-1.5 font-medium";
-        critEl.textContent = `Critère : ${criterion}`;
-        card.appendChild(critEl);
-      }
-
+      const header = document.createElement("div"); header.className = "flex flex-wrap items-center justify-between gap-2 mb-1";
+      const leftHead = document.createElement("div"); leftHead.className = "flex items-center gap-1.5 flex-wrap";
+      const nameEl = document.createElement("strong"); nameEl.className = blocked ? "text-xs text-amber-300" : "text-xs text-cyan-300"; nameEl.textContent = speaker; leftHead.appendChild(nameEl);
+      if (target) { const t = document.createElement("span"); t.className = "text-[11px] text-slate-400"; t.textContent = `→ ${target}`; leftHead.appendChild(t); }
+      if (blocked) { const b = document.createElement("span"); b.className = "px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold uppercase"; b.textContent = "Blocage"; leftHead.appendChild(b); }
+      const tagEl = document.createElement("span"); tagEl.className = "text-[11px] text-slate-500"; tagEl.textContent = tag;
+      header.append(leftHead, tagEl);
+      const bodyEl = document.createElement("p"); bodyEl.className = "text-slate-200 whitespace-pre-wrap leading-relaxed"; bodyEl.textContent = message;
+      card.append(header, bodyEl);
+      if (criterion) { const c = document.createElement("p"); c.className = "text-[11px] text-amber-300/90 mt-1.5 font-medium"; c.textContent = `Critère : ${criterion}`; card.appendChild(c); }
       feed.appendChild(card);
     }
 
@@ -1783,129 +1053,58 @@ create policy "Mise a jour de son propre etat DOTS"
     function updateBlockingIndicators(interventions) {
       const openBlocks = interventions.filter((i) => i.bloque).length;
       const pill = document.getElementById("blockingCountPill");
-
-      if (openBlocks > 0) {
-        pill.textContent = `${openBlocks} alerte${openBlocks > 1 ? "s" : ""}`;
-        pill.className = "text-[10px] font-semibold text-rose-100 bg-rose-600/90 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap";
-      } else {
-        pill.textContent = "0 alerte";
-        pill.className = "text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap";
-      }
+      pill.textContent = openBlocks > 0 ? `${openBlocks} alerte${openBlocks > 1 ? "s" : ""}` : "0 alerte";
+      pill.className = openBlocks > 0
+        ? "text-[10px] font-semibold text-rose-100 bg-rose-600/90 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap"
+        : "text-[10px] font-semibold text-emerald-100 bg-emerald-600/80 px-2 py-0.5 rounded-full mt-1 whitespace-nowrap";
     }
 
     function renderFinalSynthese(result) {
       const container = document.getElementById("syntheseContainer");
       container.innerHTML = "";
-
-      const decisionText = result.decision_finale || result.synthese_awa?.tranche || "Arbitrage enregistré.";
-      currentSession.finalDecision = decisionText;
+      currentSession.finalDecision = result.decision_finale || result.synthese_awa?.tranche || "Arbitrage enregistré.";
       currentSession.deliverable = result.livrable_final || "";
       currentSession.actions = Array.isArray(result.actions) ? result.actions : [];
 
       const p1 = document.createElement("p");
-      const b1 = document.createElement("strong");
-      b1.className = "text-emerald-300";
-      b1.textContent = "Tranché : ";
-      const s1 = document.createElement("span");
-      s1.textContent = decisionText;
-      p1.append(b1, s1);
+      p1.innerHTML = `<strong class="text-emerald-300">Tranché : </strong>`;
+      const s1 = document.createElement("span"); s1.textContent = currentSession.finalDecision; p1.appendChild(s1);
       container.appendChild(p1);
 
       if (result.synthese_awa?.a_verifier_en_reel) {
         const p2 = document.createElement("p");
-        const b2 = document.createElement("strong");
-        b2.className = "text-amber-300";
-        b2.textContent = "À vérifier en réel : ";
-        const s2 = document.createElement("span");
-        s2.textContent = result.synthese_awa.a_verifier_en_reel;
-        p2.append(b2, s2);
+        p2.innerHTML = `<strong class="text-amber-300">À vérifier en réel : </strong>`;
+        const s2 = document.createElement("span"); s2.textContent = result.synthese_awa.a_verifier_en_reel; p2.appendChild(s2);
         container.appendChild(p2);
       }
-
       if (currentSession.actions.length > 0) {
-        const ul = document.createElement("ul");
-        ul.className = "list-disc pl-5 space-y-1 text-slate-300 pt-1";
-        currentSession.actions.forEach((act) => {
-          const li = document.createElement("li");
-          li.textContent = act;
-          ul.appendChild(li);
-        });
+        const ul = document.createElement("ul"); ul.className = "list-disc pl-5 space-y-1 text-slate-300 pt-1";
+        currentSession.actions.forEach((act) => { const li = document.createElement("li"); li.textContent = act; ul.appendChild(li); });
         container.appendChild(ul);
       }
-
-      const delivBox = document.getElementById("deliverableBox");
-      const delivPre = document.getElementById("deliverableContent");
-      const copyBtn = document.getElementById("copyDeliverableBtn");
-      const exportBtn = document.getElementById("exportDeliverableDocBtn");
-
-      if (currentSession.deliverable.trim()) {
-        delivPre.textContent = currentSession.deliverable;
-        delivBox.classList.remove("hidden");
-        copyBtn.classList.remove("hidden");
-        exportBtn.classList.remove("hidden");
-      } else {
-        delivBox.classList.add("hidden");
-        copyBtn.classList.add("hidden");
-        exportBtn.classList.add("hidden");
-      }
+      const hasDeliv = Boolean(currentSession.deliverable.trim());
+      document.getElementById("deliverableContent").textContent = currentSession.deliverable;
+      document.getElementById("deliverableBox").classList.toggle("hidden", !hasDeliv);
+      document.getElementById("copyDeliverableBtn").classList.toggle("hidden", !hasDeliv);
+      document.getElementById("exportDeliverableDocBtn").classList.toggle("hidden", !hasDeliv);
     }
 
-    function clearAllTimers() {
-      if (phaseTimerId) clearTimeout(phaseTimerId);
-      if (countdownTimerId) clearInterval(countdownTimerId);
-    }
+    function clearAllTimers() { if (phaseTimerId) clearTimeout(phaseTimerId); if (countdownTimerId) clearInterval(countdownTimerId); }
 
     async function launchCommitteeSession({ isReflective }) {
+      if (activeShareRole === "viewer") { showToast("Mode Observateur : lecture seule."); return; }
       const mission = document.getElementById("missionInput").value.trim();
-      if (!mission) {
-        showToast("Écris d'abord le thème de la réunion.");
-        return;
-      }
-      if (selectedDotIds.length === 0) {
-        showToast("Sélectionne au moins un Dot.");
-        return;
-      }
-
+      if (!mission) { showToast("Écris d'abord le thème de la réunion."); return; }
+      if (selectedDotIds.length === 0) { showToast("Sélectionne au moins un Dot."); return; }
       clearAllTimers();
       document.getElementById("missingInfoDock").classList.add("hidden");
       document.getElementById("resumePhaseBtn").classList.add("hidden");
       document.getElementById("debateLogFeed").innerHTML = "";
-
       const durationMinutes = isReflective ? Number(document.getElementById("durationSelect").value) : 0;
       const mode = document.getElementById("presenceSelect").value;
-
-      currentSession = {
-        sessionId: `dec_${Date.now()}`,
-        mission,
-        dots: [...selectedDotIds],
-        durationMinutes,
-        mode,
-        currentPhase: 1,
-        transcript: [],
-        missingQuestions: [],
-        finalDecision: "",
-        deliverable: "",
-        actions: [],
-        failedPhaseNote: null
-      };
-
-      if (isReflective && durationMinutes > 0) {
-        const endTs = Date.now() + durationMinutes * 60 * 1000;
-        countdownTimerId = setInterval(() => {
-          const rem = endTs - Date.now();
-          if (rem <= 0) {
-            clearInterval(countdownTimerId);
-            document.getElementById("chronoLabel").textContent = "Temps écoulé — Clôture";
-            return;
-          }
-          const m = Math.floor(rem / 60000);
-          const s = Math.floor((rem % 60000) / 1000);
-          document.getElementById("chronoLabel").textContent = `Phase ${currentSession.currentPhase}/3 • Reste ${m}m ${s < 10 ? "0" : ""}${s}s`;
-        }, 1000);
-      } else {
-        document.getElementById("chronoLabel").textContent = isReflective ? "Phase 1/3 • Audit" : "Séance directe...";
-      }
-
+      activeSharedMeetingId = null;
+      currentSession = { sessionId: `dec_${Date.now()}`, title: summarizeMeetingTitle(mission), pinned: false, mission, dots: [...selectedDotIds], durationMinutes, mode, currentPhase: 1, transcript: [], missingQuestions: [], finalDecision: "", deliverable: "", actions: [], failedPhaseNote: null };
+      document.getElementById("chronoLabel").textContent = isReflective ? "Phase 1/3 • Audit" : "Séance directe...";
       await executePhase(isReflective ? 1 : 3, "", isReflective);
     }
 
@@ -1913,136 +1112,43 @@ create policy "Mise a jour de son propre etat DOTS"
       currentSession.currentPhase = phaseNum;
       currentSession.failedPhaseNote = extraUserNote;
       document.getElementById("resumePhaseBtn").classList.add("hidden");
-      if (isReflective && currentSession.durationMinutes === 0) {
-        document.getElementById("chronoLabel").textContent = `Phase ${phaseNum}/3`;
-      }
-
       const activeDotsMeta = DOTS_META.filter((d) => currentSession.dots.includes(d.id));
-      activeDotsMeta.forEach((d) => {
-        avatarVisualStates[d.id] = { speaking: true, blocked: false };
-      });
+      activeDotsMeta.forEach((d) => { avatarVisualStates[d.id] = { speaking: true, blocked: false }; });
       renderChipsAndNodes();
-
-      const docsBlock = attachedDocs
-        .map((d) => `--- DOCUMENT : ${d.name} (${d.type}) ---\n${d.excerpt}`)
-        .join("\n\n");
-
-      const recentLog = currentSession.transcript
-        .slice(-12)
-        .map((t) => `${t.speaker}: ${t.message}`)
-        .join("\n");
-
+      const docsBlock = attachedDocs.map((d) => `--- DOCUMENT : ${d.name} (${d.type}) ---\n${d.excerpt}`).join("\n\n");
+      const recentLog = currentSession.transcript.slice(-12).map((t) => `${t.speaker}: ${t.message}`).join("\n");
       const phaseRule = !isReflective
-        ? `Séance directe en 1 tour : chaque Dot convoqué donne son analyse factuelle (2-3 phrases percutantes max, ton vivant sans bavardage), bloque si un critère réel manque, puis Cheikh et Awa concluent. ${extraUserNote}`
+        ? `Séance directe en 1 tour : chaque Dot donne son analyse factuelle (2-3 phrases max), puis Cheikh et Awa concluent. ${extraUserNote}`
         : {
-            1: "PHASE 1 (Audit & Détection des manques) : Vérifie si des informations critiques manquent (budget FCFA, délais, périmètre technique, contraintes DESCAF). Si oui, liste 2 à 3 questions précises dans questions_manquantes et mets infos_suffisantes à false. Sinon mets infos_suffisantes à true.",
-            2: `PHASE 2 (Confrontation & Contre-arguments) : Débat vif et factuel entre les Dots (2-3 phrases percutantes par Dot). ${extraUserNote}`,
-            3: "PHASE 3 (Arbitrage final & Synthèse d'Awa) : Cheikh et Awa tranchent définitivement, remplissent decision_finale, livrable_final (si applicable), synthese_awa et actions concrètes."
+            1: "PHASE 1 (Audit) : Si des infos critiques manquent, liste 2-3 questions dans questions_manquantes et mets infos_suffisantes à false.",
+            2: `PHASE 2 (Débat) : Contre-arguments factuels (2-3 phrases par Dot). ${extraUserNote}`,
+            3: "PHASE 3 (Décision) : Cheikh et Awa tranchent définitivement avec decision_finale, synthese_awa et actions concrètes."
           }[phaseNum];
-
-      const prompt = `
-Tu animes le comité "DOTS". Garde le ton vivant et incarné des Dots, mais limite chaque intervention à 2 ou 3 phrases percutantes maximum.
-Dots convoqués :
-${activeDotsMeta.map((d) => `- ${d.name} (${d.role}) : ${d.persona}`).join("\n")}
-
-${buildPromptContextSummary()}
-${docsBlock ? `\nDocuments fournis :\n${docsBlock}` : ""}
-${recentLog ? `\nÉchanges précédents de cette séance :\n${recentLog}` : ""}
-
-Mission : "${currentSession.mission}"
-Consigne : ${phaseRule}
-
-Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
-{
-  "infos_suffisantes": true,
-  "questions_manquantes": ["Question précise 1"],
-  "interventions": [
-    {
-      "dot_id": "moussa",
-      "repond_a": "Cheikh",
-      "type_livrable": "Objection factuelle",
-      "message": "2-3 phrases percutantes maximum",
-      "bloque": false,
-      "critere_factuel": "Critère chiffré ou vérifiable"
-    }
-  ],
-  "decision_finale": "Décision claire et complète tranchée",
-  "livrable_final": "Code, tableau budgétaire ou check-list si demandé, sinon chaîne vide",
-  "synthese_awa": {
-    "tranche": "Ce qui est acté",
-    "a_verifier_en_reel": "Ce qu'il faut vérifier sur le terrain"
-  },
-  "actions": ["Responsable — Action — Échéance (avec date exacte)"]
-}`;
-
-      appendDebateMessage({
-        speaker: "Système",
-        tag: isReflective ? `Phase ${phaseNum}/3` : "En séance",
-        message: isReflective ? `Exécution Phase ${phaseNum}/3...` : "Analyse en cours..."
-      });
-
+      const prompt = `Tu animes le comité "DOTS".\nDots convoqués :\n${activeDotsMeta.map((d) => `- ${d.name} (${d.role}) : ${d.persona}`).join("\n")}\n\n${buildPromptContextSummary()}\n${docsBlock ? `\nDocuments :\n${docsBlock}` : ""}\n${recentLog ? `\nÉchanges :\n${recentLog}` : ""}\n\nMission : "${currentSession.mission}"\nConsigne : ${phaseRule}\nRéponds UNIQUEMENT en JSON valide : {"infos_suffisantes":true,"questions_manquantes":[],"interventions":[{"dot_id":"moussa","repond_a":"Cheikh","type_livrable":"Objection factuelle","message":"...","bloque":false,"critere_factuel":"..."}],"decision_finale":"...","livrable_final":"","synthese_awa":{"tranche":"...","a_verifier_en_reel":"..."},"actions":["Responsable — Action — Échéance exacte"]}`;
+      appendDebateMessage({ speaker: "Système", tag: isReflective ? `Phase ${phaseNum}/3` : "En séance", message: isReflective ? `Exécution Phase ${phaseNum}/3...` : "Analyse en cours..." });
       try {
         const result = await callGeminiStructured(prompt);
         const interventions = Array.isArray(result.interventions) ? result.interventions : [];
-
-        activeDotsMeta.forEach((d) => {
-          avatarVisualStates[d.id] = { speaking: false, blocked: false };
-        });
-
+        activeDotsMeta.forEach((d) => { avatarVisualStates[d.id] = { speaking: false, blocked: false }; });
         interventions.forEach((item) => {
           const meta = DOTS_META.find((d) => d.id === item.dot_id);
-          if (meta && item.bloque) {
-            avatarVisualStates[meta.id] = { speaking: false, blocked: true };
-          }
-          appendDebateMessage({
-            speaker: meta ? meta.name : item.dot_id || "Dot",
-            dotId: item.dot_id,
-            target: item.repond_a || "",
-            tag: item.type_livrable || "",
-            message: item.message || "",
-            blocked: Boolean(item.bloque),
-            criterion: item.critere_factuel || ""
-          });
+          if (meta && item.bloque) avatarVisualStates[meta.id] = { speaking: false, blocked: true };
+          appendDebateMessage({ speaker: meta ? meta.name : item.dot_id || "Dot", dotId: item.dot_id, target: item.repond_a || "", tag: item.type_livrable || "", message: item.message || "", blocked: Boolean(item.bloque), criterion: item.critere_factuel || "" });
         });
-
         renderChipsAndNodes();
         updateBlockingIndicators(interventions);
-
-        if (isReflective && phaseNum === 1 && result.infos_suffisantes === false && Array.isArray(result.questions_manquantes) && result.questions_manquantes.length > 0) {
+        if (isReflective && phaseNum === 1 && result.infos_suffisantes === false && result.questions_manquantes?.length) {
           currentSession.missingQuestions = result.questions_manquantes;
           if (currentSession.mode === "with_user") {
-            const listEl = document.getElementById("missingQuestionsList");
-            listEl.innerHTML = "";
-            result.questions_manquantes.forEach((q) => {
-              const li = document.createElement("li");
-              li.textContent = q;
-              listEl.appendChild(li);
-            });
+            const listEl = document.getElementById("missingQuestionsList"); listEl.innerHTML = "";
+            result.questions_manquantes.forEach((q) => { const li = document.createElement("li"); li.textContent = q; listEl.appendChild(li); });
             document.getElementById("missingInfoDock").classList.remove("hidden");
             document.getElementById("chronoLabel").textContent = "Phase 1/3 • En pause";
             return;
-          } else {
-            appendDebateMessage({
-              speaker: "Awa",
-              tag: "Huis clos",
-              message: `Informations manquantes notées (${result.questions_manquantes.join(" ; ")}). Le comité poursuit sur hypothèses prudentes.`
-            });
           }
         }
-
         if (isReflective && phaseNum < 3) {
-          const waitMs =
-            currentSession.durationMinutes > 0
-              ? Math.floor((currentSession.durationMinutes * 60 * 1000) / 3)
-              : 1100;
-          if (currentSession.durationMinutes > 0) {
-            appendDebateMessage({
-              speaker: "Système",
-              tag: "Temporisation",
-              message: `Phase ${phaseNum + 1}/3 programmée dans ${Math.round(waitMs / 60000)} min.`
-            });
-          }
-          phaseTimerId = setTimeout(() => executePhase(phaseNum + 1, "", true), waitMs);
+          phaseTimerId = setTimeout(() => executePhase(phaseNum + 1, "", true), 1100);
         } else {
           clearAllTimers();
           document.getElementById("chronoLabel").textContent = "Séance terminée";
@@ -2050,484 +1156,245 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
           await upsertCurrentSessionInHistory();
         }
       } catch (err) {
-        activeDotsMeta.forEach((d) => {
-          avatarVisualStates[d.id] = { speaking: false, blocked: false };
-        });
+        activeDotsMeta.forEach((d) => { avatarVisualStates[d.id] = { speaking: false, blocked: false }; });
         renderChipsAndNodes();
         document.getElementById("chronoLabel").textContent = "Interruption réseau / API";
         document.getElementById("resumePhaseBtn").classList.remove("hidden");
-        appendDebateMessage({
-          speaker: "Système",
-          tag: "Erreur",
-          blocked: true,
-          message: `${err.message} — Clique sur « Reprendre la phase » pour continuer.`
-        });
+        appendDebateMessage({ speaker: "Système", tag: "Erreur", blocked: true, message: err.message });
       }
     }
 
-    /* ============================================================================
-       9. ORBITE ANIMÉE, ENGAGEMENTS ÉDITABLES & PANNEAU LATÉRAL
-       ============================================================================ */
-    let orbitPaused = false;
-    let angleInner = 0;
-    let angleOuter = 0;
+    let orbitPaused = false, angleInner = 0, angleOuter = 0;
     const nodeElements = new Map();
-
-    const particles = Array.from({ length: 28 }, () => ({
-      r: 55 + Math.random() * 125,
-      a: Math.random() * Math.PI * 2,
-      speed: (0.002 + Math.random() * 0.004) * (Math.random() > 0.5 ? 1 : -1),
-      size: 1 + Math.random() * 1.8,
-      color: Math.random() > 0.5 ? "rgba(56,189,248,0.45)" : "rgba(129,140,248,0.45)"
-    }));
+    const particles = Array.from({ length: 28 }, () => ({ r: 55 + Math.random() * 125, a: Math.random() * Math.PI * 2, speed: (0.002 + Math.random() * 0.004) * (Math.random() > 0.5 ? 1 : -1), size: 1 + Math.random() * 1.8, color: Math.random() > 0.5 ? "rgba(56,189,248,0.45)" : "rgba(129,140,248,0.45)" }));
 
     function renderChipsAndNodes() {
       const chipsArea = document.getElementById("dotsChipsArea");
       const nodesLayer = document.getElementById("orbitNodesLayer");
       const targetSelect = document.getElementById("directTargetSelect");
-      chipsArea.innerHTML = "";
-      nodesLayer.innerHTML = "";
-      targetSelect.innerHTML = `<option value="all">Tous les dots convoqués</option>`;
-      nodeElements.clear();
-
+      chipsArea.innerHTML = ""; nodesLayer.innerHTML = ""; targetSelect.innerHTML = `<option value="all">Tous les dots convoqués</option>`; nodeElements.clear();
       DOTS_META.forEach((dot) => {
         const active = selectedDotIds.includes(dot.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
-          active
-            ? "bg-sky-500/20 border-sky-400/60 text-sky-100"
-            : "bg-[#050811] border-slate-800 text-slate-400 hover:border-slate-700"
-        }`;
+        const btn = document.createElement("button"); btn.type = "button";
+        btn.className = `px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${active ? "bg-sky-500/20 border-sky-400/60 text-sky-100" : "bg-[#050811] border-slate-800 text-slate-400 hover:border-slate-700"}`;
         btn.textContent = `${active ? "●" : "○"} ${dot.name}`;
-        btn.title = `${dot.name} — ${dot.role}`;
-        btn.onclick = () => {
-          userManuallyEditedDots = true;
-          if (selectedDotIds.includes(dot.id)) {
-            selectedDotIds = selectedDotIds.filter((id) => id !== dot.id);
-          } else {
-            selectedDotIds.push(dot.id);
-          }
-          renderChipsAndNodes();
-        };
+        btn.onclick = () => { userManuallyEditedDots = true; selectedDotIds = active ? selectedDotIds.filter((id) => id !== dot.id) : [...selectedDotIds, dot.id]; renderChipsAndNodes(); };
         chipsArea.appendChild(btn);
-
         if (active) {
-          const opt = document.createElement("option");
-          opt.value = dot.id;
-          opt.textContent = `@${dot.name}`;
-          targetSelect.appendChild(opt);
-
+          const opt = document.createElement("option"); opt.value = dot.id; opt.textContent = `@${dot.name}`; targetSelect.appendChild(opt);
           const st = avatarVisualStates[dot.id] || {};
-          const ringFx = st.speaking ? "dot-speaking-fx" : st.blocked ? "dot-blocked-fx" : "";
-
-          const el = document.createElement("div");
-          el.className = "absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-auto cursor-pointer";
-          el.title = `${dot.name} — ${dot.role}`;
-
-          const avatarCircle = document.createElement("div");
-          avatarCircle.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${dot.grad} ${ringFx} border-2 border-[#04060e] flex items-center justify-center text-xs font-extrabold text-white shadow-lg transition-transform hover:scale-110`;
-          avatarCircle.textContent = dot.initials;
-
-          const nameTag = document.createElement("span");
-          nameTag.className = "mt-1 px-2 py-0.5 rounded-full bg-[#060913]/95 border border-slate-800 text-[10px] font-semibold text-slate-100 whitespace-nowrap shadow";
-          nameTag.textContent = dot.name;
-
-          el.append(avatarCircle, nameTag);
-          nodesLayer.appendChild(el);
-          nodeElements.set(dot.id, el);
+          const el = document.createElement("div"); el.className = "absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-auto cursor-pointer";
+          const c = document.createElement("div"); c.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${dot.grad} ${st.speaking ? "dot-speaking-fx" : st.blocked ? "dot-blocked-fx" : ""} border-2 border-[#04060e] flex items-center justify-center text-xs font-extrabold text-white shadow-lg`; c.textContent = dot.initials;
+          const t = document.createElement("span"); t.className = "mt-1 px-2 py-0.5 rounded-full bg-[#060913]/95 border border-slate-800 text-[10px] font-semibold text-slate-100 whitespace-nowrap shadow"; t.textContent = dot.name;
+          el.append(c, t); nodesLayer.appendChild(el); nodeElements.set(dot.id, el);
         }
       });
     }
 
     function animateOrbitFrame() {
-      const stage = document.getElementById("orbitStage");
-      const canvas = document.getElementById("orbitFxCanvas");
+      const stage = document.getElementById("orbitStage"), canvas = document.getElementById("orbitFxCanvas");
       if (stage && canvas) {
-        const w = stage.clientWidth;
-        const h = stage.clientHeight;
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
-        const ctx = canvas.getContext("2d");
-        ctx.clearRect(0, 0, w, h);
-
-        const cx = w / 2;
-        const cy = h / 2;
-        const maxR = Math.min(w, h) * 0.41;
-        const rInner = maxR * 0.62;
-        const rOuter = maxR * 1.02;
-
-        ctx.save();
-        ctx.strokeStyle = "rgba(99, 102, 241, 0.25)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rInner, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
-        ctx.setLineDash([5, 5]);
-        ctx.beginPath();
-        ctx.arc(cx, cy, rOuter, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-
-        particles.forEach((p) => {
-          if (!orbitPaused) p.a += p.speed;
-          const px = cx + Math.cos(p.a) * (p.r * (maxR / 165));
-          const py = cy + Math.sin(p.a) * (p.r * (maxR / 165));
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(px, py, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        if (!orbitPaused) {
-          angleInner += 0.0045;
-          angleOuter -= 0.0032;
-        }
-
-        const innerDots = DOTS_META.filter((d) => selectedDotIds.includes(d.id) && d.ring === 1);
-        const outerDots = DOTS_META.filter((d) => selectedDotIds.includes(d.id) && d.ring === 2);
-
-        const positionGroup = (list, radius, baseAngle) => {
-          list.forEach((dot, idx) => {
-            const el = nodeElements.get(dot.id);
-            if (!el) return;
-            const theta = baseAngle + (idx / (list.length || 1)) * Math.PI * 2;
-            const x = cx + Math.cos(theta) * radius;
-            const y = cy + Math.sin(theta) * radius;
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-
-            const st = avatarVisualStates[dot.id] || {};
-            if (st.speaking || st.blocked) {
-              ctx.save();
-              ctx.strokeStyle = st.speaking ? "rgba(56, 189, 248, 0.55)" : "rgba(244, 63, 94, 0.55)";
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.moveTo(cx, cy);
-              ctx.lineTo(x, y);
-              ctx.stroke();
-              ctx.restore();
-            }
-          });
-        };
-
-        positionGroup(innerDots, rInner, angleInner);
-        positionGroup(outerDots, rOuter, angleOuter);
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        const ctx = canvas.getContext("2d"); ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2, maxR = Math.min(w, h) * 0.41, rInner = maxR * 0.62, rOuter = maxR * 1.02;
+        ctx.strokeStyle = "rgba(99,102,241,0.25)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, rInner, 0, Math.PI * 2); ctx.stroke();
+        ctx.save(); ctx.strokeStyle = "rgba(56,189,248,0.25)"; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.arc(cx, cy, rOuter, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        particles.forEach((p) => { if (!orbitPaused) p.a += p.speed; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(cx + Math.cos(p.a) * (p.r * (maxR / 165)), cy + Math.sin(p.a) * (p.r * (maxR / 165)), p.size, 0, Math.PI * 2); ctx.fill(); });
+        if (!orbitPaused) { angleInner += 0.0045; angleOuter -= 0.0032; }
+        const pos = (list, rad, base) => list.forEach((d, idx) => { const el = nodeElements.get(d.id); if (!el) return; const th = base + (idx / (list.length || 1)) * Math.PI * 2; el.style.left = `${cx + Math.cos(th) * rad}px`; el.style.top = `${cy + Math.sin(th) * rad}px`; });
+        pos(DOTS_META.filter((d) => selectedDotIds.includes(d.id) && d.ring === 1), rInner, angleInner);
+        pos(DOTS_META.filter((d) => selectedDotIds.includes(d.id) && d.ring === 2), rOuter, angleOuter);
       }
       requestAnimationFrame(animateOrbitFrame);
     }
 
     function renderCommitmentsModal() {
-      const compList = document.getElementById("commitmentsList");
-      compList.innerHTML = "";
-
-      const list = activeEngTab === "done"
-        ? appState.engagements.filter((e) => e.status === "done")
-        : appState.engagements.filter((e) => e.status !== "done");
-
-      if (list.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "text-xs text-slate-500 italic";
-        empty.textContent = activeEngTab === "done"
-          ? "Aucun engagement terminé."
-          : "Aucun engagement en cours.";
-        compList.appendChild(empty);
-        return;
-      }
-
+      const compList = document.getElementById("commitmentsList"); compList.innerHTML = "";
+      const list = activeEngTab === "done" ? appState.engagements.filter((e) => e.status === "done") : appState.engagements.filter((e) => e.status !== "done");
+      if (list.length === 0) { compList.innerHTML = `<p class="text-xs text-slate-500 italic">${activeEngTab === "done" ? "Aucun engagement terminé." : "Aucun engagement en cours."}</p>`; return; }
       list.forEach((eng) => {
-        const card = document.createElement("div");
-        card.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 space-y-2 text-xs";
-
-        const titleInput = document.createElement("input");
-        titleInput.type = "text";
-        titleInput.value = eng.text;
-        titleInput.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700/80 px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-500";
-        titleInput.onchange = () => {
-          eng.text = titleInput.value.trim() || eng.text;
-          eng.updatedAt = new Date().toISOString();
-          saveAppState(true);
-          showToast("Engagement mis à jour.");
-        };
-
-        const metaRow = document.createElement("div");
-        metaRow.className = "flex flex-wrap items-center justify-between gap-2";
-
-        const dateInput = document.createElement("input");
-        dateInput.type = "datetime-local";
-        dateInput.value = eng.dueDate || "";
-        dateInput.className = "rounded-lg bg-[#0b101e] border border-slate-700/80 px-2 py-1 text-[11px] text-slate-300 outline-none";
-        dateInput.onchange = () => {
-          eng.dueDate = dateInput.value;
-          eng.updatedAt = new Date().toISOString();
-          saveAppState(true);
-          showToast("Échéance mise à jour.");
-        };
-
-        const actionsRow = document.createElement("div");
-        actionsRow.className = "flex items-center gap-1.5";
-
+        const card = document.createElement("div"); card.className = "p-3 rounded-xl bg-[#050811] border border-slate-800 space-y-2 text-xs";
+        const ti = document.createElement("input"); ti.type = "text"; ti.value = eng.text; ti.className = "w-full rounded-lg bg-[#0b101e] border border-slate-700/80 px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-500";
+        ti.onchange = () => { eng.text = ti.value.trim() || eng.text; eng.updatedAt = new Date().toISOString(); saveAppState(true); };
+        const mr = document.createElement("div"); mr.className = "flex flex-wrap items-center justify-between gap-2";
+        const di = document.createElement("input"); di.type = "datetime-local"; di.value = eng.dueDate || ""; di.className = "rounded-lg bg-[#0b101e] border border-slate-700/80 px-2 py-1 text-[11px] text-slate-300 outline-none";
+        di.onchange = () => { eng.dueDate = di.value; eng.updatedAt = new Date().toISOString(); saveAppState(true); };
+        const ar = document.createElement("div"); ar.className = "flex items-center gap-1.5";
         if (eng.status !== "done") {
-          const blockBtn = document.createElement("button");
-          blockBtn.type = "button";
-          blockBtn.className = eng.status === "blocked"
-            ? "px-2 py-1 rounded bg-rose-500/25 text-rose-200 border border-rose-500/40 text-[11px] font-semibold cursor-pointer"
-            : "px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer";
-          blockBtn.textContent = eng.status === "blocked" ? "Débloquer" : "Bloqué";
-          blockBtn.onclick = () => {
-            eng.status = eng.status === "blocked" ? "pending" : "blocked";
-            eng.updatedAt = new Date().toISOString();
-            saveAppState(true);
-          };
-
-          const doneBtn = document.createElement("button");
-          doneBtn.type = "button";
-          doneBtn.className = "px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold cursor-pointer";
-          doneBtn.textContent = "Fait";
-          doneBtn.onclick = () => {
-            if (!window.confirm("Confirmer que cet engagement est terminé ?")) return;
-            eng.status = "done";
-            eng.updatedAt = new Date().toISOString();
-            saveAppState(true);
-            showToast("Déplacé dans Terminés (récupérable à tout moment).");
-          };
-
-          actionsRow.append(blockBtn, doneBtn);
+          const bb = document.createElement("button"); bb.type = "button"; bb.className = eng.status === "blocked" ? "px-2 py-1 rounded bg-rose-500/25 text-rose-200 border border-rose-500/40 text-[11px] font-semibold cursor-pointer" : "px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer";
+          bb.textContent = eng.status === "blocked" ? "Débloquer" : "Bloqué";
+          bb.onclick = () => { eng.status = eng.status === "blocked" ? "pending" : "blocked"; eng.updatedAt = new Date().toISOString(); saveAppState(true); };
+          const db = document.createElement("button"); db.type = "button"; db.className = "px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold cursor-pointer";
+          db.textContent = "Fait";
+          db.onclick = () => { if (!window.confirm("Confirmer que cet engagement est terminé ?")) return; eng.status = "done"; eng.updatedAt = new Date().toISOString(); saveAppState(true); };
+          ar.append(bb, db);
         } else {
-          const restoreBtn = document.createElement("button");
-          restoreBtn.type = "button";
-          restoreBtn.className = "px-2.5 py-1 rounded bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-[11px] font-semibold cursor-pointer";
-          restoreBtn.textContent = "Remettre en cours";
-          restoreBtn.onclick = () => {
-            eng.status = "pending";
-            eng.updatedAt = new Date().toISOString();
-            saveAppState(true);
-            showToast("Engagement remis en cours.");
-          };
-          actionsRow.appendChild(restoreBtn);
+          const rb = document.createElement("button"); rb.type = "button"; rb.className = "px-2.5 py-1 rounded bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-[11px] font-semibold cursor-pointer";
+          rb.textContent = "Remettre en cours";
+          rb.onclick = () => { eng.status = "pending"; eng.updatedAt = new Date().toISOString(); saveAppState(true); };
+          ar.appendChild(rb);
         }
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "px-2 py-1 rounded bg-rose-500/10 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] cursor-pointer";
-        delBtn.textContent = "Suppr.";
-        delBtn.onclick = () => {
-          if (!window.confirm("Supprimer définitivement cet engagement ?")) return;
-          appState.engagements = appState.engagements.filter((item) => item.id !== eng.id);
-          saveAppState(true);
-          showToast("Engagement supprimé.");
-        };
-
-        actionsRow.appendChild(delBtn);
-        metaRow.append(dateInput, actionsRow);
-        card.append(titleInput, metaRow);
-
-        if (eng.sourceMeeting) {
-          const src = document.createElement("div");
-          src.className = "text-[10px] text-slate-500 truncate";
-          src.textContent = `Réunion : ${eng.sourceMeeting}`;
-          card.appendChild(src);
-        }
-
+        const del = document.createElement("button"); del.type = "button"; del.className = "px-2 py-1 rounded bg-rose-500/10 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] cursor-pointer";
+        del.textContent = "Suppr.";
+        del.onclick = () => { if (!window.confirm("Supprimer définitivement cet engagement ?")) return; appState.engagements = appState.engagements.filter((i) => i.id !== eng.id); saveAppState(true); };
+        ar.appendChild(del); mr.append(di, ar); card.append(ti, mr);
+        if (eng.sourceMeeting) { const s = document.createElement("div"); s.className = "text-[10px] text-slate-500 truncate"; s.textContent = `Réunion : ${eng.sourceMeeting}`; card.appendChild(s); }
         compList.appendChild(card);
       });
     }
 
-    function renderDrawerItems() {
-      const filter = normalizeText(document.getElementById("drawerSearchBox").value);
-      const archList = document.getElementById("archivesList");
-      archList.innerHTML = "";
-      const totalDec = appState.decisions_et_alertes.length;
-      document.getElementById("archiveCountBadge").textContent = String(totalDec);
-
-      const filtered = appState.decisions_et_alertes.filter(
-        (d) =>
-          !filter ||
-          normalizeText(d.sujet).includes(filter) ||
-          normalizeText(d.decision).includes(filter)
-      );
-
-      if (filtered.length === 0) {
-        const p = document.createElement("p");
-        p.className = "text-xs text-slate-500 italic px-1";
-        p.textContent = "Aucune séance enregistrée.";
-        archList.appendChild(p);
-      } else {
-        filtered.forEach((d) => {
-          const card = document.createElement("div");
-          card.className = "p-2.5 rounded-xl bg-[#050811] border border-slate-800 hover:border-sky-500/40 transition space-y-1 cursor-pointer";
-
-          const top = document.createElement("div");
-          top.className = "flex items-center justify-between text-[10px]";
-          const dateSpan = document.createElement("span");
-          dateSpan.className = "text-sky-400 font-semibold";
-          dateSpan.textContent = (d.date || "").slice(0, 10);
-          const openSpan = document.createElement("span");
-          openSpan.className = "text-slate-500";
-          openSpan.textContent = "Ouvrir";
-          top.append(dateSpan, openSpan);
-
-          const title = document.createElement("div");
-          title.className = "text-xs font-medium text-white truncate";
-          title.textContent = d.sujet;
-
-          const sub = document.createElement("div");
-          sub.className = "text-[11px] text-slate-400 line-clamp-2";
-          sub.textContent = d.decision;
-
-          card.append(top, title, sub);
-          card.onclick = () => {
-            currentSession.sessionId = d.id || `dec_${Date.now()}`;
-            currentSession.mission = d.sujet;
-            currentSession.transcript = Array.isArray(d.transcript) ? [...d.transcript] : [];
-            document.getElementById("missionInput").value = d.sujet;
-
-            const feed = document.getElementById("debateLogFeed");
-            feed.innerHTML = "";
-            if (currentSession.transcript.length > 0) {
-              currentSession.transcript.forEach((msgItem) => renderSingleDebateCard(feed, msgItem));
-            } else {
-              feed.innerHTML = `<p class="text-xs text-slate-500 italic p-2">Séance rechargée.</p>`;
-            }
-
-            renderFinalSynthese({
-              decision_finale: d.decision,
-              livrable_final: d.deliverable || "",
-              actions: d.actions || []
-            });
-            closeSidebar();
-            showToast("Séance rechargée (la suite restera dans cette même séance).");
-          };
-          archList.appendChild(card);
-        });
-      }
+    function openSessionMenu(btnEl, sessionId) {
+      menuTargetSessionId = sessionId;
+      const popover = document.getElementById("sessionMenuPopover");
+      const targetItem = appState.decisions_et_alertes.find((d) => d.id === sessionId);
+      document.getElementById("menuPinSessionLabel").textContent = targetItem?.pinned ? "Désépingler" : "Épingler";
+      document.querySelectorAll(".three-dots-btn").forEach((b) => b.classList.remove("is-active"));
+      btnEl.classList.add("is-active");
+      const rect = btnEl.getBoundingClientRect();
+      popover.style.top = `${Math.min(window.innerHeight - 165, Math.max(8, rect.bottom + 4))}px`;
+      popover.style.left = `${Math.min(window.innerWidth - 204, Math.max(8, rect.left - 150))}px`;
+      popover.classList.remove("hidden");
     }
 
-    const sidebarEl = document.getElementById("studioSidebar");
-    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
-    const tasksModal = document.getElementById("tasksCenterModal");
-
-    function openSidebar() {
-      sidebarEl.classList.add("is-open");
-      sidebarBackdrop.classList.remove("hidden");
+    function closeSessionMenu() {
+      document.getElementById("sessionMenuPopover").classList.add("hidden");
+      document.querySelectorAll(".three-dots-btn").forEach((b) => b.classList.remove("is-active"));
+      menuTargetSessionId = null;
     }
 
-    function closeSidebar() {
-      sidebarEl.classList.remove("is-open");
-      sidebarBackdrop.classList.add("hidden");
+    function openShareModalForSession(sessionObj) {
+      shareTargetSession = sessionObj;
+      document.getElementById("shareSessionTitleLabel").textContent = sessionObj.title || summarizeMeetingTitle(sessionObj.sujet || "");
+      document.getElementById("shareInviteEmailInput").value = "";
+      document.getElementById("sharePermissionSelect").value = "editor";
+      document.getElementById("shareLinkOutput").value = `${window.location.origin}${window.location.pathname}?meeting=${encodeURIComponent(sessionObj.id)}`;
+      document.getElementById("shareSessionModal").classList.remove("hidden");
     }
 
-    function openTasksCenterModal() {
-      renderCommitmentsModal();
-      tasksModal.classList.remove("hidden");
-    }
-
-    function closeTasksCenterModal() {
-      tasksModal.classList.add("hidden");
-    }
-
-    function goToNewMeetingTheme() {
-      clearAllTimers();
-      closeSidebar();
-      closeTasksCenterModal();
-      currentSession = {
-        sessionId: null,
-        mission: "",
-        dots: [],
-        durationMinutes: 0,
-        mode: "with_user",
-        currentPhase: 0,
-        transcript: [],
-        missingQuestions: [],
-        finalDecision: "",
-        deliverable: "",
-        actions: [],
-        failedPhaseNote: null
-      };
-      const input = document.getElementById("missionInput");
-      input.value = "";
-      document.getElementById("debateLogFeed").innerHTML = `<p class="text-xs text-slate-500 italic p-2">Écris ton nouveau thème de réunion ci-dessous.</p>`;
-      document.getElementById("syntheseContainer").innerHTML = `<p class="text-slate-400 italic">La décision tranchée, les vérifications terrain et le livrable apparaîtront ici.</p>`;
-      document.getElementById("deliverableBox").classList.add("hidden");
-      document.getElementById("chronoLabel").textContent = "Nouvelle réunion";
-      userManuallyEditedDots = false;
-      input.scrollIntoView({ behavior: "smooth", block: "center" });
-      input.focus();
-    }
-
-    sidebarEl.addEventListener("mouseenter", () => {
-      if (window.matchMedia("(min-width: 768px)").matches && !sidebarEl.classList.contains("is-open")) {
-        openSidebar();
-      }
-    });
-
-    document.getElementById("openSidebarBtnCollapsed").onclick = (e) => {
-      e.stopPropagation();
-      openSidebar();
-    };
-    document.getElementById("closeSidebarBtn").onclick = (e) => {
-      e.stopPropagation();
-      closeSidebar();
-    };
-    sidebarBackdrop.onclick = closeSidebar;
-
-    document.getElementById("toggleSearchBarBtn").onclick = () => {
-      const wrap = document.getElementById("sidebarSearchWrap");
-      wrap.classList.toggle("hidden");
-      if (!wrap.classList.contains("hidden")) {
-        setTimeout(() => document.getElementById("drawerSearchBox").focus(), 60);
-      }
-    };
-    document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
-
-    document.getElementById("navNewMeetingBtn").onclick = goToNewMeetingTheme;
-    document.getElementById("quickNewBtnCollapsed").onclick = goToNewMeetingTheme;
-
-    document.getElementById("navTasksModalBtn").onclick = () => {
-      closeSidebar();
-      openTasksCenterModal();
-    };
-    document.getElementById("quickTasksBtnCollapsed").onclick = openTasksCenterModal;
-    document.getElementById("closeTasksModalBtn").onclick = closeTasksCenterModal;
-    tasksModal.onclick = (e) => {
-      if (e.target === tasksModal) closeTasksCenterModal();
-    };
-
-    document.getElementById("tabEngOpenBtn").onclick = () => {
-      activeEngTab = "open";
-      document.getElementById("tabEngOpenBtn").className = "px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer";
-      document.getElementById("tabEngDoneBtn").className = "px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer";
-      renderCommitmentsModal();
-    };
-    document.getElementById("tabEngDoneBtn").onclick = () => {
-      activeEngTab = "done";
-      document.getElementById("tabEngDoneBtn").className = "px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer";
-      document.getElementById("tabEngOpenBtn").className = "px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer";
-      renderCommitmentsModal();
-    };
-
-    document.getElementById("toggleAddManualEngBtn").onclick = () => {
-      document.getElementById("manualEngForm").classList.toggle("hidden");
-    };
-    document.getElementById("saveManualEngBtn").onclick = async () => {
-      const titleVal = document.getElementById("manualEngTitleInput").value.trim();
-      const dueVal = document.getElementById("manualEngDueInput").value;
-      if (!titleVal) {
-        showToast("Écris le titre de l'engagement.");
+    document.getElementById("grantShareAccessBtn").onclick = async () => {
+      if (!shareTargetSession) return;
+      if (!supabaseClient || !currentUser) {
+        document.getElementById("shareSessionModal").classList.add("hidden");
+        openSettingsModal("tabCloud");
+        showToast("Connecte-toi d'abord à Supabase pour partager avec des droits réels.");
         return;
       }
-      document.getElementById("manualEngTitleInput").value = "";
-      document.getElementById("manualEngForm").classList.add("hidden");
-      prepareEngagementConfirmation([{ text: titleVal, dueDate: dueVal }], "Ajout manuel");
-      const prop = pendingProposedEngagements[0];
-      if (prop) prop.dueDate = dueVal;
-      openConfirmEngModal();
+      const inviteEmail = document.getElementById("shareInviteEmailInput").value.trim().toLowerCase();
+      const role = document.getElementById("sharePermissionSelect").value === "viewer" ? "viewer" : "editor";
+      if (!inviteEmail || !inviteEmail.includes("@")) {
+        showToast("Saisis l'adresse email valide de la personne invitée.");
+        return;
+      }
+      try {
+        const { error: err1 } = await supabaseClient.from("dots_shared_meetings").upsert({
+          id: shareTargetSession.id,
+          owner_id: currentUser.id,
+          title: shareTargetSession.title || summarizeMeetingTitle(shareTargetSession.sujet || ""),
+          session_json: shareTargetSession,
+          updated_at: new Date().toISOString()
+        });
+        if (err1) throw err1;
+
+        const { error: err2 } = await supabaseClient.from("dots_meeting_members").upsert({
+          meeting_id: shareTargetSession.id,
+          member_email: inviteEmail,
+          role
+        });
+        if (err2) throw err2;
+
+        const linkInput = document.getElementById("shareLinkOutput");
+        linkInput.value = `${window.location.origin}${window.location.pathname}?meeting=${encodeURIComponent(shareTargetSession.id)}`;
+        linkInput.select();
+        document.execCommand("copy");
+        showToast(`Accès ${role === "viewer" ? "Observateur" : "Éditeur"} accordé à ${inviteEmail} et lien copié !`);
+      } catch (err) {
+        showToast("Erreur partage Supabase : " + err.message);
+      }
     };
 
+    function renderDrawerItems() {
+      const filter = normalizeText(document.getElementById("drawerSearchBox").value);
+      const archList = document.getElementById("archivesList"); archList.innerHTML = "";
+      document.getElementById("archiveCountBadge").textContent = String(appState.decisions_et_alertes.length);
+      const sorted = [...appState.decisions_et_alertes].sort((a, b) => (Boolean(b.pinned) !== Boolean(a.pinned) ? (b.pinned ? 1 : -1) : (b.date || "").localeCompare(a.date || "")));
+      const filtered = sorted.filter((d) => !filter || normalizeText(d.title || summarizeMeetingTitle(d.sujet || "")).includes(filter) || normalizeText(d.sujet).includes(filter));
+      if (filtered.length === 0) { archList.innerHTML = `<p class="text-xs text-slate-500 italic px-1">Aucune séance enregistrée.</p>`; return; }
+      filtered.forEach((d) => {
+        const shortTitle = d.title || summarizeMeetingTitle(d.sujet || "");
+        const row = document.createElement("div"); row.className = "history-row group relative p-2.5 rounded-xl bg-[#050811] border border-slate-800 hover:border-sky-500/40 transition flex items-center justify-between gap-2 cursor-pointer";
+        const mainClick = document.createElement("div"); mainClick.className = "min-w-0 flex-1 space-y-0.5";
+        mainClick.innerHTML = `<div class="flex items-center gap-1.5 min-w-0">${d.pinned ? `<span class="text-[10px] text-amber-400 shrink-0">📌</span>` : ""}<div class="text-xs font-medium text-white truncate"></div></div><div class="text-[10px] text-slate-500">${(d.date || "").slice(0, 10)}</div>`;
+        mainClick.querySelector(".truncate").textContent = shortTitle;
+        mainClick.onclick = () => {
+          activeShareRole = "owner"; activeSharedMeetingId = null; applySharedRolePermissions();
+          currentSession = { sessionId: d.id, title: shortTitle, pinned: Boolean(d.pinned), mission: d.sujet, dots: [...selectedDotIds], durationMinutes: 0, mode: "with_user", currentPhase: 3, transcript: Array.isArray(d.transcript) ? [...d.transcript] : [], missingQuestions: [], finalDecision: d.decision, deliverable: d.deliverable || "", actions: d.actions || [], failedPhaseNote: null };
+          document.getElementById("missionInput").value = d.sujet;
+          const feed = document.getElementById("debateLogFeed"); feed.innerHTML = "";
+          currentSession.transcript.forEach((m) => renderSingleDebateCard(feed, m));
+          renderFinalSynthese({ decision_finale: d.decision, livrable_final: d.deliverable || "", actions: d.actions || [] });
+          closeSidebar();
+        };
+        const dotsBtn = document.createElement("button"); dotsBtn.type = "button"; dotsBtn.className = "three-dots-btn w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center shrink-0 cursor-pointer";
+        dotsBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
+        dotsBtn.onclick = (e) => { e.stopPropagation(); openSessionMenu(dotsBtn, d.id); };
+        row.append(mainClick, dotsBtn); archList.appendChild(row);
+      });
+    }
+
+    document.getElementById("menuRenameSessionBtn").onclick = async () => {
+      const target = appState.decisions_et_alertes.find((d) => d.id === menuTargetSessionId); closeSessionMenu();
+      if (!target) return;
+      const nextTitle = window.prompt("Nouveau titre :", target.title || summarizeMeetingTitle(target.sujet || ""));
+      if (nextTitle?.trim()) { target.title = nextTitle.trim(); if (currentSession.sessionId === target.id) currentSession.title = target.title; await saveAppState(true); }
+    };
+    document.getElementById("menuShareSessionBtn").onclick = () => {
+      const target = appState.decisions_et_alertes.find((d) => d.id === menuTargetSessionId); closeSessionMenu();
+      if (target) openShareModalForSession(target);
+    };
+    document.getElementById("menuPinSessionBtn").onclick = async () => {
+      const target = appState.decisions_et_alertes.find((d) => d.id === menuTargetSessionId); closeSessionMenu();
+      if (!target) return;
+      target.pinned = !target.pinned; await saveAppState(true);
+    };
+    document.getElementById("menuDeleteSessionBtn").onclick = async () => {
+      const id = menuTargetSessionId; closeSessionMenu();
+      if (!id || !window.confirm("Supprimer cette discussion ?")) return;
+      appState.decisions_et_alertes = appState.decisions_et_alertes.filter((d) => d.id !== id);
+      await saveAppState(true);
+    };
+    document.getElementById("closeShareModalBtn").onclick = () => document.getElementById("shareSessionModal").classList.add("hidden");
+    document.addEventListener("click", (e) => { const p = document.getElementById("sessionMenuPopover"); if (!p.classList.contains("hidden") && !p.contains(e.target)) closeSessionMenu(); });
+
+    const sidebarEl = document.getElementById("studioSidebar"), sidebarBackdrop = document.getElementById("sidebarBackdrop"), tasksModal = document.getElementById("tasksCenterModal");
+    const openSidebar = () => { sidebarEl.classList.add("is-open"); sidebarBackdrop.classList.remove("hidden"); };
+    const closeSidebar = () => { closeSessionMenu(); sidebarEl.classList.remove("is-open"); sidebarBackdrop.classList.add("hidden"); };
+    const openTasksCenterModal = () => { renderCommitmentsModal(); tasksModal.classList.remove("hidden"); };
+    const closeTasksCenterModal = () => tasksModal.classList.add("hidden");
+    const goToNewMeetingTheme = () => { activeShareRole = "owner"; activeSharedMeetingId = null; applySharedRolePermissions(); clearAllTimers(); closeSidebar(); closeTasksCenterModal(); currentSession = { sessionId: null, title: "", pinned: false, mission: "", dots: [], durationMinutes: 0, mode: "with_user", currentPhase: 0, transcript: [], missingQuestions: [], finalDecision: "", deliverable: "", actions: [], failedPhaseNote: null }; document.getElementById("missionInput").value = ""; document.getElementById("debateLogFeed").innerHTML = `<p class="text-xs text-slate-500 italic p-2">Écris ton nouveau thème de réunion ci-dessous.</p>`; document.getElementById("syntheseContainer").innerHTML = `<p class="text-slate-400 italic">La décision tranchée apparaîtra ici.</p>`; document.getElementById("deliverableBox").classList.add("hidden"); document.getElementById("chronoLabel").textContent = "Nouvelle réunion"; document.getElementById("missionInput").focus(); };
+
+    sidebarEl.addEventListener("mouseenter", () => { if (window.matchMedia("(min-width: 768px)").matches && !sidebarEl.classList.contains("is-open")) openSidebar(); });
+    document.getElementById("openSidebarBtnCollapsed").onclick = (e) => { e.stopPropagation(); openSidebar(); };
+    document.getElementById("closeSidebarBtn").onclick = (e) => { e.stopPropagation(); closeSidebar(); };
+    sidebarBackdrop.onclick = closeSidebar;
+    document.getElementById("toggleSearchBarBtn").onclick = () => document.getElementById("sidebarSearchWrap").classList.toggle("hidden");
+    document.getElementById("drawerSearchBox").addEventListener("input", renderDrawerItems);
+    document.getElementById("navNewMeetingBtn").onclick = goToNewMeetingTheme;
+    document.getElementById("quickNewBtnCollapsed").onclick = goToNewMeetingTheme;
+    document.getElementById("navTasksModalBtn").onclick = () => { closeSidebar(); openTasksCenterModal(); };
+    document.getElementById("quickTasksBtnCollapsed").onclick = openTasksCenterModal;
+    document.getElementById("closeTasksModalBtn").onclick = closeTasksCenterModal;
+    tasksModal.onclick = (e) => { if (e.target === tasksModal) closeTasksCenterModal(); };
+
+    document.getElementById("tabEngOpenBtn").onclick = () => { activeEngTab = "open"; renderCommitmentsModal(); };
+    document.getElementById("tabEngDoneBtn").onclick = () => { activeEngTab = "done"; renderCommitmentsModal(); };
+    document.getElementById("toggleAddManualEngBtn").onclick = () => document.getElementById("manualEngForm").classList.toggle("hidden");
+    document.getElementById("saveManualEngBtn").onclick = () => {
+      const t = document.getElementById("manualEngTitleInput").value.trim(), d = document.getElementById("manualEngDueInput").value;
+      if (!t) return;
+      document.getElementById("manualEngTitleInput").value = ""; document.getElementById("manualEngForm").classList.add("hidden");
+      prepareEngagementConfirmation([t], "Ajout manuel"); if (pendingProposedEngagements[0]) { pendingProposedEngagements[0].dueDate = d; openConfirmEngModal(); }
+    };
     document.getElementById("closeConfirmEngBtn").onclick = closeConfirmEngModal;
     document.getElementById("discardAllProposedEngBtn").onclick = closeConfirmEngModal;
     document.getElementById("confirmSaveProposedEngBtn").onclick = applyConfirmedEngagements;
@@ -2537,250 +1404,55 @@ Réponds UNIQUEMENT en JSON valide respectant ce schéma exact :
       document.getElementById("accessCodeInput").value = localStorage.getItem(ACCESS_CODE_STORAGE) || "";
       document.getElementById("customDisplayNameInput").value = getCustomDisplayName();
       document.getElementById("settingsModal").classList.remove("hidden");
-      switchSettingsTab(tabId);
-    }
-    function switchSettingsTab(tabId) {
       document.querySelectorAll(".settings-pane").forEach((el) => el.classList.add("hidden"));
       document.getElementById(tabId)?.classList.remove("hidden");
-      document.querySelectorAll(".settings-tab").forEach((btn) => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = active
-          ? "settings-tab flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500/20 text-sky-200 font-semibold cursor-pointer"
-          : "settings-tab flex-1 py-1.5 px-2.5 rounded-lg text-slate-400 hover:text-white font-medium cursor-pointer";
-      });
     }
-
     document.getElementById("openAccountBtnCollapsed").onclick = () => openSettingsModal("tabCloud");
     document.getElementById("openAccountFromDrawerBtn").onclick = () => openSettingsModal("tabCloud");
     document.getElementById("openSettingsFromDrawerBtn").onclick = () => openSettingsModal("tabAccess");
-    document.getElementById("closeSettingsModalBtn").onclick = () =>
-      document.getElementById("settingsModal").classList.add("hidden");
-    document.querySelectorAll(".settings-tab").forEach((btn) => {
-      btn.onclick = () => switchSettingsTab(btn.dataset.tab);
+    document.getElementById("closeSettingsModalBtn").onclick = () => document.getElementById("settingsModal").classList.add("hidden");
+    document.querySelectorAll(".settings-tab").forEach((btn) => btn.onclick = () => {
+      document.querySelectorAll(".settings-pane").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(btn.dataset.tab)?.classList.remove("hidden");
     });
 
-    document.getElementById("saveDisplayNameBtn").onclick = () => {
-      const val = document.getElementById("customDisplayNameInput").value.trim();
-      if (val) localStorage.setItem(CUSTOM_NAME_STORAGE, val);
-      else localStorage.removeItem(CUSTOM_NAME_STORAGE);
-      updateAuthUI();
-      showToast(val ? `Nom enregistré : ${val}` : "Nom affiché réinitialisé.");
-    };
-
-    document.getElementById("saveAccessCodeBtn").onclick = () => {
-      const code = document.getElementById("accessCodeInput").value.trim();
-      localStorage.setItem(ACCESS_CODE_STORAGE, code);
-      document.getElementById("settingsModal").classList.add("hidden");
-      showToast(code ? "Code d'accès enregistré." : "Code d'accès effacé.");
-    };
+    document.getElementById("saveDisplayNameBtn").onclick = () => { const v = document.getElementById("customDisplayNameInput").value.trim(); if (v) localStorage.setItem(CUSTOM_NAME_STORAGE, v); else localStorage.removeItem(CUSTOM_NAME_STORAGE); updateAuthUI(); showToast("Nom mis à jour."); };
+    document.getElementById("saveAccessCodeBtn").onclick = () => { localStorage.setItem(ACCESS_CODE_STORAGE, document.getElementById("accessCodeInput").value.trim()); document.getElementById("settingsModal").classList.add("hidden"); showToast("Code d'accès enregistré."); };
 
     async function ensureSbClientFromInputs() {
-      const url = document.getElementById("sbUrlInput").value.trim();
-      const anonKey = document.getElementById("sbAnonInput").value.trim();
-      if (!url || !anonKey) {
-        showToast("Renseigne l'URL et la clé publique Anon Supabase.");
-        return false;
-      }
+      const url = document.getElementById("sbUrlInput").value.trim(), anonKey = document.getElementById("sbAnonInput").value.trim();
+      if (!url || !anonKey) { showToast("Renseigne l'URL et la clé Anon Supabase."); return false; }
       localStorage.setItem(SB_CFG_STORAGE, JSON.stringify({ url, anonKey }));
       if (!supabaseClient) await connectSupabaseClient(url, anonKey);
       return Boolean(supabaseClient);
     }
-
-    document.getElementById("sbSignInBtn").onclick = async () => {
-      if (!(await ensureSbClientFromInputs())) return;
-      const email = document.getElementById("authEmailInput").value.trim();
-      const password = document.getElementById("authPasswordInput").value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) showToast("Erreur : " + error.message);
-      else showToast("Connecté !");
-    };
-    document.getElementById("sbSignUpBtn").onclick = async () => {
-      if (!(await ensureSbClientFromInputs())) return;
-      const email = document.getElementById("authEmailInput").value.trim();
-      const password = document.getElementById("authPasswordInput").value;
-      const { error } = await supabaseClient.auth.signUp({ email, password });
-      if (error) showToast("Erreur : " + error.message);
-      else showToast("Compte créé !");
-    };
-    document.getElementById("sbMagicLinkBtn").onclick = async () => {
-      if (!(await ensureSbClientFromInputs())) return;
-      const email = document.getElementById("authEmailInput").value.trim();
-      const { error } = await supabaseClient.auth.signInWithOtp({ email });
-      if (error) showToast("Erreur : " + error.message);
-      else showToast("Lien magique envoyé par email !");
-    };
+    document.getElementById("sbSignInBtn").onclick = async () => { if (!(await ensureSbClientFromInputs())) return; const { error } = await supabaseClient.auth.signInWithPassword({ email: document.getElementById("authEmailInput").value.trim(), password: document.getElementById("authPasswordInput").value }); showToast(error ? error.message : "Connecté !"); };
+    document.getElementById("sbSignUpBtn").onclick = async () => { if (!(await ensureSbClientFromInputs())) return; const { error } = await supabaseClient.auth.signUp({ email: document.getElementById("authEmailInput").value.trim(), password: document.getElementById("authPasswordInput").value }); showToast(error ? error.message : "Compte créé !"); };
+    document.getElementById("sbMagicLinkBtn").onclick = async () => { if (!(await ensureSbClientFromInputs())) return; const { error } = await supabaseClient.auth.signInWithOtp({ email: document.getElementById("authEmailInput").value.trim() }); showToast(error ? error.message : "Lien magique envoyé !"); };
     document.getElementById("sbForceSyncBtn").onclick = () => pullAndMergeFromSupabase(true);
-    document.getElementById("sbSignOutBtn").onclick = async () => {
-      if (supabaseClient) await supabaseClient.auth.signOut();
-      showToast("Déconnecté.");
-    };
-
-    document.getElementById("downloadProjectZipBtn").onclick = exportFullProjectZip;
-    document.getElementById("downloadPvBtn").onclick = downloadPvWordA4;
-    document.getElementById("exportIcsBtn").onclick = downloadCalendarIcs;
-
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
-      triggerSafeDownload(blob, `dots_backup_${new Date().toISOString().slice(0, 10)}.json`);
-    };
-    document.getElementById("importJsonInput").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const imported = JSON.parse(await file.text());
-        appState = mergeStates(appState, imported);
-        await saveAppState(true);
-        showToast("Historique importé et fusionné.");
-      } catch {
-        showToast("Fichier JSON invalide.");
-      }
-      e.target.value = "";
-    };
-
-    document.getElementById("copyDeliverableBtn").onclick = () => {
-      if (!currentSession.deliverable) return;
-      const ta = document.createElement("textarea");
-      ta.value = currentSession.deliverable;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("Livrable copié !");
-    };
-    document.getElementById("exportDeliverableDocBtn").onclick = () => {
-      if (!currentSession.deliverable) return;
-      const blob = new Blob([currentSession.deliverable], { type: "text/plain;charset=utf-8" });
-      triggerSafeDownload(blob, `Livrable_DOTS_${new Date().toISOString().slice(0, 10)}.txt`);
-    };
-
-    document.getElementById("missionInput").addEventListener("input", (e) => {
-      if (document.getElementById("autoSelectToggle").checked && !userManuallyEditedDots) {
-        selectedDotIds = detectRelevantDots(e.target.value);
-        renderChipsAndNodes();
-      }
-    });
-    document.getElementById("btnAllDots").onclick = () => {
-      userManuallyEditedDots = true;
-      selectedDotIds = DOTS_META.map((d) => d.id);
-      renderChipsAndNodes();
-    };
-    document.getElementById("btnClearDots").onclick = () => {
-      userManuallyEditedDots = true;
-      selectedDotIds = [];
-      renderChipsAndNodes();
-    };
-
-    document.getElementById("fileUploadInput").onchange = async (e) => {
-      const files = e.target.files;
-      if (!files || !files.length) return;
-      showToast(`Lecture de ${files.length} document(s)...`);
-      const parsed = await parseFilesDynamically(files);
-      attachedDocs.push(...parsed);
-      renderAttachedDocs();
-      e.target.value = "";
-    };
-
-    function renderAttachedDocs() {
-      const box = document.getElementById("attachedDocsList");
-      box.innerHTML = "";
-      attachedDocs.forEach((doc, idx) => {
-        const chip = document.createElement("span");
-        chip.className = "inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-500/30";
-        chip.textContent = `${doc.name} `;
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "text-rose-400 font-bold hover:text-rose-300 cursor-pointer";
-        del.textContent = "×";
-        del.onclick = () => {
-          attachedDocs.splice(idx, 1);
-          renderAttachedDocs();
-        };
-        chip.appendChild(del);
-        box.appendChild(chip);
-      });
-    }
+    document.getElementById("sbSignOutBtn").onclick = async () => { if (supabaseClient) await supabaseClient.auth.signOut(); showToast("Déconnecté."); };
 
     document.getElementById("startReflectiveBtn").onclick = () => launchCommitteeSession({ isReflective: true });
     document.getElementById("startDirectBtn").onclick = () => launchCommitteeSession({ isReflective: false });
-    document.getElementById("resumePhaseBtn").onclick = () =>
-      executePhase(currentSession.currentPhase || 1, currentSession.failedPhaseNote || "", true);
-
-    document.getElementById("submitMissingReplyBtn").onclick = () => {
-      const val = document.getElementById("missingReplyInput").value.trim();
-      if (!val) {
-        showToast("Saisis tes précisions ou clique sur « Faire avec les infos disponibles ».");
-        return;
-      }
-      document.getElementById("missingReplyInput").value = "";
-      document.getElementById("missingInfoDock").classList.add("hidden");
-      appendDebateMessage({ speaker: "Chef", tag: "Précisions", message: val });
-      executePhase(2, `Précisions apportées : ${val}`, true);
-    };
-
-    document.getElementById("skipMissingReplyBtn").onclick = () => {
-      document.getElementById("missingInfoDock").classList.add("hidden");
-      appendDebateMessage({ speaker: "Chef", tag: "Arbitrage", message: "Faire au mieux avec les infos disponibles." });
-      executePhase(2, "Aucune précision supplémentaire disponible : posez vos hypothèses prudentes.", true);
-    };
-
+    document.getElementById("resumePhaseBtn").onclick = () => executePhase(currentSession.currentPhase || 1, currentSession.failedPhaseNote || "", true);
     document.getElementById("sendDirectReplyBtn").onclick = async () => {
-      const input = document.getElementById("directReplyInput");
-      const msg = input.value.trim();
-      if (!msg) return;
-      input.value = "";
-      const targetId = document.getElementById("directTargetSelect").value;
-      const targetName = targetId === "all" ? "Tous" : DOTS_META.find((d) => d.id === targetId)?.name || targetId;
-
+      if (activeShareRole === "viewer") { showToast("Mode Observateur : lecture seule."); return; }
+      const input = document.getElementById("directReplyInput"), msg = input.value.trim(); if (!msg) return; input.value = "";
+      const targetName = document.getElementById("directTargetSelect").value === "all" ? "Tous" : DOTS_META.find((d) => d.id === document.getElementById("directTargetSelect").value)?.name || "";
       appendDebateMessage({ speaker: "Chef", target: targetName, tag: "Question en séance", message: msg });
-      if (!currentSession.mission) {
-        currentSession.mission = document.getElementById("missionInput").value.trim() || msg;
-        currentSession.dots = [...selectedDotIds];
-      }
-      if (!currentSession.sessionId) {
-        currentSession.sessionId = `dec_${Date.now()}`;
-      }
-      await executePhase(3, `Question posée en pleine réunion à ${targetName} : ${msg}. Mets à jour la décision et les actions de cette séance en tenant compte de cette précision.`, false);
+      if (!currentSession.mission) { currentSession.mission = document.getElementById("missionInput").value.trim() || msg; currentSession.dots = [...selectedDotIds]; }
+      await executePhase(3, `Question posée en séance à ${targetName} : ${msg}.`, false);
     };
+    document.getElementById("pauseOrbitBtn").onclick = (e) => { orbitPaused = !orbitPaused; e.target.textContent = orbitPaused ? "Reprendre" : "Pause"; };
 
-    document.getElementById("pauseOrbitBtn").onclick = (e) => {
-      orbitPaused = !orbitPaused;
-      e.target.textContent = orbitPaused ? "Reprendre" : "Pause";
-    };
+    document.getElementById("btnAllDots").onclick = () => { userManuallyEditedDots = true; selectedDotIds = DOTS_META.map((d) => d.id); renderChipsAndNodes(); };
+    document.getElementById("btnClearDots").onclick = () => { userManuallyEditedDots = true; selectedDotIds = []; renderChipsAndNodes(); };
+    document.getElementById("missionInput").addEventListener("input", (e) => { if (document.getElementById("autoSelectToggle").checked && !userManuallyEditedDots) { selectedDotIds = detectRelevantDots(e.target.value); renderChipsAndNodes(); } });
 
-    function setupVoiceDictation(btnId, targetTextareaId) {
-      const btn = document.getElementById(btnId);
-      const target = document.getElementById(targetTextareaId);
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        btn.classList.add("hidden");
-        return;
-      }
-      btn.onclick = () => {
-        const rec = new SpeechRec();
-        rec.lang = "fr-FR";
-        rec.interimResults = false;
-        btn.textContent = "Écoute...";
-        rec.onresult = (e) => {
-          const spoken = e.results?.[0]?.[0]?.transcript || "";
-          target.value = target.value ? `${target.value.trim()} ${spoken}` : spoken;
-        };
-        rec.onerror = () => showToast("Dictée vocale interrompue.");
-        rec.onend = () => {
-          btn.textContent = "Dicter";
-        };
-        rec.start();
-      };
-    }
-
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
     renderChipsAndNodes();
     renderDrawerItems();
     renderCommitmentsModal();
-    setupVoiceDictation("voiceMissionBtn", "missionInput");
-    setupVoiceDictation("voiceMissingBtn", "missingReplyInput");
     initSupabaseFromSavedConfig();
     requestAnimationFrame(animateOrbitFrame);
   </script>
